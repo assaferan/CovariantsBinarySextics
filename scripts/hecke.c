@@ -12,8 +12,9 @@
 #include "acb_mat.h"
 #include "acb_theta.h"
 
-/* Released FLINT (checked with 3.6) has no acb_theta_g2_covariants_lead and no ACB_THETA_G2_COV_NB;
-   acb_theta_g2_covariants(..., lead = 1, ...) returns the leading coefficients as constant polynomials. */
+/* FLINT >= 3.3 (checked with 3.6) has no acb_theta_g2_covariants_lead and no ACB_THETA_G2_COV_NB;
+   instead acb_theta_g2_covariants(..., lead = 1, ...) returns the leading coefficients as constant
+   polynomials.  FLINT 3.1-3.2 define both, so this block is skipped there. */
 #ifndef ACB_THETA_G2_COV_NB
 #define ACB_THETA_G2_COV_NB 26
 static void

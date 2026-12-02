@@ -527,8 +527,8 @@ class SMF(SageObject):
             for j in range(SMF.jmax + 2, self.j + 2, 2):
                 SMF._AllGeneratorsAndRelations(j)
         res = self._AddGeneratorsAndRelations()
-        # the covariants of the basis, for HeckeDecomposition; hecke_matrices.exe needs
-        # integral coefficients
+        # the covariants of the basis, each scaled to integral coefficients as
+        # hecke_matrices.exe needs; HeckeDecomposition computes the Hecke matrices on these
         self.basis = [c * c.denominator() for c in res[1]]
         return res
 
