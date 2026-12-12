@@ -1,0 +1,17 @@
+(16,3) lam (6,) round 0 rank 8 cusp 0 target 0 tried 27
+(16,3) lam (6,) round 1 rank 10 cusp 0 target 0 tried 56
+(16,3) lam (6,) round 2 rank 10 cusp 0 target 0 tried 91
+(16,3) lam (5, 1) round 0 rank 19 cusp 0 target 0 tried 21
+(16,3) lam (5, 1) round 1 rank 55 cusp 0 target 0 tried 71
+(16,3) lam (5, 1) round 2 rank 66 cusp 0 target 0 tried 201
+(16,3) lam (5, 1) round 3 rank 66 cusp 0 target 0 tried 356
+(16,3) lam (4, 2) round 0 rank 20 cusp 0 target 0 tried 20
+(16,3) lam (4, 2) round 1 rank 70 cusp 0 target 0 tried 71
+(16,3) lam (4, 2) round 2 rank 109 cusp 0 target 0 tried 226
+(16,3) lam (4, 2) round 3 rank 109 cusp 0 target 0 tried 470
+(16,3) lam (4, 1, 1) round 0 rank 20 cusp 0 target 0 tried 22
+(16,3) lam (4, 1, 1) round 1 rank 70 cusp 0 target 0 tried 73
+(16,3) lam (4, 1, 1) round 2 rank 123 cusp 0 target 0 tried 233
+(16,3) lam (4, 1, 1) round 3 rank 134 cusp 0 target 0 tried 503
+(16,3) lam (4, 1, 1) round 4 rank 134 cusp 0 target 0 tried 802
+(16,3) lam (3, 3) round 0 rank 20 cusp 0 target 0 tried 23

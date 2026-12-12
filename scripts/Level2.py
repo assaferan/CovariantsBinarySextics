@@ -503,6 +503,9 @@ class DiagonalJet:
         reduced coefficient of t^s, s < order."""
         e = tuple(e)
         if e not in self._mono:
+            if len(self._mono) > 20000:
+                # bound the memory used by the cache
+                self._mono.clear()
             p = self.S(1)
             for n in range(16):
                 if e[n] == 0:
