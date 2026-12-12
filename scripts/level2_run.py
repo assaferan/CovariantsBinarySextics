@@ -1,0 +1,85 @@
+"""
+Compute Hecke eigenforms of S_{j,k}(Gamma[2]) per S6 isotypic piece.
+
+Usage (from the scripts directory):
+
+    sage -python level2_run.py --ref REFDIR [--qs 3,5,7,9,11,13] [--out ../data/level2] J,K [J,K ...]
+
+REFDIR holds the Compositio entries e_J_K.json (see level2_compositio.py);
+they give the multiplicity of each s[lam] in S_{j,k}(Gamma[2]), which is used
+only to stop the search for a basis of each multiplicity space (the search
+also stops only after one more round of candidates adds nothing, and the
+total rank is compared with CvdGG Thm 12.1). Without --ref, the search stops
+when the multiplicity space of M_{j,k} saturates.
+
+Writes OUT/J_K.json (multiplicities, Hecke matrices, eigenforms, timings) and
+OUT/basis_J_K.in (the cusp basis of each multiplicity space, in the input
+format of level2.exe, so that the Hecke matrices can be recomputed).
+q = p^2 gives T_1(p^2), as in hecke.c.
+"""
+
+import argparse
+import json
+import os
+import sys
+import time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from Level2 import (Level2Space, MultiplierTable, DimM, IrrepDim, LamKey,
+                    WriteSpaces, DATA)
+from level2_compositio import LoadReference, CuspDims
+from sage.all import Partitions
+
+def RunSpace(j, k, qs, refdir, outdir, T, prec=600):
+    t0 = time.time()
+    ref = LoadReference(refdir, j, k) if refdir else None
+    dims = CuspDims(ref) if ref is not None else None
+    S = Level2Space(j, k, cusp_dims=dims, T=T, prec=prec)
+    # all eleven pieces, also those without cusp forms, so that the total
+    # rank of M_{j,k} can be compared with CvdGG Thm 12.1
+    lams = [tuple(l) for l in Partitions(6)]
+    S.CuspBasis(lams)
+    tb = time.time() - t0
+    nonzero = [l for l in lams if len(S.cusp[l]) > 0]
+    if nonzero:
+        S.HeckeMatrices(qs, nonzero)
+    res = {"j": j, "k": k, "dimM_formula": int(DimM(j, k)), "qs": qs, "time_basis": tb,
+           "pieces": {}}
+    primes = [q for q in qs if q in (3, 5, 7, 11, 13, 17, 19, 23)]
+    for l in lams:
+        d = {"m": len(S.cusp[l]), "rank_M": S.stats[l]["rank_M"], "stats": {
+            kk: v for kk, v in S.stats[l].items() if kk != "hecke"}}
+        if l in S.hecke:
+            d["hecke"] = {str(q): [[str(x) for x in r] for r in S.hecke[l][q].rows()]
+                          for q in S.hecke[l]}
+            d["hecke_stats"] = {str(q): v for q, v in S.stats[l]["hecke"].items()}
+            d["eigenforms"] = S.HeckeDecomposition(l, primes)
+            for f in d["eigenforms"]:
+                if "eigenvalues" in f:
+                    f["eigenvalues"] = {str(q): v for q, v in f["eigenvalues"].items()}
+        res["pieces"][LamKey(l)] = d
+    res["rank_M_total"] = sum(int(IrrepDim(l)) * S.stats[l]["rank_M"] for l in lams)
+    res["time_total"] = time.time() - t0
+    os.makedirs(outdir, exist_ok=True)
+    with open(os.path.join(outdir, "{}_{}.json".format(j, k)), "w") as f:
+        json.dump(res, f, indent=1)
+    WriteSpaces(os.path.join(outdir, "basis_{}_{}.in".format(j, k)),
+                [("{}_{}_{}".format(j, k, LamKey(l)), j, k, S.cusp[l]) for l in nonzero])
+    print("({},{}) done in {:.0f}s: m = {}, rank of M = {} (Thm 12.1: {})".format(
+        j, k, res["time_total"], {LamKey(l): len(S.cusp[l]) for l in lams},
+        res["rank_M_total"], res["dimM_formula"]), flush=True)
+    return res
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ref", default=None)
+    ap.add_argument("--qs", default="3,5,7,9,11,13")
+    ap.add_argument("--out", default=os.path.join(DATA, "level2"))
+    ap.add_argument("--prec", type=int, default=600)
+    ap.add_argument("spaces", nargs="+")
+    a = ap.parse_args()
+    qs = [int(q) for q in a.qs.split(",")]
+    T = MultiplierTable()
+    for s in a.spaces:
+        j, k = [int(x) for x in s.split(",")]
+        RunSpace(j, k, qs, a.ref, a.out, T, a.prec)
