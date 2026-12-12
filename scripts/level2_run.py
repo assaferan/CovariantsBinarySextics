@@ -34,20 +34,36 @@ def RunSpace(j, k, qs, refdir, outdir, T, prec=600):
     t0 = time.time()
     ref = LoadReference(refdir, j, k) if refdir else None
     dims = CuspDims(ref) if ref is not None else None
-    S = Level2Space(j, k, cusp_dims=dims, T=T, prec=prec)
+    # j >= 6: the monomials of weight (j, k) do not span M_{j,k}; use P / chi5
+    S = Level2Space(j, k, cusp_dims=dims, T=T, prec=prec, chi5_power=(1 if j >= 6 else 0))
     # all eleven pieces, also those without cusp forms, so that the total
     # rank of M_{j,k} can be compared with CvdGG Thm 12.1
     lams = [tuple(l) for l in Partitions(6)]
     S.CuspBasis(lams)
     tb = time.time() - t0
     nonzero = [l for l in lams if len(S.cusp[l]) > 0]
+    # a piece with fewer cusp forms than the reference is incomplete (the
+    # monomials do not span it); its span need not be Hecke stable
+    incomplete = [l for l in lams if dims is not None and len(S.cusp[l]) < dims.get(l, 0)]
+    # with the chi5 construction and k even, pieces without cusp forms only
+    # contain Eisenstein series: no Hecke matrices needed
+    if S.r == 1 and k % 2 == 0 and dims is not None:
+        nonzero = [l for l in nonzero if dims.get(l, 0) > 0]
+    nonzero = [l for l in nonzero if l not in incomplete]
     if nonzero:
         S.HeckeMatrices(qs, nonzero)
+    if S.r == 1 and k % 2 == 0:
+        # the forms P / chi5 include the Eisenstein series
+        for l in nonzero:
+            S.RemoveEisenstein(l)
+            S.log("lam", l, "removed", S.stats[l]["eisenstein_removed"], "Eisenstein series")
     res = {"j": j, "k": k, "dimM_formula": int(DimM(j, k)), "qs": qs, "time_basis": tb,
            "pieces": {}}
     primes = [q for q in qs if q in (3, 5, 7, 11, 13, 17, 19, 23)]
     for l in lams:
-        d = {"m": len(S.cusp[l]), "rank_M": S.stats[l]["rank_M"], "stats": {
+        d = {"m": len(S.cusp[l]), "rank_M": S.stats[l]["rank_M"], "complete": l not in incomplete,
+             "dim_M_piece": S.stats[l]["cusp"] if S.r == 1 else None,
+             "stats": {
             kk: v for kk, v in S.stats[l].items() if kk != "hecke"}}
         if l in S.hecke:
             d["hecke"] = {str(q): [[str(x) for x in r] for r in S.hecke[l][q].rows()]
@@ -58,7 +74,9 @@ def RunSpace(j, k, qs, refdir, outdir, T, prec=600):
                 if "eigenvalues" in f:
                     f["eigenvalues"] = {str(q): v for q, v in f["eigenvalues"].items()}
         res["pieces"][LamKey(l)] = d
-    res["rank_M_total"] = sum(int(IrrepDim(l)) * S.stats[l]["rank_M"] for l in lams)
+    # dimension of M_{j,k} found: for P / chi5, the forms P divisible by chi5
+    key = "cusp" if S.r == 1 else "rank_M"
+    res["rank_M_total"] = sum(int(IrrepDim(l)) * S.stats[l][key] for l in lams)
     res["time_total"] = time.time() - t0
     os.makedirs(outdir, exist_ok=True)
     with open(os.path.join(outdir, "{}_{}.json".format(j, k)), "w") as f:
@@ -82,4 +100,7 @@ if __name__ == "__main__":
     T = MultiplierTable()
     for s in a.spaces:
         j, k = [int(x) for x in s.split(",")]
-        RunSpace(j, k, qs, a.ref, a.out, T, a.prec)
+        try:
+            RunSpace(j, k, qs, a.ref, a.out, T, a.prec)
+        except Exception as e:
+            print("({},{}) FAILED: {}".format(j, k, e), flush=True)

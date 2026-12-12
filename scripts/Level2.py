@@ -242,6 +242,15 @@ class MultiplierTable:
             cusps.setdefault(key, i)
         assert len(cusps) == 15
         self.cusp_reps = sorted(cusps.values())
+        # one representative g for each of the 10 components of the Humbert
+        # surface H1: f|g restricted to the diagonal is f on the zero locus of
+        # theta_m, where g maps theta_m to a multiple of theta_15
+        comps = {}
+        for i, d in enumerate(self.s6):
+            m = d["src"].index(15)
+            comps.setdefault(m, i)
+        assert sorted(comps) == EVEN
+        self.humbert_reps = [comps[m] for m in EVEN]
 
     def IsInvariant(self, e):
         """Whether the monomial with exponents e is Gamma[2]-invariant."""
@@ -352,6 +361,63 @@ def PhiMonomial(e, j):
     q, r = divmod(A, 4)
     return {(r, B + 4 * i): binomial(q, i) for i in range(q + 1)}
 
+_G1 = {(0, 0): 0, (0, 1): 1, (1, 0): 2}
+
+def _Jacobi(A):
+    """theta00^A[0] theta01^A[1] theta10^A[2] reduced with
+    theta00^4 = theta01^4 + theta10^4: dict (r, b) -> coeff."""
+    q, r = divmod(A[0], 4)
+    return {(r, A[1] + 4 * i): binomial(q, i) for i in range(q + 1)}
+
+def RestrictDiagonal(e, j):
+    """Restriction of the monomial e (vector-valued, all coordinates) to the
+    diagonal tau12 = 0, which is the zero locus of theta_15 (char 1111). On
+    the diagonal an even theta constant is theta_{a1b1}(tau1) theta_{a2b2}(tau2)
+    (zero for 1111), and the gradient of an odd theta function is
+    (theta11'(tau1) theta_{a2b2}(tau2), 0) if a1b1 = 11, else
+    (0, theta_{a1b1}(tau1) theta11'(tau2)), with theta11' = -pi theta00 theta01 theta10.
+    Returns a dict (a, r1, b1, r2, b2) -> coeff, meaning the coordinate
+    x^a y^(j-a) of Sym^j times the reduced genus 1 monomials in tau1 and tau2,
+    up to the common factor (-pi)^j."""
+    if e[15] != 0:
+        return {}
+    A1 = [0, 0, 0]
+    A2 = [0, 0, 0]
+    a = 0
+    for n in range(16):
+        if e[n] == 0:
+            continue
+        a1, a2, b1, b2 = CharVector(n)
+        p1, p2 = (a1, b1), (a2, b2)
+        if IsOdd(n):
+            if p1 == (1, 1):
+                a += e[n]
+                for t in range(3):
+                    A1[t] += e[n]
+                A2[_G1[p2]] += e[n]
+            else:
+                for t in range(3):
+                    A2[t] += e[n]
+                A1[_G1[p1]] += e[n]
+        else:
+            A1[_G1[p1]] += e[n]
+            A2[_G1[p2]] += e[n]
+    res = {}
+    for k1, c1 in _Jacobi(A1).items():
+        for k2, c2 in _Jacobi(A2).items():
+            res[(a,) + k1 + k2] = c1 * c2
+    return res
+
+def DivideByChi5(f):
+    """f / chi5, chi5 = product of the ten even theta constants."""
+    res = {}
+    for m, c in f.items():
+        m2 = list(m)
+        for n in EVEN:
+            m2[n] -= 1
+        res[tuple(m2)] = c
+    return res
+
 # ---------- Sampling Gamma[2]-invariant monomials ----------
 
 def RandomMultiset(rng, n, kinds):
@@ -367,8 +433,23 @@ def RandomMultiset(rng, n, kinds):
     res.append(n + kinds - 1 - prev - 1)
     return res
 
+def RandomShaped(rng, n, kinds, shapes):
+    """Random exponent vector of length kinds with sum n, whose shape (sorted
+    nonzero exponents) is uniform among the partitions of n with at most
+    kinds parts."""
+    lam = rng.choice(shapes)
+    pos = rng.sample(range(kinds), len(lam))
+    res = [0] * kinds
+    for p, x in zip(pos, lam):
+        res[p] = x
+    return res
+
 class InvariantSampler:
-    """Random Gamma[2]-invariant monomials of weight (j, k), j <= 2k."""
+    """Random Gamma[2]-invariant monomials of weight (j, k), j <= 2k.
+    Half of the samples are uniform among monomials, half have a shape
+    drawn uniformly first (see RandomShaped), so that monomials with large
+    exponents, e.g. Sym^8(G_1^4, G_2^4) theta_7 theta_8 theta_9 theta_10
+    (CvdGG Ex. 16.11), are not too rare."""
     def __init__(self, T, j, k, seed=0):
         self.T = T
         self.j = j
@@ -383,6 +464,8 @@ class InvariantSampler:
             for i in E:
                 e[EVEN[i]] += 1
             self.table.setdefault(T.Character(e), []).append(e)
+        self.odd_shapes = [list(p) for p in Partitions(j, max_length=6)]
+        self.even_shapes = [list(p) for p in Partitions(self.l - self.t, max_length=10)]
         self.count = binomial(j + 5, 5) * binomial(self.l + 9, 9)
         self.all = None
         if self.count <= 20000:
@@ -408,10 +491,14 @@ class InvariantSampler:
             return m
         for _ in range(1000):
             e = [0] * 16
-            o = RandomMultiset(self.rng, self.j, 6)
+            if self.rng.random() < 0.5:
+                o = RandomMultiset(self.rng, self.j, 6)
+                ev = RandomMultiset(self.rng, self.l - self.t, 10)
+            else:
+                o = RandomShaped(self.rng, self.j, 6, self.odd_shapes)
+                ev = RandomShaped(self.rng, self.l - self.t, 10, self.even_shapes)
             for i in range(6):
                 e[ODD[i]] = o[i]
-            ev = RandomMultiset(self.rng, self.l - self.t, 10)
             for i in range(10):
                 e[EVEN[i]] += ev[i]
             ch = self.T.Character(e)
@@ -445,6 +532,9 @@ def DimM(j, k):
     return ZZ(2 * (j + 1) * k**3 + 3 * (j**2 - 2 * j + 2) * k**2
               + (j**3 - 9 * j**2 - 12 * j + 28) * k
               + (-2 * j**3 - 9 * j**2 + 182 * j - 336)) / 24
+
+def ConjugatePartition(lam):
+    return tuple(sum(1 for x in lam if x > i) for i in range(lam[0]))
 
 def IrrepDim(lam):
     from sage.all import Partition
@@ -509,14 +599,22 @@ def RunExe(args, log=None):
 class Level2Space:
     """S_{j,k}(Gamma[2]) decomposed under S6, for j <= 2k."""
 
-    def __init__(self, j, k, cusp_dims=None, T=None, seed=0, prec=600, tmp=None, verbose=True):
+    def __init__(self, j, k, cusp_dims=None, T=None, seed=0, prec=600, tmp=None, verbose=True,
+                 chi5_power=None):
         """cusp_dims: dict lam (tuple) -> expected multiplicity of s[lam] in
         S_{j,k}(Gamma[2]); the search for each lam stops once the cusp part of
         the span reaches it and one more round gives nothing new. Without it,
         the search stops when the span of M_{j,k} e_lam saturates."""
-        assert j % 2 == 0 and 2 * k >= j
+        assert j % 2 == 0
         self.j = j
         self.k = k
+        # for j > 2k, f in M_{j,k} is found as P / chi5 with P in M_{j,k+5}
+        # vanishing on the ten components of H1
+        self.r = (0 if 2 * k >= j else 1) if chi5_power is None else chi5_power
+        assert self.r in (0, 1)
+        self.kP = k + 5 * self.r
+        if 2 * self.kP < j:
+            raise NotImplementedError("j > 2k + 10 needs higher order vanishing")
         self.T = T if T is not None else MultiplierTable()
         self.cusp_dims = cusp_dims
         self.seed = seed
@@ -539,7 +637,7 @@ class Level2Space:
         """Indices of a maximal independent subset, chosen greedily."""
         fin = self.tmp + "_rank.in"
         fout = self.tmp + "_rank.out"
-        WriteSpaces(fin, [("rank", self.j, self.k, forms)])
+        WriteSpaces(fin, [("rank", self.j, self.kP, forms)])
         env = dict(os.environ, PREC=str(self.prec))
         run = subprocess.run([EXE, "rank", str(N), fin, fout], capture_output=True, env=env)
         if run.returncode != 0:
@@ -569,7 +667,31 @@ class Level2Space:
                 Phi[i, col] = c
         return Phi
 
+    def _VanishMatrix(self, forms):
+        """Matrix whose right kernel is the combinations of forms vanishing on
+        the ten components of H1."""
+        rows = {}
+        for col, f in enumerate(forms):
+            for ci, g in enumerate(self.T.humbert_reps):
+                for m, c in self.T.SlashForm(f, g).items():
+                    for key, b in RestrictDiagonal(m, self.j).items():
+                        r = (ci,) + key
+                        rows.setdefault(r, {})
+                        rows[r][col] = rows[r].get(col, 0) + c * b
+        keys = sorted(rows)
+        V = Matrix(QQ, len(keys), len(forms), sparse=True)
+        for i, r in enumerate(keys):
+            for col, c in rows[r].items():
+                V[i, col] = c
+        return V
+
     def _CuspCombinations(self, forms):
+        """Rows: combinations of the forms (of weight (j, kP)) giving a basis
+        of the cusp forms (r = 0), or of the forms divisible by chi5 (r = 1;
+        for k even these still contain Eisenstein series, removed later
+        using their Hecke eigenvalues, see RemoveEisenstein)."""
+        if self.r == 1:
+            return self._VanishMatrix(forms).right_kernel_matrix()
         Phi = self._PhiMatrix(forms)
         K = Phi.right_kernel_matrix()
         return K
@@ -577,8 +699,10 @@ class Level2Space:
     def MultiplicitySpace(self, lam, max_rounds=60):
         """Find forms spanning (at least) the cusp part of M_{j,k} e_lam."""
         lam = tuple(lam)
-        e = self.T.YoungSymmetrizer(lam)
-        sampler = InvariantSampler(self.T, self.j, self.k, seed=hash((self.seed, lam)) % 2**32)
+        # chi5 spans the sign representation, so P = f chi5 lies in s[lam'] if
+        # f lies in s[lam] (lam' the conjugate partition)
+        e = self.T.YoungSymmetrizer(ConjugatePartition(lam) if self.r == 1 else lam)
+        sampler = InvariantSampler(self.T, self.j, self.kP, seed=hash((self.seed, lam)) % 2**32)
         target = None if self.cusp_dims is None else self.cusp_dims.get(lam, 0)
         basis = []
         seen = set()
@@ -642,7 +766,8 @@ class Level2Space:
                     continue
                 for m, a in f.items():
                     w[m] = w.get(m, 0) + ZZ(c) * a
-            cusp.append({m: c for m, c in w.items() if c != 0})
+            w = {m: c for m, c in w.items() if c != 0}
+            cusp.append(DivideByChi5(w) if self.r == 1 else w)
         self.basis[lam] = basis
         self.cusp[lam] = cusp
         self.stats[lam] = {"rank_M": len(basis), "cusp": len(cusp), "tried": nb_tried,
@@ -688,6 +813,68 @@ class Level2Space:
                      precs[-1] if precs else None))
         os.remove(fin)
         return self.hecke
+
+    def RemoveEisenstein(self, lam, p=3, q=5):
+        """For forms found as P / chi5 with k even, the space found for lam
+        is M_{j,k} e_lam, Eisenstein series included. Remove the Klingen
+        Eisenstein series, identified by their eigenvalues a_p(g)(1 + p^(k-2))
+        for g in S_{j+k}(Gamma(2)) = S_{j+k}(Gamma0(4)) (j > 0): the factors of
+        the characteristic polynomial of T(p) which divide the corresponding
+        polynomial are Eisenstein; T(q) is checked to agree on that subspace.
+        Restricts self.cusp[lam] and self.hecke[lam] to the complement.
+        Returns the number of Eisenstein series removed."""
+        from sage.all import ModularSymbols
+        assert self.j > 0 and self.k % 2 == 0
+        mats = self.hecke[lam]
+        R = PolynomialRing(QQ, "x")
+        x = R.gen()
+        def klingen(pp):
+            M = ModularSymbols(4, self.j + self.k, sign=1).cuspidal_subspace()
+            if M.dimension() == 0:
+                return R(1)
+            C = R(M.hecke_operator(pp).matrix().charpoly())
+            c = 1 + pp**(self.k - 2)
+            res = R(1)
+            for h, _ in C.factor():
+                res *= R(h(x / c) * c**h.degree())
+            return res
+        Kp = klingen(p)
+        Tp = mats[p]
+        eis = R(1)
+        cusp = R(1)
+        for h, mult in Tp.charpoly().factor():
+            if Kp % h == 0:
+                eis *= h**mult
+            else:
+                cusp *= h**mult
+        d = Tp.nrows()
+        B = eis(Tp).row_space().basis_matrix() if eis.degree() < d else Matrix(QQ, 0, d)
+        E = cusp(Tp).row_space().basis_matrix() if cusp.degree() < d else Matrix(QQ, 0, d)
+        if E.nrows() > 0 and q in mats:
+            Kq = klingen(q)
+            TqE = E.solve_left(E * mats[q])
+            for h, _ in TqE.charpoly().factor():
+                if Kq % h != 0:
+                    raise ValueError("T({}) is not Klingen Eisenstein on the Eisenstein part".format(q))
+        # B: basis (rows, in terms of the forms) of the cusp part
+        new = {}
+        for qq, T in mats.items():
+            new[qq] = B.solve_left(B * T) if B.nrows() > 0 else Matrix(QQ, 0, 0)
+        forms = []
+        for row in B.rows():
+            row = row * row.denominator()
+            row = row / gcd(list(row))
+            w = {}
+            for c, f in zip(row, self.cusp[lam]):
+                if c == 0:
+                    continue
+                for m, a in f.items():
+                    w[m] = w.get(m, 0) + ZZ(c) * a
+            forms.append({m: c for m, c in w.items() if c != 0})
+        self.cusp[lam] = forms
+        self.hecke[lam] = new
+        self.stats[lam]["eisenstein_removed"] = E.nrows()
+        return E.nrows()
 
     def HeckeDecomposition(self, lam, primes):
         """Eigenforms of the multiplicity space of s[lam]: list of dicts with

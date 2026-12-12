@@ -77,38 +77,39 @@ def ParseMotive(s):
 
 _cache = {}
 
-def NewformTrace(N, w, sign, p, convention="AL"):
-    """Trace of T(p) on the new subspace of S_w(Gamma0(N)); if sign = +-1,
-    only on the part where the Atkin-Lehner involution W_N (convention "AL")
-    or the sign of the functional equation (convention "eps", that is
-    (-1)^(w/2) times the eigenvalue of W_N) is sign."""
+def NewformTrace(N, w, sign, p, convention="AL", power=1):
+    """Sum of a_p over the newforms of level N, weight w, trivial character;
+    if sign = +-1 (N prime), only over those whose Atkin-Lehner eigenvalue
+    (convention "AL") or sign of the functional equation (convention "eps",
+    (-1)^(w/2) times the Atkin-Lehner eigenvalue) is sign. The Atkin-Lehner
+    eigenvalue is read off a_N = -N^(w/2-1) * eigenvalue. With power = 2,
+    sums the traces of Frobenius at p^2 instead, a_p^2 - 2 p^(w-1)."""
+    from sage.all import Newforms
     key = (N, w)
     if key not in _cache:
-        M = ModularSymbols(N, w, sign=1).cuspidal_subspace().new_subspace()
-        _cache[key] = M
-    M = _cache[key]
-    if sign == 0:
-        return M.hecke_operator(p).matrix().trace()
-    if M.dimension() == 0:
-        return 0
-    s = sign
-    if convention == "eps":
-        s = sign * (-1)**(w // 2)
-    W = M.atkin_lehner_operator(N).matrix()
-    sub = (W - s).kernel()
-    if sub.dimension() == 0:
-        return 0
-    T = M.hecke_operator(p).matrix()
-    B = sub.basis_matrix()
-    # T preserves sub; restrict
-    R = B.solve_left(B * T)
-    return R.trace()
+        _cache[key] = Newforms(N, w, names="a")
+    tot = 0
+    for f in _cache[key]:
+        if sign != 0:
+            al = -f[N] / N**(w // 2 - 1)
+            assert al in (1, -1)
+            s = al if convention == "AL" else al * (-1)**(w // 2)
+            if s != sign:
+                continue
+        c = f[p]**power - (2 * p**(w - 1) if power == 2 else 0)
+        tot += c.trace() if hasattr(c, "trace") and c.parent() is not ZZ else c
+    return ZZ(tot)
 
-def MotiveTrace(s, p, convention="AL"):
+def MotiveTrace(s, q, convention="AL"):
+    """Trace of Frobenius at q = p or p^2 on the motive s."""
+    from sage.all import ZZ as Z
+    q = Z(q)
+    p, e = q.perfect_power() if not q.is_prime() else (q, 1)
+    assert e in (1, 2)
     tot = 0
     for c, a, C in ParseMotive(s):
-        t = p**a
+        t = q**a
         if C is not None:
-            t *= NewformTrace(C[0], C[1], C[2], p, convention)
+            t *= NewformTrace(C[0], C[1], C[2], p, convention, power=e)
         tot += c * t
     return tot

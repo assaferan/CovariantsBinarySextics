@@ -52,9 +52,13 @@ def Check(j, k, refdir, outdir, verbose=True):
         m = piece["m"]
         mref = r["lift"] + r["nonlift"]
         if m != mref:
-            line("s[{}]: m = {}, Compositio {}".format(key, m, mref), False)
+            line("s[{}]: m = {}, Compositio {}{}".format(key, m, mref,
+                 "" if piece.get("complete", True) else " (incomplete: monomials do not span)"), False)
             continue
         if m == 0:
+            continue
+        if "hecke" not in piece:
+            line("s[{}]: no Hecke matrices".format(key), False)
             continue
         H = {int(q): Matrix(QQ, [[QQ(x) for x in row] for row in M])
              for q, M in piece["hecke"].items()}
@@ -90,6 +94,12 @@ def Check(j, k, refdir, outdir, verbose=True):
             t9 = (H[3] * H[3]).trace() - 6 * H[9].trace() - 2 * m * (3**w + 3**(w - 2))
             if 9 in r["traces"] and r["lift"] == 0:
                 line("s[{}] q=9: {} vs {}".format(key, t9, r["traces"][9]), t9 == r["traces"][9])
+            elif r["lift"] > 0:
+                lifts = {c: MotiveTrace(r["motive"], 9, c) for c in ("AL", "eps")}
+                ref9 = r["traces"].get(9, 0)
+                good = [c for c in lifts if t9 == ref9 + lifts[c]]
+                line("s[{}] q=9: {} vs {} + lifts: {}".format(key, t9, ref9, ",".join(good) or "none"),
+                     bool(good))
             else:
                 report["unchecked"].append("s[{}] q=9 Frobenius trace {}".format(key, t9))
     if verbose:

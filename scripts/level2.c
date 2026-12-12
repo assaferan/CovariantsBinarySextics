@@ -13,6 +13,7 @@ A theta characteristic is the integer ab = 8 a1 + 4 a2 + 2 b1 + b2 in [0, 16),
 as in acb_theta. A monomial is written as its vector of 16 exponents: the
 exponent of an even characteristic is the power of that theta constant, the
 exponent of an odd characteristic the number of times its gradient occurs.
+Exponents of theta constants may be negative (forms divided by chi5).
 
 Usage:
 
@@ -401,9 +402,10 @@ l2_space_eval_scales(acb_ptr vals, arf_struct* scales, const l2_space_struct* S,
             for (l = 0; l < l2_part_len[part]; l++)
             {
                 e = S->parts[part][i * l2_part_len[part] + l];
-                if (e > 0)
+                if (e != 0)
                 {
-                    acb_pow_ui(t, P->fac + l2_part_char(part, l), e, prec);
+                    /* negative exponents occur for forms divided by chi5 */
+                    acb_pow_si(t, P->fac + l2_part_char(part, l), e, prec);
                     acb_mul(pv[part] + i, pv[part] + i, t, prec);
                 }
             }
