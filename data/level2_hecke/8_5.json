@@ -1,0 +1,5481 @@
+{
+ "j": 8,
+ "k": 5,
+ "w": 15,
+ "pieces": {
+  "4,2": {
+   "lambda": "4,2",
+   "irrep_dim": 9,
+   "m": 1,
+   "compositio_traces_count": null,
+   "m_lift_compositio": 0,
+   "m_nonlift_compositio": 1,
+   "lift_motive_compositio": null,
+   "orbits": [
+    {
+     "index": 0,
+     "degree": 1,
+     "field": [
+      "840",
+      "1"
+     ],
+     "field_reduction": "rational",
+     "is_lift": false,
+     "lift": null,
+     "lmfdb_multiplicity": 9,
+     "eigenvalues": {
+      "3": [
+       "-840"
+      ],
+      "5": [
+       "-296100"
+      ],
+      "7": [
+       "-232400"
+      ],
+      "11": [
+       "-12677016"
+      ],
+      "13": [
+       "-48704180"
+      ],
+      "17": [
+       "-1614997020"
+      ],
+      "19": [
+       "-4164303080"
+      ],
+      "23": [
+       "9682888080"
+      ],
+      "29": [
+       "18989656620"
+      ],
+      "31": [
+       "-26092195136"
+      ],
+      "37": [
+       "-502226489060"
+      ]
+     },
+     "eigenvalues_T1": {
+      "9": [
+       "-7740360"
+      ],
+      "25": [
+       "4526527500"
+      ],
+      "49": [
+       "-1330388529680"
+      ],
+      "121": [
+       "26829225778344"
+      ],
+      "169": [
+       "-81859472442020"
+      ]
+     },
+     "eigenvalues_Tp2": {
+      "9": [
+       "3200481"
+      ],
+      "25": [
+       "27200775625"
+      ],
+      "49": [
+       "3844055874561"
+      ],
+      "121": [
+       "-4725935464040351"
+      ],
+      "169": [
+       "-51989874215163639"
+      ]
+     },
+     "sources": {
+      "3": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "5": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "7": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "9": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "Compositio trace at q = 9"
+      ],
+      "11": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "13": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "17": [
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "19": [
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "23": [
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "25": [
+       "numerical (2 points)",
+       "Compositio trace at q = 25"
+      ],
+      "29": [
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "31": [
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "37": [
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "49": [
+       "numerical (2 points)",
+       "Compositio trace at q = 49"
+      ],
+      "121": [
+       "numerical (2 points)",
+       "Compositio trace at q = 121"
+      ],
+      "169": [
+       "numerical (2 points)",
+       "Compositio trace at q = 169"
+      ]
+     },
+     "ramanujan_max_ratio": 0.42374382600812016,
+     "notes": [
+      "q=41: Compositio trace not used (no numerical check available)",
+      "q=43: Compositio trace not used (no numerical check available)",
+      "q=47: Compositio trace not used (no numerical check available)",
+      "q=53: Compositio trace not used (no numerical check available)",
+      "q=59: Compositio trace not used (no numerical check available)",
+      "q=61: Compositio trace not used (no numerical check available)",
+      "q=67: Compositio trace not used (no numerical check available)",
+      "q=71: Compositio trace not used (no numerical check available)",
+      "q=73: Compositio trace not used (no numerical check available)",
+      "q=79: Compositio trace not used (no numerical check available)",
+      "q=83: Compositio trace not used (no numerical check available)",
+      "q=89: Compositio trace not used (no numerical check available)",
+      "q=97: Compositio trace not used (no numerical check available)",
+      "q=101: Compositio trace not used (no numerical check available)",
+      "q=103: Compositio trace not used (no numerical check available)",
+      "q=107: Compositio trace not used (no numerical check available)",
+      "q=109: Compositio trace not used (no numerical check available)",
+      "q=113: Compositio trace not used (no numerical check available)",
+      "q=127: Compositio trace not used (no numerical check available)",
+      "q=131: Compositio trace not used (no numerical check available)",
+      "q=137: Compositio trace not used (no numerical check available)",
+      "q=139: Compositio trace not used (no numerical check available)",
+      "q=149: Compositio trace not used (no numerical check available)",
+      "q=151: Compositio trace not used (no numerical check available)",
+      "q=157: Compositio trace not used (no numerical check available)",
+      "q=163: Compositio trace not used (no numerical check available)",
+      "q=167: Compositio trace not used (no numerical check available)",
+      "q=173: Compositio trace not used (no numerical check available)",
+      "q=179: Compositio trace not used (no numerical check available)",
+      "q=181: Compositio trace not used (no numerical check available)",
+      "q=191: Compositio trace not used (no numerical check available)",
+      "q=193: Compositio trace not used (no numerical check available)",
+      "q=197: Compositio trace not used (no numerical check available)",
+      "q=199: Compositio trace not used (no numerical check available)"
+     ]
+    }
+   ],
+   "verification": [
+    {
+     "q": 3,
+     "ours": "-840",
+     "compositio": "-840",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 5,
+     "ours": "-296100",
+     "compositio": "-296100",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 7,
+     "ours": "-232400",
+     "compositio": "-232400",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 9,
+     "ours": "15261300",
+     "compositio": "15261300",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 11,
+     "ours": "-12677016",
+     "compositio": "-12677016",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 13,
+     "ours": "-48704180",
+     "compositio": "-48704180",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 17,
+     "ours": "-1614997020",
+     "compositio": "-1614997020",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 19,
+     "ours": "-4164303080",
+     "compositio": "-4164303080",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 23,
+     "ours": "9682888080",
+     "compositio": "9682888080",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 25,
+     "ours": "-21066627500",
+     "compositio": "-21066627500",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 27,
+     "ours": "-55092131640",
+     "compositio": "-55092131640",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 29,
+     "ours": "18989656620",
+     "compositio": "18989656620",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 31,
+     "ours": "-26092195136",
+     "compositio": "-26092195136",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 37,
+     "ours": "-502226489060",
+     "compositio": "-502226489060",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 41,
+     "status": "missing"
+    },
+    {
+     "q": 43,
+     "status": "missing"
+    },
+    {
+     "q": 47,
+     "status": "missing"
+    },
+    {
+     "q": 49,
+     "ours": "8990548134820",
+     "compositio": "8990548134820",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 53,
+     "status": "missing"
+    },
+    {
+     "q": 59,
+     "status": "missing"
+    },
+    {
+     "q": 61,
+     "status": "missing"
+    },
+    {
+     "q": 67,
+     "status": "missing"
+    },
+    {
+     "q": 71,
+     "status": "missing"
+    },
+    {
+     "q": 73,
+     "status": "missing"
+    },
+    {
+     "q": 79,
+     "status": "missing"
+    },
+    {
+     "q": 81,
+     "ours": "-656093096816796",
+     "compositio": "-656093096816796",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 83,
+     "status": "missing"
+    },
+    {
+     "q": 89,
+     "status": "missing"
+    },
+    {
+     "q": 97,
+     "status": "missing"
+    },
+    {
+     "q": 101,
+     "status": "missing"
+    },
+    {
+     "q": 103,
+     "status": "missing"
+    },
+    {
+     "q": 107,
+     "status": "missing"
+    },
+    {
+     "q": 109,
+     "status": "missing"
+    },
+    {
+     "q": 113,
+     "status": "missing"
+    },
+    {
+     "q": 121,
+     "ours": "-8853077995578476",
+     "compositio": "-8853077995578476",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 125,
+     "ours": "-4771707203812500",
+     "compositio": "-4771707203812500",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 127,
+     "status": "missing"
+    },
+    {
+     "q": 131,
+     "status": "missing"
+    },
+    {
+     "q": 137,
+     "status": "missing"
+    },
+    {
+     "q": 139,
+     "status": "missing"
+    },
+    {
+     "q": 149,
+     "status": "missing"
+    },
+    {
+     "q": 151,
+     "status": "missing"
+    },
+    {
+     "q": 157,
+     "status": "missing"
+    },
+    {
+     "q": 163,
+     "status": "missing"
+    },
+    {
+     "q": 167,
+     "status": "missing"
+    },
+    {
+     "q": 169,
+     "ours": "-98477092808401100",
+     "compositio": "-98477092808401100",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 173,
+     "status": "missing"
+    },
+    {
+     "q": 179,
+     "status": "missing"
+    },
+    {
+     "q": 181,
+     "status": "missing"
+    },
+    {
+     "q": 191,
+     "status": "missing"
+    },
+    {
+     "q": 193,
+     "status": "missing"
+    },
+    {
+     "q": 197,
+     "status": "missing"
+    },
+    {
+     "q": 199,
+     "status": "missing"
+    }
+   ],
+   "compositio_polynomials": [
+    {
+     "p": 3,
+     "ok": true,
+     "convention": "X^4 - lambda_p X^3 + ..."
+    },
+    {
+     "p": 5,
+     "ok": true,
+     "convention": "X^4 - lambda_p X^3 + ..."
+    },
+    {
+     "p": 7,
+     "ok": true,
+     "convention": "X^4 - lambda_p X^3 + ..."
+    },
+    {
+     "p": 11,
+     "ok": true,
+     "convention": "X^4 - lambda_p X^3 + ..."
+    },
+    {
+     "p": 13,
+     "ok": true,
+     "convention": "X^4 - lambda_p X^3 + ..."
+    }
+   ],
+   "numerical_recognition": {
+    "3": [
+     "ok (largest coordinate radius 1.3e-59)"
+    ],
+    "5": [
+     "ok (largest coordinate radius 2.3e-57)"
+    ],
+    "7": [
+     "ok (largest coordinate radius 1.6e-55)"
+    ],
+    "9": [
+     "ok (largest coordinate radius 3.2e-55)"
+    ],
+    "11": [
+     "ok (largest coordinate radius 1.4e-53)"
+    ],
+    "13": [
+     "ok (largest coordinate radius 4.6e-52)"
+    ],
+    "17": [
+     "ok (largest coordinate radius 4.5e-50)"
+    ],
+    "19": [
+     "ok (largest coordinate radius 4.5e-48)"
+    ],
+    "23": [
+     "ok (largest coordinate radius 6.9e-47)"
+    ],
+    "25": [
+     "ok (largest coordinate radius 1.1e-50)"
+    ],
+    "29": [
+     "ok (largest coordinate radius 7.8e-45)"
+    ],
+    "31": [
+     "ok (largest coordinate radius 2.6e-44)"
+    ],
+    "37": [
+     "ok (largest coordinate radius 3.2e-41)"
+    ],
+    "49": [
+     "ok (largest coordinate radius 2.1e-47)"
+    ],
+    "121": [
+     "ok (largest coordinate radius 1.1e-42)"
+    ],
+    "169": [
+     "ok (largest coordinate radius 2.1e-40)"
+    ]
+   }
+  },
+  "4,1,1": {
+   "lambda": "4,1,1",
+   "irrep_dim": 10,
+   "m": 1,
+   "compositio_traces_count": null,
+   "m_lift_compositio": 0,
+   "m_nonlift_compositio": 1,
+   "lift_motive_compositio": null,
+   "orbits": [
+    {
+     "index": 0,
+     "degree": 1,
+     "field": [
+      "1608",
+      "1"
+     ],
+     "field_reduction": "rational",
+     "is_lift": false,
+     "lift": null,
+     "lmfdb_multiplicity": 10,
+     "eigenvalues": {
+      "3": [
+       "-1608"
+      ],
+      "5": [
+       "57180"
+      ],
+      "7": [
+       "1738288"
+      ],
+      "11": [
+       "89636712"
+      ],
+      "13": [
+       "160643404"
+      ],
+      "17": [
+       "-26201628"
+      ],
+      "19": [
+       "2055792664"
+      ],
+      "23": [
+       "-18824103024"
+      ],
+      "29": [
+       "85262548524"
+      ],
+      "31": [
+       "67437001408"
+      ],
+      "37": [
+       "-45554399972"
+      ]
+     },
+     "eigenvalues_T1": {
+      "9": [
+       "-5003208"
+      ],
+      "25": [
+       "-12058432500"
+      ],
+      "49": [
+       "-214781567504"
+      ],
+      "121": [
+       "306640073859240"
+      ],
+      "169": [
+       "889278317557084"
+      ]
+     },
+     "eigenvalues_Tp2": {
+      "9": [
+       "-3130911"
+      ],
+      "25": [
+       "25719918025"
+      ],
+      "49": [
+       "-997557449727"
+      ],
+      "121": [
+       "70178610576481"
+      ],
+      "169": [
+       "-41180459385917175"
+      ]
+     },
+     "sources": {
+      "3": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "5": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "7": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "9": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "Compositio trace at q = 9"
+      ],
+      "11": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "13": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "17": [
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "19": [
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "23": [
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "25": [
+       "numerical (2 points)"
+      ],
+      "29": [
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "31": [
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "37": [
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "49": [
+       "numerical (2 points)",
+       "Compositio trace at q = 49"
+      ],
+      "121": [
+       "numerical (2 points)",
+       "Compositio trace at q = 121"
+      ],
+      "169": [
+       "numerical (2 points)",
+       "Compositio trace at q = 169"
+      ]
+     },
+     "ramanujan_max_ratio": 0.34672151179165206,
+     "notes": [
+      "q=41: Compositio trace not used (no numerical check available)",
+      "q=43: Compositio trace not used (no numerical check available)",
+      "q=47: Compositio trace not used (no numerical check available)",
+      "q=53: Compositio trace not used (no numerical check available)",
+      "q=59: Compositio trace not used (no numerical check available)",
+      "q=61: Compositio trace not used (no numerical check available)",
+      "q=67: Compositio trace not used (no numerical check available)",
+      "q=71: Compositio trace not used (no numerical check available)",
+      "q=73: Compositio trace not used (no numerical check available)",
+      "q=79: Compositio trace not used (no numerical check available)",
+      "q=83: Compositio trace not used (no numerical check available)",
+      "q=89: Compositio trace not used (no numerical check available)",
+      "q=97: Compositio trace not used (no numerical check available)",
+      "q=101: Compositio trace not used (no numerical check available)",
+      "q=103: Compositio trace not used (no numerical check available)",
+      "q=107: Compositio trace not used (no numerical check available)",
+      "q=109: Compositio trace not used (no numerical check available)",
+      "q=113: Compositio trace not used (no numerical check available)",
+      "q=127: Compositio trace not used (no numerical check available)",
+      "q=131: Compositio trace not used (no numerical check available)",
+      "q=137: Compositio trace not used (no numerical check available)",
+      "q=139: Compositio trace not used (no numerical check available)",
+      "q=149: Compositio trace not used (no numerical check available)",
+      "q=151: Compositio trace not used (no numerical check available)",
+      "q=157: Compositio trace not used (no numerical check available)",
+      "q=163: Compositio trace not used (no numerical check available)",
+      "q=167: Compositio trace not used (no numerical check available)",
+      "q=173: Compositio trace not used (no numerical check available)",
+      "q=179: Compositio trace not used (no numerical check available)",
+      "q=181: Compositio trace not used (no numerical check available)",
+      "q=191: Compositio trace not used (no numerical check available)",
+      "q=193: Compositio trace not used (no numerical check available)",
+      "q=197: Compositio trace not used (no numerical check available)",
+      "q=199: Compositio trace not used (no numerical check available)"
+     ]
+    }
+   ],
+   "verification": [
+    {
+     "q": 3,
+     "ours": "-1608",
+     "compositio": "-1608",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 5,
+     "ours": "57180",
+     "compositio": "57180",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 7,
+     "ours": "1738288",
+     "compositio": "1738288",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 9,
+     "ours": "718452",
+     "compositio": "718452",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 11,
+     "ours": "89636712",
+     "compositio": "89636712",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 13,
+     "ours": "160643404",
+     "compositio": "160643404",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 17,
+     "ours": "-26201628",
+     "compositio": "-26201628",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 19,
+     "ours": "2055792664",
+     "compositio": "2055792664",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 23,
+     "ours": "-18824103024",
+     "compositio": "-18824103024",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 25,
+     "ours": "60377314900",
+     "compositio": "377314900",
+     "ok": false,
+     "sum_over": "all orbits",
+     "note": "Compositio value 0377314900 looks truncated (leading digits lost; ours 60377314900): defect of the Compositio data"
+    },
+    {
+     "q": 27,
+     "ours": "-68873159736",
+     "compositio": "-68873159736",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 29,
+     "ours": "85262548524",
+     "compositio": "85262548524",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 31,
+     "ours": "67437001408",
+     "compositio": "67437001408",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 37,
+     "ours": "-45554399972",
+     "compositio": "-45554399972",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 41,
+     "status": "missing"
+    },
+    {
+     "q": 43,
+     "status": "missing"
+    },
+    {
+     "q": 47,
+     "status": "missing"
+    },
+    {
+     "q": 49,
+     "ours": "-3660313924700",
+     "compositio": "-3660313924700",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 53,
+     "status": "missing"
+    },
+    {
+     "q": 59,
+     "status": "missing"
+    },
+    {
+     "q": 61,
+     "status": "missing"
+    },
+    {
+     "q": 67,
+     "status": "missing"
+    },
+    {
+     "q": 71,
+     "status": "missing"
+    },
+    {
+     "q": 73,
+     "status": "missing"
+    },
+    {
+     "q": 79,
+     "status": "missing"
+    },
+    {
+     "q": 81,
+     "ours": "-676385786351772",
+     "compositio": "-676385786351772",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 83,
+     "status": "missing"
+    },
+    {
+     "q": 89,
+     "status": "missing"
+    },
+    {
+     "q": 97,
+     "status": "missing"
+    },
+    {
+     "q": 101,
+     "status": "missing"
+    },
+    {
+     "q": 103,
+     "status": "missing"
+    },
+    {
+     "q": 107,
+     "status": "missing"
+    },
+    {
+     "q": 109,
+     "status": "missing"
+    },
+    {
+     "q": 113,
+     "status": "missing"
+    },
+    {
+     "q": 121,
+     "ours": "-7134883249851500",
+     "compositio": "-7134883249851500",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 125,
+     "ours": "10320071147419500",
+     "compositio": "10320071147419500",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 127,
+     "status": "missing"
+    },
+    {
+     "q": 131,
+     "status": "missing"
+    },
+    {
+     "q": 137,
+     "status": "missing"
+    },
+    {
+     "q": 139,
+     "status": "missing"
+    },
+    {
+     "q": 149,
+     "status": "missing"
+    },
+    {
+     "q": 151,
+     "status": "missing"
+    },
+    {
+     "q": 157,
+     "status": "missing"
+    },
+    {
+     "q": 163,
+     "status": "missing"
+    },
+    {
+     "q": 167,
+     "status": "missing"
+    },
+    {
+     "q": 169,
+     "ours": "-100292469249142988",
+     "compositio": "-100292469249142988",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 173,
+     "status": "missing"
+    },
+    {
+     "q": 179,
+     "status": "missing"
+    },
+    {
+     "q": 181,
+     "status": "missing"
+    },
+    {
+     "q": 191,
+     "status": "missing"
+    },
+    {
+     "q": 193,
+     "status": "missing"
+    },
+    {
+     "q": 197,
+     "status": "missing"
+    },
+    {
+     "q": 199,
+     "status": "missing"
+    }
+   ],
+   "compositio_polynomials": [
+    {
+     "p": 3,
+     "ok": true,
+     "convention": "X^4 - lambda_p X^3 + ..."
+    },
+    {
+     "p": 5,
+     "ok": true,
+     "convention": "X^4 - lambda_p X^3 + ..."
+    },
+    {
+     "p": 7,
+     "ok": true,
+     "convention": "X^4 - lambda_p X^3 + ..."
+    },
+    {
+     "p": 11,
+     "ok": true,
+     "convention": "X^4 - lambda_p X^3 + ..."
+    },
+    {
+     "p": 13,
+     "ok": true,
+     "convention": "X^4 - lambda_p X^3 + ..."
+    }
+   ],
+   "numerical_recognition": {
+    "3": [
+     "ok (largest coordinate radius 1.5e-58)"
+    ],
+    "5": [
+     "ok (largest coordinate radius 1.6e-55)"
+    ],
+    "7": [
+     "ok (largest coordinate radius 3.1e-53)"
+    ],
+    "9": [
+     "ok (largest coordinate radius 7.6e-54)"
+    ],
+    "11": [
+     "ok (largest coordinate radius 9.8e-51)"
+    ],
+    "13": [
+     "ok (largest coordinate radius 5e-50)"
+    ],
+    "17": [
+     "ok (largest coordinate radius 2.5e-48)"
+    ],
+    "19": [
+     "ok (largest coordinate radius 9.9e-47)"
+    ],
+    "23": [
+     "ok (largest coordinate radius 3e-46)"
+    ],
+    "25": [
+     "ok (largest coordinate radius 2e-48)"
+    ],
+    "29": [
+     "ok (largest coordinate radius 4.1e-44)"
+    ],
+    "31": [
+     "ok (largest coordinate radius 1.7e-43)"
+    ],
+    "37": [
+     "ok (largest coordinate radius 3.3e-40)"
+    ],
+    "49": [
+     "ok (largest coordinate radius 1.4e-45)"
+    ],
+    "121": [
+     "ok (largest coordinate radius 1.8e-41)"
+    ],
+    "169": [
+     "ok (largest coordinate radius 1.3e-39)"
+    ]
+   }
+  },
+  "3,3": {
+   "lambda": "3,3",
+   "irrep_dim": 5,
+   "m": 1,
+   "compositio_traces_count": null,
+   "m_lift_compositio": 0,
+   "m_nonlift_compositio": 1,
+   "lift_motive_compositio": null,
+   "orbits": [
+    {
+     "index": 0,
+     "degree": 1,
+     "field": [
+      "1608",
+      "1"
+     ],
+     "field_reduction": "rational",
+     "is_lift": false,
+     "lift": null,
+     "lmfdb_multiplicity": 5,
+     "eigenvalues": {
+      "3": [
+       "-1608"
+      ],
+      "5": [
+       "57180"
+      ],
+      "7": [
+       "1738288"
+      ],
+      "11": [
+       "89636712"
+      ],
+      "13": [
+       "160643404"
+      ],
+      "17": [
+       "-26201628"
+      ],
+      "19": [
+       "2055792664"
+      ],
+      "23": [
+       "-18824103024"
+      ],
+      "29": [
+       "85262548524"
+      ],
+      "31": [
+       "67437001408"
+      ],
+      "37": [
+       "-45554399972"
+      ]
+     },
+     "eigenvalues_T1": {
+      "9": [
+       "-5003208"
+      ],
+      "25": [
+       "-12058432500"
+      ],
+      "49": [
+       "-214781567504"
+      ],
+      "121": [
+       "306640073859240"
+      ],
+      "169": [
+       "889278317557084"
+      ]
+     },
+     "eigenvalues_Tp2": {
+      "9": [
+       "-3130911"
+      ],
+      "25": [
+       "25719918025"
+      ],
+      "49": [
+       "-997557449727"
+      ],
+      "121": [
+       "70178610576481"
+      ],
+      "169": [
+       "-41180459385917175"
+      ]
+     },
+     "sources": {
+      "3": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "5": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "7": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "9": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "Compositio trace at q = 9"
+      ],
+      "11": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "13": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "17": [
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "19": [
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "23": [
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "25": [
+       "numerical (2 points)",
+       "Compositio trace at q = 25"
+      ],
+      "29": [
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "31": [
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "37": [
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "49": [
+       "numerical (2 points)",
+       "Compositio trace at q = 49"
+      ],
+      "121": [
+       "numerical (2 points)",
+       "Compositio trace at q = 121"
+      ],
+      "169": [
+       "numerical (2 points)",
+       "Compositio trace at q = 169"
+      ]
+     },
+     "ramanujan_max_ratio": 0.34672151179165206,
+     "notes": [
+      "q=41: Compositio trace not used (no numerical check available)",
+      "q=43: Compositio trace not used (no numerical check available)",
+      "q=47: Compositio trace not used (no numerical check available)",
+      "q=53: Compositio trace not used (no numerical check available)",
+      "q=59: Compositio trace not used (no numerical check available)",
+      "q=61: Compositio trace not used (no numerical check available)",
+      "q=67: Compositio trace not used (no numerical check available)",
+      "q=71: Compositio trace not used (no numerical check available)",
+      "q=73: Compositio trace not used (no numerical check available)",
+      "q=79: Compositio trace not used (no numerical check available)",
+      "q=83: Compositio trace not used (no numerical check available)",
+      "q=89: Compositio trace not used (no numerical check available)",
+      "q=97: Compositio trace not used (no numerical check available)",
+      "q=101: Compositio trace not used (no numerical check available)",
+      "q=103: Compositio trace not used (no numerical check available)",
+      "q=107: Compositio trace not used (no numerical check available)",
+      "q=109: Compositio trace not used (no numerical check available)",
+      "q=113: Compositio trace not used (no numerical check available)",
+      "q=127: Compositio trace not used (no numerical check available)",
+      "q=131: Compositio trace not used (no numerical check available)",
+      "q=137: Compositio trace not used (no numerical check available)",
+      "q=139: Compositio trace not used (no numerical check available)",
+      "q=149: Compositio trace not used (no numerical check available)",
+      "q=151: Compositio trace not used (no numerical check available)",
+      "q=157: Compositio trace not used (no numerical check available)",
+      "q=163: Compositio trace not used (no numerical check available)",
+      "q=167: Compositio trace not used (no numerical check available)",
+      "q=173: Compositio trace not used (no numerical check available)",
+      "q=179: Compositio trace not used (no numerical check available)",
+      "q=181: Compositio trace not used (no numerical check available)",
+      "q=191: Compositio trace not used (no numerical check available)",
+      "q=193: Compositio trace not used (no numerical check available)",
+      "q=197: Compositio trace not used (no numerical check available)",
+      "q=199: Compositio trace not used (no numerical check available)"
+     ]
+    }
+   ],
+   "verification": [
+    {
+     "q": 3,
+     "ours": "-1608",
+     "compositio": "-1608",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 5,
+     "ours": "57180",
+     "compositio": "57180",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 7,
+     "ours": "1738288",
+     "compositio": "1738288",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 9,
+     "ours": "718452",
+     "compositio": "718452",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 11,
+     "ours": "89636712",
+     "compositio": "89636712",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 13,
+     "ours": "160643404",
+     "compositio": "160643404",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 17,
+     "ours": "-26201628",
+     "compositio": "-26201628",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 19,
+     "ours": "2055792664",
+     "compositio": "2055792664",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 23,
+     "ours": "-18824103024",
+     "compositio": "-18824103024",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 25,
+     "ours": "60377314900",
+     "compositio": "60377314900",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 27,
+     "ours": "-68873159736",
+     "compositio": "-68873159736",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 29,
+     "ours": "85262548524",
+     "compositio": "85262548524",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 31,
+     "ours": "67437001408",
+     "compositio": "67437001408",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 37,
+     "ours": "-45554399972",
+     "compositio": "-45554399972",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 41,
+     "status": "missing"
+    },
+    {
+     "q": 43,
+     "status": "missing"
+    },
+    {
+     "q": 47,
+     "status": "missing"
+    },
+    {
+     "q": 49,
+     "ours": "-3660313924700",
+     "compositio": "-3660313924700",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 53,
+     "status": "missing"
+    },
+    {
+     "q": 59,
+     "status": "missing"
+    },
+    {
+     "q": 61,
+     "status": "missing"
+    },
+    {
+     "q": 67,
+     "status": "missing"
+    },
+    {
+     "q": 71,
+     "status": "missing"
+    },
+    {
+     "q": 73,
+     "status": "missing"
+    },
+    {
+     "q": 79,
+     "status": "missing"
+    },
+    {
+     "q": 81,
+     "ours": "-676385786351772",
+     "compositio": "-676385786351772",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 83,
+     "status": "missing"
+    },
+    {
+     "q": 89,
+     "status": "missing"
+    },
+    {
+     "q": 97,
+     "status": "missing"
+    },
+    {
+     "q": 101,
+     "status": "missing"
+    },
+    {
+     "q": 103,
+     "status": "missing"
+    },
+    {
+     "q": 107,
+     "status": "missing"
+    },
+    {
+     "q": 109,
+     "status": "missing"
+    },
+    {
+     "q": 113,
+     "status": "missing"
+    },
+    {
+     "q": 121,
+     "ours": "-7134883249851500",
+     "compositio": "-7134883249851500",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 125,
+     "ours": "10320071147419500",
+     "compositio": "10320071147419500",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 127,
+     "status": "missing"
+    },
+    {
+     "q": 131,
+     "status": "missing"
+    },
+    {
+     "q": 137,
+     "status": "missing"
+    },
+    {
+     "q": 139,
+     "status": "missing"
+    },
+    {
+     "q": 149,
+     "status": "missing"
+    },
+    {
+     "q": 151,
+     "status": "missing"
+    },
+    {
+     "q": 157,
+     "status": "missing"
+    },
+    {
+     "q": 163,
+     "status": "missing"
+    },
+    {
+     "q": 167,
+     "status": "missing"
+    },
+    {
+     "q": 169,
+     "ours": "-100292469249142988",
+     "compositio": "-100292469249142988",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 173,
+     "status": "missing"
+    },
+    {
+     "q": 179,
+     "status": "missing"
+    },
+    {
+     "q": 181,
+     "status": "missing"
+    },
+    {
+     "q": 191,
+     "status": "missing"
+    },
+    {
+     "q": 193,
+     "status": "missing"
+    },
+    {
+     "q": 197,
+     "status": "missing"
+    },
+    {
+     "q": 199,
+     "status": "missing"
+    }
+   ],
+   "compositio_polynomials": [
+    {
+     "p": 3,
+     "ok": true,
+     "convention": "X^4 - lambda_p X^3 + ..."
+    },
+    {
+     "p": 5,
+     "ok": true,
+     "convention": "X^4 - lambda_p X^3 + ..."
+    },
+    {
+     "p": 7,
+     "ok": true,
+     "convention": "X^4 - lambda_p X^3 + ..."
+    },
+    {
+     "p": 11,
+     "ok": true,
+     "convention": "X^4 - lambda_p X^3 + ..."
+    },
+    {
+     "p": 13,
+     "ok": true,
+     "convention": "X^4 - lambda_p X^3 + ..."
+    }
+   ],
+   "numerical_recognition": {
+    "3": [
+     "ok (largest coordinate radius 1.2e-59)"
+    ],
+    "5": [
+     "ok (largest coordinate radius 3.7e-56)"
+    ],
+    "7": [
+     "ok (largest coordinate radius 1.4e-52)"
+    ],
+    "9": [
+     "ok (largest coordinate radius 2e-51)"
+    ],
+    "11": [
+     "ok (largest coordinate radius 4.1e-47)"
+    ],
+    "13": [
+     "ok (largest coordinate radius 1.5e-44)"
+    ],
+    "17": [
+     "ok (largest coordinate radius 6.1e-42)"
+    ],
+    "19": [
+     "ok (largest coordinate radius 2.1e-41)"
+    ],
+    "23": [
+     "ok (largest coordinate radius 8.7e-41)"
+    ],
+    "25": [
+     "ok (largest coordinate radius 3.2e-41)"
+    ],
+    "29": [
+     "ok (largest coordinate radius 5.5e-39)"
+    ],
+    "31": [
+     "ok (largest coordinate radius 2.8e-38)"
+    ],
+    "37": [
+     "ok (largest coordinate radius 3.6e-37)"
+    ],
+    "49": [
+     "ok (largest coordinate radius 3.3e-37)"
+    ],
+    "121": [
+     "ok (largest coordinate radius 7.8e-31)"
+    ],
+    "169": [
+     "ok (largest coordinate radius 4.9e-29)"
+    ]
+   }
+  },
+  "3,2,1": {
+   "lambda": "3,2,1",
+   "irrep_dim": 16,
+   "m": 3,
+   "compositio_traces_count": null,
+   "m_lift_compositio": 0,
+   "m_nonlift_compositio": 3,
+   "lift_motive_compositio": null,
+   "orbits": [
+    {
+     "index": 0,
+     "degree": 1,
+     "field": [
+      "-3960",
+      "1"
+     ],
+     "field_reduction": "rational",
+     "is_lift": false,
+     "lift": null,
+     "lmfdb_multiplicity": 16,
+     "eigenvalues": {
+      "3": [
+       "3960"
+      ],
+      "5": [
+       "68700"
+      ],
+      "7": [
+       "1044400"
+      ],
+      "11": [
+       "98044584"
+      ],
+      "13": [
+       "-71686580"
+      ],
+      "17": [
+       "-817160220"
+      ],
+      "19": [
+       "-9367402280"
+      ],
+      "23": [
+       "-8390004720"
+      ],
+      "29": [
+       "-44892141780"
+      ],
+      "31": [
+       "-59553455936"
+      ],
+      "37": [
+       "1004221926940"
+      ]
+     },
+     "eigenvalues_T1": {
+      "9": [
+       "-1001160"
+      ],
+      "25": [
+       "-4550272500"
+      ],
+      "49": [
+       "-546096254480"
+      ],
+      "121": [
+       "226084679045544"
+      ],
+      "169": [
+       "-3913420881171620"
+      ]
+     },
+     "eigenvalues_Tp2": {
+      "9": [
+       "-2041119"
+      ],
+      "25": [
+       "-10370744375"
+      ],
+      "49": [
+       "-609228451839"
+      ],
+      "121": [
+       "2534288267089249"
+      ],
+      "169": [
+       "587292700945161"
+      ]
+     },
+     "sources": {
+      "3": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)"
+      ],
+      "5": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)"
+      ],
+      "7": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)"
+      ],
+      "9": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)"
+      ],
+      "11": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)"
+      ],
+      "13": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)"
+      ],
+      "17": [
+       "numerical (2 points)"
+      ],
+      "19": [
+       "numerical (2 points)"
+      ],
+      "23": [
+       "numerical (2 points)"
+      ],
+      "25": [
+       "numerical (2 points)"
+      ],
+      "29": [
+       "numerical (2 points)"
+      ],
+      "31": [
+       "numerical (2 points)"
+      ],
+      "37": [
+       "numerical (2 points)"
+      ],
+      "49": [
+       "numerical (2 points)"
+      ],
+      "121": [
+       "numerical (2 points)"
+      ],
+      "169": [
+       "numerical (2 points)"
+      ]
+     },
+     "ramanujan_max_ratio": 0.601045254806678,
+     "notes": []
+    },
+    {
+     "index": 1,
+     "degree": 1,
+     "field": [
+      "-120",
+      "1"
+     ],
+     "field_reduction": "rational",
+     "is_lift": false,
+     "lift": null,
+     "lmfdb_multiplicity": 16,
+     "eigenvalues": {
+      "3": [
+       "120"
+      ],
+      "5": [
+       "-38820"
+      ],
+      "7": [
+       "-1697360"
+      ],
+      "11": [
+       "-17566296"
+      ],
+      "13": [
+       "-262503860"
+      ],
+      "17": [
+       "1854097380"
+      ],
+      "19": [
+       "2017963480"
+      ],
+      "23": [
+       "-12947862000"
+      ],
+      "29": [
+       "-71448399060"
+      ],
+      "31": [
+       "-177812338496"
+      ],
+      "37": [
+       "168986491420"
+      ]
+     },
+     "eigenvalues_T1": {
+      "9": [
+       "1901880"
+      ],
+      "25": [
+       "-15164800500"
+      ],
+      "49": [
+       "-230682893840"
+      ],
+      "121": [
+       "-368400439075416"
+      ],
+      "169": [
+       "3311335496807260"
+      ]
+     },
+     "eigenvalues_Tp2": {
+      "9": [
+       "-26417439"
+      ],
+      "25": [
+       "39489198025"
+      ],
+      "49": [
+       "-1026862366719"
+      ],
+      "121": [
+       "-230541130153631"
+      ],
+      "169": [
+       "-29565229449977079"
+      ]
+     },
+     "sources": {
+      "3": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)"
+      ],
+      "5": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)"
+      ],
+      "7": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)"
+      ],
+      "9": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)"
+      ],
+      "11": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)"
+      ],
+      "13": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)"
+      ],
+      "17": [
+       "numerical (2 points)"
+      ],
+      "19": [
+       "numerical (2 points)"
+      ],
+      "23": [
+       "numerical (2 points)"
+      ],
+      "25": [
+       "numerical (2 points)"
+      ],
+      "29": [
+       "numerical (2 points)"
+      ],
+      "31": [
+       "numerical (2 points)"
+      ],
+      "37": [
+       "numerical (2 points)"
+      ],
+      "49": [
+       "numerical (2 points)"
+      ],
+      "121": [
+       "numerical (2 points)"
+      ],
+      "169": [
+       "numerical (2 points)"
+      ]
+     },
+     "ramanujan_max_ratio": 0.29019451433090704,
+     "notes": []
+    },
+    {
+     "index": 2,
+     "degree": 1,
+     "field": [
+      "840",
+      "1"
+     ],
+     "field_reduction": "rational",
+     "is_lift": false,
+     "lift": null,
+     "lmfdb_multiplicity": 16,
+     "eigenvalues": {
+      "3": [
+       "-840"
+      ],
+      "5": [
+       "-296100"
+      ],
+      "7": [
+       "-232400"
+      ],
+      "11": [
+       "-12677016"
+      ],
+      "13": [
+       "-48704180"
+      ],
+      "17": [
+       "-1614997020"
+      ],
+      "19": [
+       "-4164303080"
+      ],
+      "23": [
+       "9682888080"
+      ],
+      "29": [
+       "18989656620"
+      ],
+      "31": [
+       "-26092195136"
+      ],
+      "37": [
+       "-502226489060"
+      ]
+     },
+     "eigenvalues_T1": {
+      "9": [
+       "-7740360"
+      ],
+      "25": [
+       "4526527500"
+      ],
+      "49": [
+       "-1330388529680"
+      ],
+      "121": [
+       "26829225778344"
+      ],
+      "169": [
+       "-81859472442020"
+      ]
+     },
+     "eigenvalues_Tp2": {
+      "9": [
+       "3200481"
+      ],
+      "25": [
+       "27200775625"
+      ],
+      "49": [
+       "3844055874561"
+      ],
+      "121": [
+       "-4725935464040351"
+      ],
+      "169": [
+       "-51989874215163639"
+      ]
+     },
+     "sources": {
+      "3": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)"
+      ],
+      "5": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)"
+      ],
+      "7": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)"
+      ],
+      "9": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)"
+      ],
+      "11": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)"
+      ],
+      "13": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)"
+      ],
+      "17": [
+       "numerical (2 points)"
+      ],
+      "19": [
+       "numerical (2 points)"
+      ],
+      "23": [
+       "numerical (2 points)"
+      ],
+      "25": [
+       "numerical (2 points)"
+      ],
+      "29": [
+       "numerical (2 points)"
+      ],
+      "31": [
+       "numerical (2 points)"
+      ],
+      "37": [
+       "numerical (2 points)"
+      ],
+      "49": [
+       "numerical (2 points)"
+      ],
+      "121": [
+       "numerical (2 points)"
+      ],
+      "169": [
+       "numerical (2 points)"
+      ]
+     },
+     "ramanujan_max_ratio": 0.42374382600812016,
+     "notes": []
+    }
+   ],
+   "verification": [
+    {
+     "q": 3,
+     "ours": "3240",
+     "compositio": "3240",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 5,
+     "ours": "-266220",
+     "compositio": "-266220",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 7,
+     "ours": "-885360",
+     "compositio": "-885360",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 9,
+     "ours": "-38219940",
+     "compositio": "-38219940",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 11,
+     "ours": "67801272",
+     "compositio": "67801272",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 13,
+     "ours": "-382894620",
+     "compositio": "-382894620",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 17,
+     "ours": "-578059860",
+     "compositio": "-578059860",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 19,
+     "ours": "-11513741880",
+     "compositio": "-11513741880",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 23,
+     "ours": "-11654978640",
+     "compositio": "-11654978640",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 25,
+     "ours": "55357659900",
+     "compositio": "55357659900",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 27,
+     "ours": "21121530840",
+     "compositio": "21121530840",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 29,
+     "ours": "-97350884220",
+     "compositio": "-97350884220",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 31,
+     "ours": "-263457989568",
+     "compositio": "-263457989568",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 37,
+     "ours": "670981929300",
+     "compositio": "670981929300",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 41,
+     "status": "missing"
+    },
+    {
+     "q": 43,
+     "status": "missing"
+    },
+    {
+     "q": 47,
+     "status": "missing"
+    },
+    {
+     "q": 49,
+     "ours": "4459456459500",
+     "compositio": "4459456459500",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 53,
+     "status": "missing"
+    },
+    {
+     "q": 59,
+     "status": "missing"
+    },
+    {
+     "q": 61,
+     "status": "missing"
+    },
+    {
+     "q": 67,
+     "status": "missing"
+    },
+    {
+     "q": 71,
+     "status": "missing"
+    },
+    {
+     "q": 73,
+     "status": "missing"
+    },
+    {
+     "q": 79,
+     "status": "missing"
+    },
+    {
+     "q": 81,
+     "ours": "-697117095199188",
+     "compositio": "-697117095199188",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 83,
+     "status": "missing"
+    },
+    {
+     "q": 89,
+     "status": "missing"
+    },
+    {
+     "q": 97,
+     "status": "missing"
+    },
+    {
+     "q": 101,
+     "status": "missing"
+    },
+    {
+     "q": 103,
+     "status": "missing"
+    },
+    {
+     "q": 107,
+     "status": "missing"
+    },
+    {
+     "q": 109,
+     "status": "missing"
+    },
+    {
+     "q": 113,
+     "status": "missing"
+    },
+    {
+     "q": 121,
+     "ours": "-12647899594266948",
+     "compositio": "-12647899594266948",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 125,
+     "ours": "-8756797293805500",
+     "compositio": "-8756797293805500",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 127,
+     "status": "missing"
+    },
+    {
+     "q": 131,
+     "status": "missing"
+    },
+    {
+     "q": 137,
+     "status": "missing"
+    },
+    {
+     "q": 139,
+     "status": "missing"
+    },
+    {
+     "q": 149,
+     "status": "missing"
+    },
+    {
+     "q": 151,
+     "status": "missing"
+    },
+    {
+     "q": 157,
+     "status": "missing"
+    },
+    {
+     "q": 163,
+     "status": "missing"
+    },
+    {
+     "q": 167,
+     "status": "missing"
+    },
+    {
+     "q": 169,
+     "ours": "-214730703030663780",
+     "compositio": "-214730703030663780",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 173,
+     "status": "missing"
+    },
+    {
+     "q": 179,
+     "status": "missing"
+    },
+    {
+     "q": 181,
+     "status": "missing"
+    },
+    {
+     "q": 191,
+     "status": "missing"
+    },
+    {
+     "q": 193,
+     "status": "missing"
+    },
+    {
+     "q": 197,
+     "status": "missing"
+    },
+    {
+     "q": 199,
+     "status": "missing"
+    }
+   ],
+   "compositio_polynomials": [],
+   "numerical_recognition": {
+    "3": [
+     "ok (largest coordinate radius 5.1e-57)",
+     "ok (largest coordinate radius 1.5e-57)",
+     "ok (largest coordinate radius 4.5e-57)"
+    ],
+    "5": [
+     "ok (largest coordinate radius 1.1e-51)",
+     "ok (largest coordinate radius 3.4e-52)",
+     "ok (largest coordinate radius 9.9e-52)"
+    ],
+    "7": [
+     "ok (largest coordinate radius 2.1e-50)",
+     "ok (largest coordinate radius 6.3e-51)",
+     "ok (largest coordinate radius 1.8e-50)"
+    ],
+    "9": [
+     "ok (largest coordinate radius 1.5e-50)",
+     "ok (largest coordinate radius 4.5e-51)",
+     "ok (largest coordinate radius 1.3e-50)"
+    ],
+    "11": [
+     "ok (largest coordinate radius 3.2e-44)",
+     "ok (largest coordinate radius 9.8e-45)",
+     "ok (largest coordinate radius 2.9e-44)"
+    ],
+    "13": [
+     "ok (largest coordinate radius 1.1e-43)",
+     "ok (largest coordinate radius 3.4e-44)",
+     "ok (largest coordinate radius 1e-43)"
+    ],
+    "17": [
+     "ok (largest coordinate radius 1.1e-41)",
+     "ok (largest coordinate radius 3.3e-42)",
+     "ok (largest coordinate radius 9.8e-42)"
+    ],
+    "19": [
+     "ok (largest coordinate radius 8.3e-41)",
+     "ok (largest coordinate radius 2.5e-41)",
+     "ok (largest coordinate radius 7.4e-41)"
+    ],
+    "23": [
+     "ok (largest coordinate radius 1.5e-39)",
+     "ok (largest coordinate radius 4.5e-40)",
+     "ok (largest coordinate radius 1.3e-39)"
+    ],
+    "25": [
+     "ok (largest coordinate radius 1e-40)",
+     "ok (largest coordinate radius 3.2e-41)",
+     "ok (largest coordinate radius 9.3e-41)"
+    ],
+    "29": [
+     "ok (largest coordinate radius 9.5e-39)",
+     "ok (largest coordinate radius 2.9e-39)",
+     "ok (largest coordinate radius 8.5e-39)"
+    ],
+    "31": [
+     "ok (largest coordinate radius 8.2e-38)",
+     "ok (largest coordinate radius 2.5e-38)",
+     "ok (largest coordinate radius 7.3e-38)"
+    ],
+    "37": [
+     "ok (largest coordinate radius 9.2e-37)",
+     "ok (largest coordinate radius 2.8e-37)",
+     "ok (largest coordinate radius 8.2e-37)"
+    ],
+    "49": [
+     "ok (largest coordinate radius 5e-37)",
+     "ok (largest coordinate radius 1.5e-37)",
+     "ok (largest coordinate radius 4.5e-37)"
+    ],
+    "121": [
+     "ok (largest coordinate radius 2.7e-30)",
+     "ok (largest coordinate radius 8.2e-31)",
+     "ok (largest coordinate radius 2.4e-30)"
+    ],
+    "169": [
+     "ok (largest coordinate radius 1.8e-28)",
+     "ok (largest coordinate radius 5.5e-29)",
+     "ok (largest coordinate radius 1.6e-28)"
+    ]
+   }
+  },
+  "3,1,1,1": {
+   "lambda": "3,1,1,1",
+   "irrep_dim": 10,
+   "m": 2,
+   "compositio_traces_count": null,
+   "m_lift_compositio": 0,
+   "m_nonlift_compositio": 2,
+   "lift_motive_compositio": null,
+   "orbits": [
+    {
+     "index": 0,
+     "degree": 1,
+     "field": [
+      "-696",
+      "1"
+     ],
+     "field_reduction": "rational",
+     "is_lift": false,
+     "lift": null,
+     "lmfdb_multiplicity": 10,
+     "eigenvalues": {
+      "3": [
+       "696"
+      ],
+      "5": [
+       "-93348"
+      ],
+      "7": [
+       "1380400"
+      ],
+      "11": [
+       "-41930136"
+      ],
+      "13": [
+       "-25301684"
+      ],
+      "17": [
+       "-1767822876"
+      ],
+      "19": [
+       "-2136308456"
+      ],
+      "23": [
+       "-34253325936"
+      ],
+      "29": [
+       "178715058732"
+      ],
+      "31": [
+       "148715283136"
+      ],
+      "37": [
+       "34778261788"
+      ]
+     },
+     "eigenvalues_T1": {
+      "9": [
+       "719928"
+      ],
+      "25": [
+       "777151500"
+      ],
+      "49": [
+       "-907131490832"
+      ],
+      "121": [
+       "-517522377870168"
+      ],
+      "169": [
+       "-8023705393820324"
+      ]
+     },
+     "eigenvalues_Tp2": {
+      "9": [
+       "-22401567"
+      ],
+      "25": [
+       "-33013705271"
+      ],
+      "49": [
+       "2732751002625"
+      ],
+      "121": [
+       "2859361746407521"
+      ],
+      "169": [
+       "49522200826517769"
+      ]
+     },
+     "sources": {
+      "3": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)"
+      ],
+      "5": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)"
+      ],
+      "7": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)"
+      ],
+      "9": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)"
+      ],
+      "11": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)"
+      ],
+      "13": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)"
+      ],
+      "17": [
+       "numerical (2 points)"
+      ],
+      "19": [
+       "numerical (2 points)"
+      ],
+      "23": [
+       "numerical (2 points)"
+      ],
+      "25": [
+       "numerical (2 points)"
+      ],
+      "29": [
+       "numerical (2 points)"
+      ],
+      "31": [
+       "numerical (2 points)"
+      ],
+      "37": [
+       "numerical (2 points)"
+      ],
+      "49": [
+       "numerical (2 points)"
+      ],
+      "121": [
+       "numerical (2 points)"
+      ],
+      "169": [
+       "numerical (2 points)"
+      ]
+     },
+     "ramanujan_max_ratio": 0.524425723009101,
+     "notes": []
+    },
+    {
+     "index": 1,
+     "degree": 1,
+     "field": [
+      "3720",
+      "1"
+     ],
+     "field_reduction": "rational",
+     "is_lift": false,
+     "lift": null,
+     "lmfdb_multiplicity": 10,
+     "eigenvalues": {
+      "3": [
+       "-3720"
+      ],
+      "5": [
+       "206940"
+      ],
+      "7": [
+       "-783440"
+      ],
+      "11": [
+       "909480"
+      ],
+      "13": [
+       "-498679220"
+      ],
+      "17": [
+       "-1174771740"
+      ],
+      "19": [
+       "-3417394472"
+      ],
+      "23": [
+       "13970392080"
+      ],
+      "29": [
+       "-73611136212"
+      ],
+      "31": [
+       "30898770112"
+      ],
+      "37": [
+       "-4872242660"
+      ]
+     },
+     "eigenvalues_T1": {
+      "9": [
+       "-3572424"
+      ],
+      "25": [
+       "136831500"
+      ],
+      "49": [
+       "429647315440"
+      ],
+      "121": [
+       "-902609619118680"
+      ],
+      "169": [
+       "7032544442372956"
+      ]
+     },
+     "eigenvalues_Tp2": {
+      "9": [
+       "3829473"
+      ],
+      "25": [
+       "4298209225"
+      ],
+      "49": [
+       "-7916426567679"
+      ],
+      "121": [
+       "5338012249033057"
+      ],
+      "169": [
+       "101831742202577673"
+      ]
+     },
+     "sources": {
+      "3": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)"
+      ],
+      "5": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)"
+      ],
+      "7": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)"
+      ],
+      "9": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)"
+      ],
+      "11": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)"
+      ],
+      "13": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)"
+      ],
+      "17": [
+       "numerical (2 points)"
+      ],
+      "19": [
+       "numerical (2 points)"
+      ],
+      "23": [
+       "numerical (2 points)"
+      ],
+      "25": [
+       "numerical (2 points)"
+      ],
+      "29": [
+       "numerical (2 points)"
+      ],
+      "31": [
+       "numerical (2 points)"
+      ],
+      "37": [
+       "numerical (2 points)"
+      ],
+      "49": [
+       "numerical (2 points)"
+      ],
+      "121": [
+       "numerical (2 points)"
+      ],
+      "169": [
+       "numerical (2 points)"
+      ]
+     },
+     "ramanujan_max_ratio": 0.5510438222536881,
+     "notes": []
+    }
+   ],
+   "verification": [
+    {
+     "q": 3,
+     "ours": "-3024",
+     "compositio": "-3024",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 5,
+     "ours": "113592",
+     "compositio": "113592",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 7,
+     "ours": "596960",
+     "compositio": "596960",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 9,
+     "ours": "-32335128",
+     "compositio": "-32335128",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 11,
+     "ours": "-41020656",
+     "compositio": "-41020656",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 13,
+     "ours": "-523980904",
+     "compositio": "-523980904",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 17,
+     "ours": "-2942594616",
+     "compositio": "-2942594616",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 19,
+     "ours": "-5553702928",
+     "compositio": "-5553702928",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 23,
+     "ours": "-20282933856",
+     "compositio": "-20282933856",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 25,
+     "ours": "-84554942296",
+     "compositio": "-84554942296",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 27,
+     "ours": "-160792380720",
+     "compositio": "-160792380720",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 29,
+     "ours": "105103922520",
+     "compositio": "105103922520",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 31,
+     "ours": "179614053248",
+     "compositio": "179614053248",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 37,
+     "ours": "29906019128",
+     "compositio": "29906019128",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 41,
+     "status": "missing"
+    },
+    {
+     "q": 43,
+     "status": "missing"
+    },
+    {
+     "q": 47,
+     "status": "missing"
+    },
+    {
+     "q": 49,
+     "ours": "-10173741232312",
+     "compositio": "-10173741232312",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 53,
+     "status": "missing"
+    },
+    {
+     "q": 59,
+     "status": "missing"
+    },
+    {
+     "q": 61,
+     "status": "missing"
+    },
+    {
+     "q": 67,
+     "status": "missing"
+    },
+    {
+     "q": 71,
+     "status": "missing"
+    },
+    {
+     "q": 73,
+     "status": "missing"
+    },
+    {
+     "q": 79,
+     "status": "missing"
+    },
+    {
+     "q": 81,
+     "ours": "-247619705751864",
+     "compositio": "-247619705751864",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 83,
+     "status": "missing"
+    },
+    {
+     "q": 89,
+     "status": "missing"
+    },
+    {
+     "q": 97,
+     "status": "missing"
+    },
+    {
+     "q": 101,
+     "status": "missing"
+    },
+    {
+     "q": 103,
+     "status": "missing"
+    },
+    {
+     "q": 107,
+     "status": "missing"
+    },
+    {
+     "q": 109,
+     "status": "missing"
+    },
+    {
+     "q": 113,
+     "status": "missing"
+    },
+    {
+     "q": 121,
+     "ours": "16154783866365224",
+     "compositio": "16154783866365224",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 125,
+     "ours": "8296070115278808",
+     "compositio": "8296070115278808",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 127,
+     "status": "missing"
+    },
+    {
+     "q": 131,
+     "status": "missing"
+    },
+    {
+     "q": 137,
+     "status": "missing"
+    },
+    {
+     "q": 139,
+     "status": "missing"
+    },
+    {
+     "q": 149,
+     "status": "missing"
+    },
+    {
+     "q": 151,
+     "status": "missing"
+    },
+    {
+     "q": 157,
+     "status": "missing"
+    },
+    {
+     "q": 163,
+     "status": "missing"
+    },
+    {
+     "q": 167,
+     "status": "missing"
+    },
+    {
+     "q": 169,
+     "ours": "69136251927943784",
+     "compositio": "69136251927943784",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 173,
+     "status": "missing"
+    },
+    {
+     "q": 179,
+     "status": "missing"
+    },
+    {
+     "q": 181,
+     "status": "missing"
+    },
+    {
+     "q": 191,
+     "status": "missing"
+    },
+    {
+     "q": 193,
+     "status": "missing"
+    },
+    {
+     "q": 197,
+     "status": "missing"
+    },
+    {
+     "q": 199,
+     "status": "missing"
+    }
+   ],
+   "compositio_polynomials": [
+    {
+     "p": 3,
+     "ok": true,
+     "convention": "X^4 - lambda_p X^3 + ..."
+    }
+   ],
+   "numerical_recognition": {
+    "3": [
+     "ok (largest coordinate radius 1.1e-61)",
+     "ok (largest coordinate radius 5.8e-61)"
+    ],
+    "5": [
+     "ok (largest coordinate radius 2.6e-59)",
+     "ok (largest coordinate radius 1.6e-58)"
+    ],
+    "7": [
+     "ok (largest coordinate radius 2e-57)",
+     "ok (largest coordinate radius 1.6e-56)"
+    ],
+    "9": [
+     "ok (largest coordinate radius 2.9e-57)",
+     "ok (largest coordinate radius 1.9e-56)"
+    ],
+    "11": [
+     "ok (largest coordinate radius 2.4e-55)",
+     "ok (largest coordinate radius 2e-54)"
+    ],
+    "13": [
+     "ok (largest coordinate radius 7.1e-54)",
+     "ok (largest coordinate radius 6e-53)"
+    ],
+    "17": [
+     "ok (largest coordinate radius 4e-52)",
+     "ok (largest coordinate radius 2.2e-51)"
+    ],
+    "19": [
+     "ok (largest coordinate radius 2.5e-50)",
+     "ok (largest coordinate radius 1.1e-49)"
+    ],
+    "23": [
+     "ok (largest coordinate radius 5.1e-49)",
+     "ok (largest coordinate radius 2.1e-48)"
+    ],
+    "25": [
+     "ok (largest coordinate radius 2.6e-52)",
+     "ok (largest coordinate radius 2.4e-51)"
+    ],
+    "29": [
+     "ok (largest coordinate radius 6.1e-47)",
+     "ok (largest coordinate radius 2.2e-46)"
+    ],
+    "31": [
+     "ok (largest coordinate radius 1.8e-46)",
+     "ok (largest coordinate radius 7.1e-46)"
+    ],
+    "37": [
+     "ok (largest coordinate radius 2.9e-43)",
+     "ok (largest coordinate radius 9.2e-43)"
+    ],
+    "49": [
+     "ok (largest coordinate radius 2.9e-49)",
+     "ok (largest coordinate radius 2.5e-48)"
+    ],
+    "121": [
+     "ok (largest coordinate radius 8.2e-45)",
+     "ok (largest coordinate radius 4.9e-44)"
+    ],
+    "169": [
+     "ok (largest coordinate radius 1.3e-42)",
+     "ok (largest coordinate radius 5.1e-42)"
+    ]
+   }
+  },
+  "2,2,2": {
+   "lambda": "2,2,2",
+   "irrep_dim": 5,
+   "m": 1,
+   "compositio_traces_count": null,
+   "m_lift_compositio": 0,
+   "m_nonlift_compositio": 1,
+   "lift_motive_compositio": null,
+   "orbits": [
+    {
+     "index": 0,
+     "degree": 1,
+     "field": [
+      "840",
+      "1"
+     ],
+     "field_reduction": "rational",
+     "is_lift": false,
+     "lift": null,
+     "lmfdb_multiplicity": 5,
+     "eigenvalues": {
+      "3": [
+       "-840"
+      ],
+      "5": [
+       "-296100"
+      ],
+      "7": [
+       "-232400"
+      ],
+      "11": [
+       "-12677016"
+      ],
+      "13": [
+       "-48704180"
+      ],
+      "17": [
+       "-1614997020"
+      ],
+      "19": [
+       "-4164303080"
+      ],
+      "23": [
+       "9682888080"
+      ],
+      "29": [
+       "18989656620"
+      ],
+      "31": [
+       "-26092195136"
+      ],
+      "37": [
+       "-502226489060"
+      ]
+     },
+     "eigenvalues_T1": {
+      "9": [
+       "-7740360"
+      ],
+      "25": [
+       "4526527500"
+      ],
+      "49": [
+       "-1330388529680"
+      ],
+      "121": [
+       "26829225778344"
+      ],
+      "169": [
+       "-81859472442020"
+      ]
+     },
+     "eigenvalues_Tp2": {
+      "9": [
+       "3200481"
+      ],
+      "25": [
+       "27200775625"
+      ],
+      "49": [
+       "3844055874561"
+      ],
+      "121": [
+       "-4725935464040351"
+      ],
+      "169": [
+       "-51989874215163639"
+      ]
+     },
+     "sources": {
+      "3": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "5": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "7": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "9": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "Compositio trace at q = 9"
+      ],
+      "11": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "13": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "17": [
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "19": [
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "23": [
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "25": [
+       "numerical (2 points)",
+       "Compositio trace at q = 25"
+      ],
+      "29": [
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "31": [
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "37": [
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "49": [
+       "numerical (2 points)",
+       "Compositio trace at q = 49"
+      ],
+      "121": [
+       "numerical (2 points)",
+       "Compositio trace at q = 121"
+      ],
+      "169": [
+       "numerical (2 points)",
+       "Compositio trace at q = 169"
+      ]
+     },
+     "ramanujan_max_ratio": 0.42374382600812016,
+     "notes": [
+      "q=41: Compositio trace not used (no numerical check available)",
+      "q=43: Compositio trace not used (no numerical check available)",
+      "q=47: Compositio trace not used (no numerical check available)",
+      "q=53: Compositio trace not used (no numerical check available)",
+      "q=59: Compositio trace not used (no numerical check available)",
+      "q=61: Compositio trace not used (no numerical check available)",
+      "q=67: Compositio trace not used (no numerical check available)",
+      "q=71: Compositio trace not used (no numerical check available)",
+      "q=73: Compositio trace not used (no numerical check available)",
+      "q=79: Compositio trace not used (no numerical check available)",
+      "q=83: Compositio trace not used (no numerical check available)",
+      "q=89: Compositio trace not used (no numerical check available)",
+      "q=97: Compositio trace not used (no numerical check available)",
+      "q=101: Compositio trace not used (no numerical check available)",
+      "q=103: Compositio trace not used (no numerical check available)",
+      "q=107: Compositio trace not used (no numerical check available)",
+      "q=109: Compositio trace not used (no numerical check available)",
+      "q=113: Compositio trace not used (no numerical check available)",
+      "q=127: Compositio trace not used (no numerical check available)",
+      "q=131: Compositio trace not used (no numerical check available)",
+      "q=137: Compositio trace not used (no numerical check available)",
+      "q=139: Compositio trace not used (no numerical check available)",
+      "q=149: Compositio trace not used (no numerical check available)",
+      "q=151: Compositio trace not used (no numerical check available)",
+      "q=157: Compositio trace not used (no numerical check available)",
+      "q=163: Compositio trace not used (no numerical check available)",
+      "q=167: Compositio trace not used (no numerical check available)",
+      "q=173: Compositio trace not used (no numerical check available)",
+      "q=179: Compositio trace not used (no numerical check available)",
+      "q=181: Compositio trace not used (no numerical check available)",
+      "q=191: Compositio trace not used (no numerical check available)",
+      "q=193: Compositio trace not used (no numerical check available)",
+      "q=197: Compositio trace not used (no numerical check available)",
+      "q=199: Compositio trace not used (no numerical check available)"
+     ]
+    }
+   ],
+   "verification": [
+    {
+     "q": 3,
+     "ours": "-840",
+     "compositio": "-840",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 5,
+     "ours": "-296100",
+     "compositio": "-296100",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 7,
+     "ours": "-232400",
+     "compositio": "-232400",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 9,
+     "ours": "15261300",
+     "compositio": "15261300",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 11,
+     "ours": "-12677016",
+     "compositio": "-12677016",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 13,
+     "ours": "-48704180",
+     "compositio": "-48704180",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 17,
+     "ours": "-1614997020",
+     "compositio": "-1614997020",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 19,
+     "ours": "-4164303080",
+     "compositio": "-4164303080",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 23,
+     "ours": "9682888080",
+     "compositio": "9682888080",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 25,
+     "ours": "-21066627500",
+     "compositio": "-21066627500",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 27,
+     "ours": "-55092131640",
+     "compositio": "-55092131640",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 29,
+     "ours": "18989656620",
+     "compositio": "18989656620",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 31,
+     "ours": "-26092195136",
+     "compositio": "-26092195136",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 37,
+     "ours": "-502226489060",
+     "compositio": "-502226489060",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 41,
+     "status": "missing"
+    },
+    {
+     "q": 43,
+     "status": "missing"
+    },
+    {
+     "q": 47,
+     "status": "missing"
+    },
+    {
+     "q": 49,
+     "ours": "8990548134820",
+     "compositio": "8990548134820",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 53,
+     "status": "missing"
+    },
+    {
+     "q": 59,
+     "status": "missing"
+    },
+    {
+     "q": 61,
+     "status": "missing"
+    },
+    {
+     "q": 67,
+     "status": "missing"
+    },
+    {
+     "q": 71,
+     "status": "missing"
+    },
+    {
+     "q": 73,
+     "status": "missing"
+    },
+    {
+     "q": 79,
+     "status": "missing"
+    },
+    {
+     "q": 81,
+     "ours": "-656093096816796",
+     "compositio": "-656093096816796",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 83,
+     "status": "missing"
+    },
+    {
+     "q": 89,
+     "status": "missing"
+    },
+    {
+     "q": 97,
+     "status": "missing"
+    },
+    {
+     "q": 101,
+     "status": "missing"
+    },
+    {
+     "q": 103,
+     "status": "missing"
+    },
+    {
+     "q": 107,
+     "status": "missing"
+    },
+    {
+     "q": 109,
+     "status": "missing"
+    },
+    {
+     "q": 113,
+     "status": "missing"
+    },
+    {
+     "q": 121,
+     "ours": "-8853077995578476",
+     "compositio": "-8853077995578476",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 125,
+     "ours": "-4771707203812500",
+     "compositio": "-4771707203812500",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 127,
+     "status": "missing"
+    },
+    {
+     "q": 131,
+     "status": "missing"
+    },
+    {
+     "q": 137,
+     "status": "missing"
+    },
+    {
+     "q": 139,
+     "status": "missing"
+    },
+    {
+     "q": 149,
+     "status": "missing"
+    },
+    {
+     "q": 151,
+     "status": "missing"
+    },
+    {
+     "q": 157,
+     "status": "missing"
+    },
+    {
+     "q": 163,
+     "status": "missing"
+    },
+    {
+     "q": 167,
+     "status": "missing"
+    },
+    {
+     "q": 169,
+     "ours": "-98477092808401100",
+     "compositio": "-98477092808401100",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 173,
+     "status": "missing"
+    },
+    {
+     "q": 179,
+     "status": "missing"
+    },
+    {
+     "q": 181,
+     "status": "missing"
+    },
+    {
+     "q": 191,
+     "status": "missing"
+    },
+    {
+     "q": 193,
+     "status": "missing"
+    },
+    {
+     "q": 197,
+     "status": "missing"
+    },
+    {
+     "q": 199,
+     "status": "missing"
+    }
+   ],
+   "compositio_polynomials": [
+    {
+     "p": 3,
+     "ok": true,
+     "convention": "X^4 - lambda_p X^3 + ..."
+    },
+    {
+     "p": 5,
+     "ok": true,
+     "convention": "X^4 - lambda_p X^3 + ..."
+    },
+    {
+     "p": 7,
+     "ok": true,
+     "convention": "X^4 - lambda_p X^3 + ..."
+    },
+    {
+     "p": 11,
+     "ok": true,
+     "convention": "X^4 - lambda_p X^3 + ..."
+    },
+    {
+     "p": 13,
+     "ok": true,
+     "convention": "X^4 - lambda_p X^3 + ..."
+    }
+   ],
+   "numerical_recognition": {
+    "3": [
+     "ok (largest coordinate radius 2.4e-61)"
+    ],
+    "5": [
+     "ok (largest coordinate radius 4.3e-59)"
+    ],
+    "7": [
+     "ok (largest coordinate radius 3.9e-57)"
+    ],
+    "9": [
+     "ok (largest coordinate radius 5.8e-57)"
+    ],
+    "11": [
+     "ok (largest coordinate radius 2.6e-55)"
+    ],
+    "13": [
+     "ok (largest coordinate radius 1.1e-53)"
+    ],
+    "17": [
+     "ok (largest coordinate radius 1e-51)"
+    ],
+    "19": [
+     "ok (largest coordinate radius 6e-50)"
+    ],
+    "23": [
+     "ok (largest coordinate radius 1.7e-48)"
+    ],
+    "25": [
+     "ok (largest coordinate radius 2e-52)"
+    ],
+    "29": [
+     "ok (largest coordinate radius 1.7e-46)"
+    ],
+    "31": [
+     "ok (largest coordinate radius 3.7e-46)"
+    ],
+    "37": [
+     "ok (largest coordinate radius 1.2e-42)"
+    ],
+    "49": [
+     "ok (largest coordinate radius 2.9e-49)"
+    ],
+    "121": [
+     "ok (largest coordinate radius 1.4e-44)"
+    ],
+    "169": [
+     "ok (largest coordinate radius 3.6e-42)"
+    ]
+   }
+  },
+  "2,2,1,1": {
+   "lambda": "2,2,1,1",
+   "irrep_dim": 9,
+   "m": 3,
+   "compositio_traces_count": null,
+   "m_lift_compositio": 0,
+   "m_nonlift_compositio": 3,
+   "lift_motive_compositio": null,
+   "orbits": [
+    {
+     "index": 0,
+     "degree": 3,
+     "field": [
+      "1408",
+      "-274",
+      "-1",
+      "1"
+     ],
+     "field_reduction": "polredabs",
+     "is_lift": false,
+     "lift": null,
+     "lmfdb_multiplicity": 9,
+     "eigenvalues": {
+      "3": [
+       "760",
+       "320",
+       "0"
+      ],
+      "5": [
+       "501340",
+       "-8960",
+       "-2560"
+      ],
+      "7": [
+       "-4087120",
+       "274560",
+       "25600"
+      ],
+      "11": [
+       "57899304",
+       "-1506880",
+       "-122880"
+      ],
+      "13": [
+       "-9977780",
+       "9411840",
+       "652800"
+      ],
+      "17": [
+       "3525147620",
+       "-199836160",
+       "-15027200"
+      ],
+      "19": [
+       "-707726760",
+       "221712960",
+       "17346560"
+      ],
+      "23": [
+       "-19404736240",
+       "1421326720",
+       "143027200"
+      ],
+      "29": [
+       "-69000324820",
+       "-1110951680",
+       "446840320"
+      ],
+      "31": [
+       "478353697984",
+       "-22203317760",
+       "-2640424960"
+      ],
+      "37": [
+       "-1171773431780",
+       "10751965440",
+       "4210163200"
+      ]
+     },
+     "eigenvalues_T1": {
+      "9": [
+       "-4019400",
+       "195840",
+       "23040"
+      ],
+      "25": [
+       "14426879500",
+       "-606528000",
+       "-72576000"
+      ],
+      "49": [
+       "-1221340276240",
+       "53069399040",
+       "7179683840"
+      ],
+      "121": [
+       "-135960753077336",
+       "-36647006626560",
+       "-1433306293760"
+      ],
+      "169": [
+       "-4780546731944100",
+       "206544329172480",
+       "-5566155013120"
+      ]
+     },
+     "eigenvalues_Tp2": {
+      "9": [
+       "-8090399",
+       "-101120",
+       "33280"
+      ],
+      "25": [
+       "67545850825",
+       "-813350400",
+       "-275584000"
+      ],
+      "49": [
+       "-984409221119",
+       "492763960320",
+       "10146334720"
+      ],
+      "121": [
+       "-286308922673311",
+       "312970286910720",
+       "8330415403520"
+      ],
+      "169": [
+       "-11081139468132599",
+       "10792467663360",
+       "277394512092160"
+      ]
+     },
+     "sources": {
+      "3": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)"
+      ],
+      "5": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)"
+      ],
+      "7": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)"
+      ],
+      "9": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)"
+      ],
+      "11": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)"
+      ],
+      "13": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)"
+      ],
+      "17": [
+       "numerical (2 points)"
+      ],
+      "19": [
+       "numerical (2 points)"
+      ],
+      "23": [
+       "numerical (2 points)"
+      ],
+      "25": [
+       "numerical (2 points)"
+      ],
+      "29": [
+       "numerical (2 points)"
+      ],
+      "31": [
+       "numerical (2 points)"
+      ],
+      "37": [
+       "numerical (2 points)"
+      ],
+      "49": [
+       "numerical (2 points)"
+      ],
+      "121": [
+       "numerical (2 points)"
+      ],
+      "169": [
+       "numerical (2 points)"
+      ]
+     },
+     "ramanujan_max_ratio": 0.5256599531838101,
+     "notes": []
+    }
+   ],
+   "verification": [
+    {
+     "q": 3,
+     "ours": "2600",
+     "compositio": "2600",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 5,
+     "ours": "89620",
+     "compositio": "89620",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 7,
+     "ours": "2067600",
+     "compositio": "2067600",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 9,
+     "ours": "-41942180",
+     "compositio": "-41942180",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 11,
+     "ours": "104729912",
+     "compositio": "104729912",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 13,
+     "ours": "337865700",
+     "compositio": "337865700",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 17,
+     "ours": "2125673900",
+     "compositio": "2125673900",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 19,
+     "ours": "7621794120",
+     "compositio": "7621794120",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 23,
+     "ours": "21729050800",
+     "compositio": "21729050800",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 25,
+     "ours": "-40525143300",
+     "compositio": "-40525143300",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 27,
+     "ours": "-71609113000",
+     "compositio": "-71609113000",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 29,
+     "ours": "37203409540",
+     "compositio": "37203409540",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 31,
+     "ours": "-36735526848",
+     "compositio": "-36735526848",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 37,
+     "ours": "-1193188733100",
+     "compositio": "-1193188733100",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 41,
+     "status": "missing"
+    },
+    {
+     "q": 43,
+     "status": "missing"
+    },
+    {
+     "q": 47,
+     "status": "missing"
+    },
+    {
+     "q": 49,
+     "ours": "-11703673273620",
+     "compositio": "-11703673273620",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 53,
+     "status": "missing"
+    },
+    {
+     "q": 59,
+     "status": "missing"
+    },
+    {
+     "q": 61,
+     "status": "missing"
+    },
+    {
+     "q": 67,
+     "status": "missing"
+    },
+    {
+     "q": 71,
+     "status": "missing"
+    },
+    {
+     "q": 73,
+     "status": "missing"
+    },
+    {
+     "q": 79,
+     "status": "missing"
+    },
+    {
+     "q": 81,
+     "ours": "-296359457976788",
+     "compositio": "-296359457976788",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 83,
+     "status": "missing"
+    },
+    {
+     "q": 89,
+     "status": "missing"
+    },
+    {
+     "q": 97,
+     "status": "missing"
+    },
+    {
+     "q": 101,
+     "status": "missing"
+    },
+    {
+     "q": 103,
+     "status": "missing"
+    },
+    {
+     "q": 107,
+     "status": "missing"
+    },
+    {
+     "q": 109,
+     "status": "missing"
+    },
+    {
+     "q": 113,
+     "status": "missing"
+    },
+    {
+     "q": 121,
+     "ours": "6076937063955132",
+     "compositio": "6076937063955132",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 125,
+     "ours": "-11481645357357500",
+     "compositio": "-11481645357357500",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 127,
+     "status": "missing"
+    },
+    {
+     "q": 131,
+     "status": "missing"
+    },
+    {
+     "q": 137,
+     "status": "missing"
+    },
+    {
+     "q": 139,
+     "status": "missing"
+    },
+    {
+     "q": 149,
+     "status": "missing"
+    },
+    {
+     "q": 151,
+     "status": "missing"
+    },
+    {
+     "q": 157,
+     "status": "missing"
+    },
+    {
+     "q": 163,
+     "status": "missing"
+    },
+    {
+     "q": 167,
+     "status": "missing"
+    },
+    {
+     "q": 169,
+     "ours": "199884680592125340",
+     "compositio": "199884680592125340",
+     "ok": true,
+     "sum_over": "all orbits"
+    },
+    {
+     "q": 173,
+     "status": "missing"
+    },
+    {
+     "q": 179,
+     "status": "missing"
+    },
+    {
+     "q": 181,
+     "status": "missing"
+    },
+    {
+     "q": 191,
+     "status": "missing"
+    },
+    {
+     "q": 193,
+     "status": "missing"
+    },
+    {
+     "q": 197,
+     "status": "missing"
+    },
+    {
+     "q": 199,
+     "status": "missing"
+    }
+   ],
+   "compositio_polynomials": [],
+   "numerical_recognition": {
+    "3": [
+     "ok (largest coordinate radius 1.9e-58)"
+    ],
+    "5": [
+     "ok (largest coordinate radius 1.6e-55)"
+    ],
+    "7": [
+     "ok (largest coordinate radius 3e-53)"
+    ],
+    "9": [
+     "ok (largest coordinate radius 4.2e-53)"
+    ],
+    "11": [
+     "ok (largest coordinate radius 9.9e-51)"
+    ],
+    "13": [
+     "ok (largest coordinate radius 7.2e-50)"
+    ],
+    "17": [
+     "ok (largest coordinate radius 3.8e-48)"
+    ],
+    "19": [
+     "ok (largest coordinate radius 6.8e-47)"
+    ],
+    "23": [
+     "ok (largest coordinate radius 6.5e-46)"
+    ],
+    "25": [
+     "ok (largest coordinate radius 1.1e-47)"
+    ],
+    "29": [
+     "ok (largest coordinate radius 1.1e-43)"
+    ],
+    "31": [
+     "ok (largest coordinate radius 2.5e-43)"
+    ],
+    "37": [
+     "ok (largest coordinate radius 2e-40)"
+    ],
+    "49": [
+     "ok (largest coordinate radius 1.1e-44)"
+    ],
+    "121": [
+     "ok (largest coordinate radius 3.1e-40)"
+    ],
+    "169": [
+     "ok (largest coordinate radius 9.1e-39)"
+    ]
+   }
+  },
+  "2,1,1,1,1": {
+   "lambda": "2,1,1,1,1",
+   "irrep_dim": 5,
+   "m": 2,
+   "compositio_traces_count": null,
+   "m_lift_compositio": 1,
+   "m_nonlift_compositio": 1,
+   "lift_motive_compositio": "C[4,16]+L^{3} C[4,10]",
+   "orbits": [
+    {
+     "index": 0,
+     "degree": 1,
+     "field": [
+      "-5880",
+      "1"
+     ],
+     "field_reduction": "rational",
+     "is_lift": true,
+     "lift": "Yoshida-type: newforms of level 4 weight 16 and level 4 weight 10 (times L^3)",
+     "lmfdb_multiplicity": 5,
+     "eigenvalues": {
+      "3": [
+       "5880"
+      ],
+      "5": [
+       "-215460"
+      ],
+      "7": [
+       "-5756240"
+      ],
+      "11": [
+       "7312680"
+      ],
+      "13": [
+       "176738380"
+      ],
+      "17": [
+       "775871460"
+      ],
+      "19": [
+       "-837020072"
+      ],
+      "23": [
+       "37740433680"
+      ],
+      "29": [
+       "-57558669012"
+      ],
+      "31": [
+       "-119752340288"
+      ],
+      "37": [
+       "560898650140"
+      ],
+      "41": [
+       "-123889638348"
+      ],
+      "43": [
+       "-1188846273560"
+      ],
+      "47": [
+       "-6786672933600"
+      ],
+      "53": [
+       "-14354599675140"
+      ],
+      "59": [
+       "-41430494267064"
+      ],
+      "61": [
+       "23809231206124"
+      ],
+      "67": [
+       "116288484920440"
+      ],
+      "71": [
+       "-34244524987344"
+      ],
+      "73": [
+       "-160052822724620"
+      ],
+      "79": [
+       "141259699001824"
+      ],
+      "83": [
+       "-118813606569000"
+      ],
+      "89": [
+       "383087983463892"
+      ],
+      "97": [
+       "-141546092961980"
+      ],
+      "101": [
+       "2771317213852572"
+      ],
+      "103": [
+       "2029632136791280"
+      ],
+      "107": [
+       "-2296816030217880"
+      ],
+      "109": [
+       "-218463595519604"
+      ],
+      "113": [
+       "-1945156244587740"
+      ],
+      "127": [
+       "9067853686731520"
+      ],
+      "131": [
+       "-14392344173727240"
+      ],
+      "137": [
+       "-3971090083394700"
+      ],
+      "139": [
+       "-3492239672942552"
+      ],
+      "149": [
+       "24923518374899772"
+      ],
+      "151": [
+       "-20285677492816880"
+      ],
+      "157": [
+       "-30566329313695700"
+      ],
+      "163": [
+       "45612635589405880"
+      ],
+      "167": [
+       "-4500569420257680"
+      ],
+      "173": [
+       "47997292034635020"
+      ],
+      "179": [
+       "129326463298237464"
+      ],
+      "181": [
+       "64948890781858300"
+      ],
+      "191": [
+       "-277511876715348864"
+      ],
+      "193": [
+       "154136385282585220"
+      ],
+      "197": [
+       "-36414091770879780"
+      ],
+      "199": [
+       "31325220589801264"
+      ]
+     },
+     "eigenvalues_T1": {
+      "9": [
+       "3685176"
+      ],
+      "25": [
+       "8060671500"
+      ],
+      "49": [
+       "1776218118640"
+      ],
+      "121": [
+       "200661951812520"
+      ],
+      "169": [
+       "2559903231620956"
+      ]
+     },
+     "eigenvalues_Tp2": {
+      "9": [
+       "2792673"
+      ],
+      "25": [
+       "-31722142775"
+      ],
+      "49": [
+       "15178098513921"
+      ],
+      "121": [
+       "-6745326896298143"
+      ],
+      "169": [
+       "-57468431552430327"
+      ]
+     },
+     "sources": {
+      "3": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "5": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "7": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "9": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "11": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "13": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "17": [
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "19": [
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "23": [
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "25": [
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "29": [
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "31": [
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "37": [
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "41": [
+       "lift motive"
+      ],
+      "43": [
+       "lift motive"
+      ],
+      "47": [
+       "lift motive"
+      ],
+      "49": [
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "53": [
+       "lift motive"
+      ],
+      "59": [
+       "lift motive"
+      ],
+      "61": [
+       "lift motive"
+      ],
+      "67": [
+       "lift motive"
+      ],
+      "71": [
+       "lift motive"
+      ],
+      "73": [
+       "lift motive"
+      ],
+      "79": [
+       "lift motive"
+      ],
+      "83": [
+       "lift motive"
+      ],
+      "89": [
+       "lift motive"
+      ],
+      "97": [
+       "lift motive"
+      ],
+      "101": [
+       "lift motive"
+      ],
+      "103": [
+       "lift motive"
+      ],
+      "107": [
+       "lift motive"
+      ],
+      "109": [
+       "lift motive"
+      ],
+      "113": [
+       "lift motive"
+      ],
+      "121": [
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "127": [
+       "lift motive"
+      ],
+      "131": [
+       "lift motive"
+      ],
+      "137": [
+       "lift motive"
+      ],
+      "139": [
+       "lift motive"
+      ],
+      "149": [
+       "lift motive"
+      ],
+      "151": [
+       "lift motive"
+      ],
+      "157": [
+       "lift motive"
+      ],
+      "163": [
+       "lift motive"
+      ],
+      "167": [
+       "lift motive"
+      ],
+      "169": [
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "173": [
+       "lift motive"
+      ],
+      "179": [
+       "lift motive"
+      ],
+      "181": [
+       "lift motive"
+      ],
+      "191": [
+       "lift motive"
+      ],
+      "193": [
+       "lift motive"
+      ],
+      "197": [
+       "lift motive"
+      ],
+      "199": [
+       "lift motive"
+      ]
+     },
+     "ramanujan_max_ratio": 0.6604555615537484,
+     "notes": []
+    },
+    {
+     "index": 1,
+     "degree": 1,
+     "field": [
+      "3720",
+      "1"
+     ],
+     "field_reduction": "rational",
+     "is_lift": false,
+     "lift": null,
+     "lmfdb_multiplicity": 5,
+     "eigenvalues": {
+      "3": [
+       "-3720"
+      ],
+      "5": [
+       "206940"
+      ],
+      "7": [
+       "-783440"
+      ],
+      "11": [
+       "909480"
+      ],
+      "13": [
+       "-498679220"
+      ],
+      "17": [
+       "-1174771740"
+      ],
+      "19": [
+       "-3417394472"
+      ],
+      "23": [
+       "13970392080"
+      ],
+      "29": [
+       "-73611136212"
+      ],
+      "31": [
+       "30898770112"
+      ],
+      "37": [
+       "-4872242660"
+      ]
+     },
+     "eigenvalues_T1": {
+      "9": [
+       "-3572424"
+      ],
+      "25": [
+       "136831500"
+      ],
+      "49": [
+       "429647315440"
+      ],
+      "121": [
+       "-902609619118680"
+      ],
+      "169": [
+       "7032544442372956"
+      ]
+     },
+     "eigenvalues_Tp2": {
+      "9": [
+       "3829473"
+      ],
+      "25": [
+       "4298209225"
+      ],
+      "49": [
+       "-7916426567679"
+      ],
+      "121": [
+       "5338012249033057"
+      ],
+      "169": [
+       "101831742202577673"
+      ]
+     },
+     "sources": {
+      "3": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "5": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "7": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "9": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "Compositio trace at q = 9"
+      ],
+      "11": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "13": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "17": [
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "19": [
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "23": [
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "25": [
+       "numerical (2 points)",
+       "Compositio trace at q = 25"
+      ],
+      "29": [
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "31": [
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "37": [
+       "numerical (2 points)",
+       "Compositio trace"
+      ],
+      "49": [
+       "numerical (2 points)",
+       "Compositio trace at q = 49"
+      ],
+      "121": [
+       "numerical (2 points)",
+       "Compositio trace at q = 121"
+      ],
+      "169": [
+       "numerical (2 points)",
+       "Compositio trace at q = 169"
+      ]
+     },
+     "ramanujan_max_ratio": 0.5510438222536881,
+     "notes": [
+      "q=41: Compositio trace not used (no numerical check available)",
+      "q=43: Compositio trace not used (no numerical check available)",
+      "q=47: Compositio trace not used (no numerical check available)",
+      "q=53: Compositio trace not used (no numerical check available)",
+      "q=59: Compositio trace not used (no numerical check available)",
+      "q=61: Compositio trace not used (no numerical check available)",
+      "q=67: Compositio trace not used (no numerical check available)",
+      "q=71: Compositio trace not used (no numerical check available)",
+      "q=73: Compositio trace not used (no numerical check available)",
+      "q=79: Compositio trace not used (no numerical check available)",
+      "q=83: Compositio trace not used (no numerical check available)",
+      "q=89: Compositio trace not used (no numerical check available)",
+      "q=97: Compositio trace not used (no numerical check available)",
+      "q=101: Compositio trace not used (no numerical check available)",
+      "q=103: Compositio trace not used (no numerical check available)",
+      "q=107: Compositio trace not used (no numerical check available)",
+      "q=109: Compositio trace not used (no numerical check available)",
+      "q=113: Compositio trace not used (no numerical check available)",
+      "q=127: Compositio trace not used (no numerical check available)",
+      "q=131: Compositio trace not used (no numerical check available)",
+      "q=137: Compositio trace not used (no numerical check available)",
+      "q=139: Compositio trace not used (no numerical check available)",
+      "q=149: Compositio trace not used (no numerical check available)",
+      "q=151: Compositio trace not used (no numerical check available)",
+      "q=157: Compositio trace not used (no numerical check available)",
+      "q=163: Compositio trace not used (no numerical check available)",
+      "q=167: Compositio trace not used (no numerical check available)",
+      "q=173: Compositio trace not used (no numerical check available)",
+      "q=179: Compositio trace not used (no numerical check available)",
+      "q=181: Compositio trace not used (no numerical check available)",
+      "q=191: Compositio trace not used (no numerical check available)",
+      "q=193: Compositio trace not used (no numerical check available)",
+      "q=197: Compositio trace not used (no numerical check available)",
+      "q=199: Compositio trace not used (no numerical check available)"
+     ]
+    }
+   ],
+   "verification": [
+    {
+     "q": 3,
+     "ours": "-3720",
+     "compositio": "-3720",
+     "ok": true,
+     "sum_over": "non-lift orbits"
+    },
+    {
+     "q": 5,
+     "ours": "206940",
+     "compositio": "206940",
+     "ok": true,
+     "sum_over": "non-lift orbits"
+    },
+    {
+     "q": 7,
+     "ours": "-783440",
+     "compositio": "-783440",
+     "ok": true,
+     "sum_over": "non-lift orbits"
+    },
+    {
+     "q": 9,
+     "ours": "3386484",
+     "compositio": "3386484",
+     "ok": true,
+     "sum_over": "non-lift orbits"
+    },
+    {
+     "q": 11,
+     "ours": "909480",
+     "compositio": "909480",
+     "ok": true,
+     "sum_over": "non-lift orbits"
+    },
+    {
+     "q": 13,
+     "ours": "-498679220",
+     "compositio": "-498679220",
+     "ok": true,
+     "sum_over": "non-lift orbits"
+    },
+    {
+     "q": 17,
+     "ours": "-1174771740",
+     "compositio": "-1174771740",
+     "ok": true,
+     "sum_over": "non-lift orbits"
+    },
+    {
+     "q": 19,
+     "ours": "-3417394472",
+     "compositio": "-3417394472",
+     "ok": true,
+     "sum_over": "non-lift orbits"
+    },
+    {
+     "q": 23,
+     "ours": "13970392080",
+     "compositio": "13970392080",
+     "ok": true,
+     "sum_over": "non-lift orbits"
+    },
+    {
+     "q": 25,
+     "ours": "-22020713900",
+     "compositio": "-22020713900",
+     "ok": true,
+     "sum_over": "non-lift orbits"
+    },
+    {
+     "q": 27,
+     "ours": "-153290958840",
+     "compositio": "-153290958840",
+     "ok": true,
+     "sum_over": "non-lift orbits"
+    },
+    {
+     "q": 29,
+     "ours": "-73611136212",
+     "compositio": "-73611136212",
+     "ok": true,
+     "sum_over": "non-lift orbits"
+    },
+    {
+     "q": 31,
+     "ours": "30898770112",
+     "compositio": "30898770112",
+     "ok": true,
+     "sum_over": "non-lift orbits"
+    },
+    {
+     "q": 37,
+     "ours": "-4872242660",
+     "compositio": "-4872242660",
+     "ok": true,
+     "sum_over": "non-lift orbits"
+    },
+    {
+     "q": 41,
+     "status": "missing"
+    },
+    {
+     "q": 43,
+     "status": "missing"
+    },
+    {
+     "q": 47,
+     "status": "missing"
+    },
+    {
+     "q": 49,
+     "ours": "-15090185223260",
+     "compositio": "-15090185223260",
+     "ok": true,
+     "sum_over": "non-lift orbits"
+    },
+    {
+     "q": 53,
+     "status": "missing"
+    },
+    {
+     "q": 59,
+     "status": "missing"
+    },
+    {
+     "q": 61,
+     "status": "missing"
+    },
+    {
+     "q": 67,
+     "status": "missing"
+    },
+    {
+     "q": 71,
+     "status": "missing"
+    },
+    {
+     "q": 73,
+     "status": "missing"
+    },
+    {
+     "q": 79,
+     "status": "missing"
+    },
+    {
+     "q": 81,
+     "ours": "-72453870016668",
+     "compositio": "-72453870016668",
+     "ok": true,
+     "sum_over": "non-lift orbits"
+    },
+    {
+     "q": 83,
+     "status": "missing"
+    },
+    {
+     "q": 89,
+     "status": "missing"
+    },
+    {
+     "q": 97,
+     "status": "missing"
+    },
+    {
+     "q": 101,
+     "status": "missing"
+    },
+    {
+     "q": 103,
+     "status": "missing"
+    },
+    {
+     "q": 107,
+     "status": "missing"
+    },
+    {
+     "q": 109,
+     "status": "missing"
+    },
+    {
+     "q": 113,
+     "status": "missing"
+    },
+    {
+     "q": 121,
+     "ours": "11434697011362196",
+     "compositio": "11434697011362196",
+     "ok": true,
+     "sum_over": "non-lift orbits"
+    },
+    {
+     "q": 125,
+     "ours": "7679456842171500",
+     "compositio": "7679456842171500",
+     "ok": true,
+     "sum_over": "non-lift orbits"
+    },
+    {
+     "q": 127,
+     "status": "missing"
+    },
+    {
+     "q": 131,
+     "status": "missing"
+    },
+    {
+     "q": 137,
+     "status": "missing"
+    },
+    {
+     "q": 139,
+     "status": "missing"
+    },
+    {
+     "q": 149,
+     "status": "missing"
+    },
+    {
+     "q": 151,
+     "status": "missing"
+    },
+    {
+     "q": 157,
+     "status": "missing"
+    },
+    {
+     "q": 163,
+     "status": "missing"
+    },
+    {
+     "q": 167,
+     "status": "missing"
+    },
+    {
+     "q": 169,
+     "ours": "-37142727283254476",
+     "compositio": "-37142727283254476",
+     "ok": true,
+     "sum_over": "non-lift orbits"
+    },
+    {
+     "q": 173,
+     "status": "missing"
+    },
+    {
+     "q": 179,
+     "status": "missing"
+    },
+    {
+     "q": 181,
+     "status": "missing"
+    },
+    {
+     "q": 191,
+     "status": "missing"
+    },
+    {
+     "q": 193,
+     "status": "missing"
+    },
+    {
+     "q": 197,
+     "status": "missing"
+    },
+    {
+     "q": 199,
+     "status": "missing"
+    }
+   ],
+   "compositio_polynomials": [
+    {
+     "p": 3,
+     "ok": true,
+     "convention": "X^4 - lambda_p X^3 + ..."
+    },
+    {
+     "p": 5,
+     "ok": true,
+     "convention": "X^4 - lambda_p X^3 + ..."
+    },
+    {
+     "p": 7,
+     "ok": true,
+     "convention": "X^4 - lambda_p X^3 + ..."
+    },
+    {
+     "p": 11,
+     "ok": true,
+     "convention": "X^4 - lambda_p X^3 + ..."
+    },
+    {
+     "p": 13,
+     "ok": true,
+     "convention": "X^4 - lambda_p X^3 + ..."
+    }
+   ],
+   "numerical_recognition": {
+    "3": [
+     "ok (largest coordinate radius 1.2e-59)",
+     "ok (largest coordinate radius 1.5e-60)"
+    ],
+    "5": [
+     "ok (largest coordinate radius 4.7e-56)",
+     "ok (largest coordinate radius 5.7e-57)"
+    ],
+    "7": [
+     "ok (largest coordinate radius 2.2e-53)",
+     "ok (largest coordinate radius 2.7e-54)"
+    ],
+    "9": [
+     "ok (largest coordinate radius 9e-55)",
+     "ok (largest coordinate radius 1.1e-55)"
+    ],
+    "11": [
+     "ok (largest coordinate radius 4.9e-50)",
+     "ok (largest coordinate radius 5.9e-51)"
+    ],
+    "13": [
+     "ok (largest coordinate radius 5.9e-49)",
+     "ok (largest coordinate radius 7.1e-50)"
+    ],
+    "17": [
+     "ok (largest coordinate radius 4.1e-48)",
+     "ok (largest coordinate radius 5e-49)"
+    ],
+    "19": [
+     "ok (largest coordinate radius 2.6e-47)",
+     "ok (largest coordinate radius 3.2e-48)"
+    ],
+    "23": [
+     "ok (largest coordinate radius 3.9e-46)",
+     "ok (largest coordinate radius 4.8e-47)"
+    ],
+    "25": [
+     "ok (largest coordinate radius 3.3e-49)",
+     "ok (largest coordinate radius 4.1e-50)"
+    ],
+    "29": [
+     "ok (largest coordinate radius 2.9e-45)",
+     "ok (largest coordinate radius 3.8e-46)"
+    ],
+    "31": [
+     "ok (largest coordinate radius 1e-44)",
+     "ok (largest coordinate radius 1.3e-45)"
+    ],
+    "37": [
+     "ok (largest coordinate radius 7.3e-42)",
+     "ok (largest coordinate radius 1e-42)"
+    ],
+    "49": [
+     "ok (largest coordinate radius 5.7e-46)",
+     "ok (largest coordinate radius 7e-47)"
+    ],
+    "121": [
+     "ok (largest coordinate radius 3.6e-41)",
+     "ok (largest coordinate radius 4.3e-42)"
+    ],
+    "169": [
+     "ok (largest coordinate radius 1.4e-39)",
+     "ok (largest coordinate radius 1.7e-40)"
+    ]
+   }
+  },
+  "1,1,1,1,1,1": {
+   "lambda": "1,1,1,1,1,1",
+   "irrep_dim": 1,
+   "m": 1,
+   "compositio_traces_count": null,
+   "m_lift_compositio": 1,
+   "m_nonlift_compositio": 0,
+   "lift_motive_compositio": "\\begin{array}{l}C^{+}[2,16]\\\\+L^{3} C^{-}[2,10]\\end{array}",
+   "orbits": [
+    {
+     "index": 0,
+     "degree": 1,
+     "field": [
+      "-2040",
+      "1"
+     ],
+     "field_reduction": "rational",
+     "is_lift": true,
+     "lift": "Yoshida-type: newforms of level 2 weight 16 and level 2 weight 10 (times L^3)",
+     "lmfdb_multiplicity": 1,
+     "eigenvalues": {
+      "3": [
+       "2040"
+      ],
+      "5": [
+       "199260"
+      ],
+      "7": [
+       "-326480"
+      ],
+      "11": [
+       "-170622936"
+      ],
+      "13": [
+       "331490380"
+      ],
+      "17": [
+       "-2572577820"
+      ],
+      "19": [
+       "5946784600"
+      ],
+      "23": [
+       "-9120645360"
+      ],
+      "29": [
+       "-122623840980"
+      ],
+      "31": [
+       "214676780224"
+      ],
+      "37": [
+       "1035807716380"
+      ],
+      "41": [
+       "-578121837516"
+      ],
+      "43": [
+       "3043994316520"
+      ],
+      "47": [
+       "-402817056480"
+      ],
+      "53": [
+       "15467144560380"
+      ],
+      "59": [
+       "32259767943240"
+      ],
+      "61": [
+       "-49873778939156"
+      ],
+      "67": [
+       "-6474494677640"
+      ],
+      "71": [
+       "-23244681275856"
+      ],
+      "73": [
+       "143080074299380"
+      ],
+      "79": [
+       "322229212134880"
+      ],
+      "83": [
+       "-264964013346600"
+      ],
+      "89": [
+       "-399730897639980"
+      ],
+      "97": [
+       "-781696714279100"
+      ],
+      "101": [
+       "1150449161181084"
+      ],
+      "103": [
+       "1457340694812400"
+      ],
+      "107": [
+       "-1761431850374040"
+      ],
+      "109": [
+       "-3831585174403700"
+      ],
+      "113": [
+       "2272682376002340"
+      ],
+      "127": [
+       "8970579415356160"
+      ],
+      "131": [
+       "-5000100628503816"
+      ],
+      "137": [
+       "12514765694581620"
+      ],
+      "139": [
+       "8558117621533480"
+      ],
+      "149": [
+       "51806980188963900"
+      ],
+      "151": [
+       "-51397675132288496"
+      ],
+      "157": [
+       "13592779825151020"
+      ],
+      "163": [
+       "-39361857242045000"
+      ],
+      "167": [
+       "-6196409874429840"
+      ],
+      "173": [
+       "-148416051866195700"
+      ],
+      "179": [
+       "-6021656959467240"
+      ],
+      "181": [
+       "19542884578569724"
+      ],
+      "191": [
+       "278941292929494144"
+      ],
+      "193": [
+       "21423764245908100"
+      ],
+      "197": [
+       "-139767132968872740"
+      ],
+      "199": [
+       "-231843396885325520"
+      ]
+     },
+     "eigenvalues_T1": {
+      "9": [
+       "-4526280"
+      ],
+      "25": [
+       "7827967500"
+      ],
+      "49": [
+       "664379173360"
+      ],
+      "121": [
+       "1028078890043304"
+      ],
+      "169": [
+       "2114762326216540"
+      ]
+     },
+     "eigenvalues_Tp2": {
+      "9": [
+       "-2985759"
+      ],
+      "25": [
+       "-37277086775"
+      ],
+      "49": [
+       "-10066738616319"
+      ],
+      "121": [
+       "13211797783640929"
+      ],
+      "169": [
+       "26967817285347081"
+      ]
+     },
+     "sources": {
+      "3": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "5": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "7": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "9": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "11": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "13": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "17": [
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "19": [
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "23": [
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "25": [
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "29": [
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "31": [
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "37": [
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "41": [
+       "lift motive"
+      ],
+      "43": [
+       "lift motive"
+      ],
+      "47": [
+       "lift motive"
+      ],
+      "49": [
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "53": [
+       "lift motive"
+      ],
+      "59": [
+       "lift motive"
+      ],
+      "61": [
+       "lift motive"
+      ],
+      "67": [
+       "lift motive"
+      ],
+      "71": [
+       "lift motive"
+      ],
+      "73": [
+       "lift motive"
+      ],
+      "79": [
+       "lift motive"
+      ],
+      "83": [
+       "lift motive"
+      ],
+      "89": [
+       "lift motive"
+      ],
+      "97": [
+       "lift motive"
+      ],
+      "101": [
+       "lift motive"
+      ],
+      "103": [
+       "lift motive"
+      ],
+      "107": [
+       "lift motive"
+      ],
+      "109": [
+       "lift motive"
+      ],
+      "113": [
+       "lift motive"
+      ],
+      "121": [
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "127": [
+       "lift motive"
+      ],
+      "131": [
+       "lift motive"
+      ],
+      "137": [
+       "lift motive"
+      ],
+      "139": [
+       "lift motive"
+      ],
+      "149": [
+       "lift motive"
+      ],
+      "151": [
+       "lift motive"
+      ],
+      "157": [
+       "lift motive"
+      ],
+      "163": [
+       "lift motive"
+      ],
+      "167": [
+       "lift motive"
+      ],
+      "169": [
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "173": [
+       "lift motive"
+      ],
+      "179": [
+       "lift motive"
+      ],
+      "181": [
+       "lift motive"
+      ],
+      "191": [
+       "lift motive"
+      ],
+      "193": [
+       "lift motive"
+      ],
+      "197": [
+       "lift motive"
+      ],
+      "199": [
+       "lift motive"
+      ]
+     },
+     "ramanujan_max_ratio": 0.6599822884651357,
+     "notes": []
+    }
+   ],
+   "verification": [],
+   "compositio_polynomials": [],
+   "numerical_recognition": {
+    "3": [
+     "ok (largest coordinate radius 4.2e-61)"
+    ],
+    "5": [
+     "ok (largest coordinate radius 2.3e-58)"
+    ],
+    "7": [
+     "ok (largest coordinate radius 3.2e-56)"
+    ],
+    "9": [
+     "ok (largest coordinate radius 9.9e-57)"
+    ],
+    "11": [
+     "ok (largest coordinate radius 8e-54)"
+    ],
+    "13": [
+     "ok (largest coordinate radius 2.2e-53)"
+    ],
+    "17": [
+     "ok (largest coordinate radius 1.2e-51)"
+    ],
+    "19": [
+     "ok (largest coordinate radius 1.2e-49)"
+    ],
+    "23": [
+     "ok (largest coordinate radius 7.1e-49)"
+    ],
+    "25": [
+     "ok (largest coordinate radius 1e-51)"
+    ],
+    "29": [
+     "ok (largest coordinate radius 1.1e-46)"
+    ],
+    "31": [
+     "ok (largest coordinate radius 4.4e-46)"
+    ],
+    "37": [
+     "ok (largest coordinate radius 4.4e-43)"
+    ],
+    "49": [
+     "ok (largest coordinate radius 1.1e-48)"
+    ],
+    "121": [
+     "ok (largest coordinate radius 2e-44)"
+    ],
+    "169": [
+     "ok (largest coordinate radius 2.5e-42)"
+    ]
+   }
+  }
+ },
+ "time": 0.11715173721313477
+}
