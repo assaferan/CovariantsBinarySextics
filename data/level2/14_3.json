@@ -1,0 +1,173 @@
+{
+ "j": 14,
+ "k": 3,
+ "dimM_formula": 55,
+ "qs": [
+  3,
+  5,
+  7,
+  9,
+  11,
+  13
+ ],
+ "time_basis": 25.65234899520874,
+ "chi5_power": 1,
+ "pieces": {
+  "6": {
+   "m": 0,
+   "rank_M": 0,
+   "complete": true,
+   "dim_M_piece": 0,
+   "stats": {
+    "rank_M": 0,
+    "cusp": 0,
+    "tried": 400,
+    "rounds": 1,
+    "time": 1.2071430683135986,
+    "monomials": 0
+   }
+  },
+  "5,1": {
+   "m": 0,
+   "rank_M": 1,
+   "complete": true,
+   "dim_M_piece": 0,
+   "stats": {
+    "rank_M": 1,
+    "cusp": 0,
+    "tried": 800,
+    "rounds": 2,
+    "time": 4.1618030071258545,
+    "monomials": 0
+   }
+  },
+  "4,2": {
+   "m": 0,
+   "rank_M": 1,
+   "complete": true,
+   "dim_M_piece": 0,
+   "stats": {
+    "rank_M": 1,
+    "cusp": 0,
+    "tried": 800,
+    "rounds": 2,
+    "time": 2.8822007179260254,
+    "monomials": 0
+   }
+  },
+  "4,1,1": {
+   "m": 0,
+   "rank_M": 3,
+   "complete": true,
+   "dim_M_piece": 0,
+   "stats": {
+    "rank_M": 3,
+    "cusp": 0,
+    "tried": 800,
+    "rounds": 2,
+    "time": 2.4482581615448,
+    "monomials": 0
+   }
+  },
+  "3,3": {
+   "m": 0,
+   "rank_M": 1,
+   "complete": true,
+   "dim_M_piece": 0,
+   "stats": {
+    "rank_M": 1,
+    "cusp": 0,
+    "tried": 800,
+    "rounds": 2,
+    "time": 2.836958169937134,
+    "monomials": 0
+   }
+  },
+  "3,2,1": {
+   "m": 0,
+   "rank_M": 3,
+   "complete": false,
+   "dim_M_piece": 0,
+   "stats": {
+    "rank_M": 3,
+    "cusp": 0,
+    "tried": 800,
+    "rounds": 2,
+    "time": 1.8695778846740723,
+    "monomials": 0
+   }
+  },
+  "3,1,1,1": {
+   "m": 0,
+   "rank_M": 2,
+   "complete": false,
+   "dim_M_piece": 0,
+   "stats": {
+    "rank_M": 2,
+    "cusp": 0,
+    "tried": 800,
+    "rounds": 2,
+    "time": 2.2920241355895996,
+    "monomials": 0
+   }
+  },
+  "2,2,2": {
+   "m": 0,
+   "rank_M": 0,
+   "complete": true,
+   "dim_M_piece": 0,
+   "stats": {
+    "rank_M": 0,
+    "cusp": 0,
+    "tried": 400,
+    "rounds": 1,
+    "time": 1.5463321208953857,
+    "monomials": 0
+   }
+  },
+  "2,2,1,1": {
+   "m": 0,
+   "rank_M": 1,
+   "complete": false,
+   "dim_M_piece": 0,
+   "stats": {
+    "rank_M": 1,
+    "cusp": 0,
+    "tried": 800,
+    "rounds": 2,
+    "time": 2.350822925567627,
+    "monomials": 0
+   }
+  },
+  "2,1,1,1,1": {
+   "m": 0,
+   "rank_M": 0,
+   "complete": false,
+   "dim_M_piece": 0,
+   "stats": {
+    "rank_M": 0,
+    "cusp": 0,
+    "tried": 800,
+    "rounds": 2,
+    "time": 2.63601016998291,
+    "monomials": 0
+   }
+  },
+  "1,1,1,1,1,1": {
+   "m": 0,
+   "rank_M": 0,
+   "complete": false,
+   "dim_M_piece": 0,
+   "stats": {
+    "rank_M": 0,
+    "cusp": 0,
+    "tried": 400,
+    "rounds": 1,
+    "time": 1.2943930625915527,
+    "monomials": 0
+   }
+  }
+ },
+ "rank_M_total": 0,
+ "time_total": 25.652475833892822
+}

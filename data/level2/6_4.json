@@ -1,0 +1,353 @@
+{
+ "j": 6,
+ "k": 4,
+ "dimM_formula": 64,
+ "qs": [
+  3,
+  5,
+  7,
+  9,
+  11,
+  13
+ ],
+ "time_basis": 48.525936126708984,
+ "chi5_power": 1,
+ "pieces": {
+  "6": {
+   "m": 0,
+   "rank_M": 1,
+   "complete": true,
+   "dim_M_piece": 0,
+   "stats": {
+    "rank_M": 1,
+    "cusp": 0,
+    "tried": 456,
+    "rounds": 2,
+    "time": 5.838048934936523,
+    "monomials": 0
+   }
+  },
+  "5,1": {
+   "m": 0,
+   "rank_M": 1,
+   "complete": true,
+   "dim_M_piece": 0,
+   "stats": {
+    "rank_M": 1,
+    "cusp": 0,
+    "tried": 120,
+    "rounds": 2,
+    "time": 3.4916772842407227,
+    "monomials": 0
+   }
+  },
+  "4,2": {
+   "m": 0,
+   "rank_M": 5,
+   "complete": true,
+   "dim_M_piece": 1,
+   "stats": {
+    "rank_M": 5,
+    "cusp": 1,
+    "tried": 69,
+    "rounds": 2,
+    "time": 2.755906105041504,
+    "monomials": 35,
+    "eisenstein_removed": 1
+   }
+  },
+  "4,1,1": {
+   "m": 0,
+   "rank_M": 4,
+   "complete": true,
+   "dim_M_piece": 0,
+   "stats": {
+    "rank_M": 4,
+    "cusp": 0,
+    "tried": 87,
+    "rounds": 2,
+    "time": 2.9794278144836426,
+    "monomials": 0
+   }
+  },
+  "3,3": {
+   "m": 0,
+   "rank_M": 1,
+   "complete": true,
+   "dim_M_piece": 0,
+   "stats": {
+    "rank_M": 1,
+    "cusp": 0,
+    "tried": 91,
+    "rounds": 2,
+    "time": 4.642736911773682,
+    "monomials": 0
+   }
+  },
+  "3,2,1": {
+   "m": 0,
+   "rank_M": 6,
+   "complete": true,
+   "dim_M_piece": 1,
+   "stats": {
+    "rank_M": 6,
+    "cusp": 1,
+    "tried": 67,
+    "rounds": 2,
+    "time": 2.463311195373535,
+    "monomials": 408,
+    "eisenstein_removed": 1
+   }
+  },
+  "3,1,1,1": {
+   "m": 1,
+   "rank_M": 6,
+   "complete": true,
+   "dim_M_piece": 2,
+   "stats": {
+    "rank_M": 6,
+    "cusp": 2,
+    "tried": 67,
+    "rounds": 2,
+    "time": 2.857328176498413,
+    "monomials": 360,
+    "eisenstein_removed": 1
+   },
+   "hecke": {
+    "3": [
+     [
+      "-24"
+     ]
+    ],
+    "5": [
+     [
+      "10332"
+     ]
+    ],
+    "7": [
+     [
+      "29200"
+     ]
+    ],
+    "9": [
+     [
+      "-118152"
+     ]
+    ],
+    "11": [
+     [
+      "-345096"
+     ]
+    ],
+    "13": [
+     [
+      "-603764"
+     ]
+    ]
+   },
+   "hecke_stats": {
+    "3": {
+     "time": 3.1241960525512695,
+     "prec": 600
+    },
+    "5": {
+     "time": 5.131533145904541,
+     "prec": 600
+    },
+    "7": {
+     "time": 12.660226106643677,
+     "prec": 600
+    },
+    "9": {
+     "time": 4.418852806091309,
+     "prec": 600
+    },
+    "11": {
+     "time": 50.620657205581665,
+     "prec": 600
+    },
+    "13": {
+     "time": 82.61835813522339,
+     "prec": 600
+    }
+   },
+   "eigenforms": [
+    {
+     "field": [
+      24,
+      1
+     ],
+     "eigenvalues": {
+      "3": [
+       "-24"
+      ],
+      "5": [
+       "10332"
+      ],
+      "7": [
+       "29200"
+      ],
+      "9": [
+       "-118152"
+      ],
+      "11": [
+       "-345096"
+      ],
+      "13": [
+       "-603764"
+      ]
+     },
+     "multiplicity": 1
+    }
+   ]
+  },
+  "2,2,2": {
+   "m": 0,
+   "rank_M": 4,
+   "complete": true,
+   "dim_M_piece": 1,
+   "stats": {
+    "rank_M": 4,
+    "cusp": 1,
+    "tried": 56,
+    "rounds": 2,
+    "time": 11.06004023551941,
+    "monomials": 216,
+    "eisenstein_removed": 1
+   }
+  },
+  "2,2,1,1": {
+   "m": 1,
+   "rank_M": 3,
+   "complete": true,
+   "dim_M_piece": 1,
+   "stats": {
+    "rank_M": 3,
+    "cusp": 1,
+    "tried": 72,
+    "rounds": 2,
+    "time": 3.6385788917541504,
+    "monomials": 96,
+    "eisenstein_removed": 0
+   },
+   "hecke": {
+    "3": [
+     [
+      "-280"
+     ]
+    ],
+    "5": [
+     [
+      "-2980"
+     ]
+    ],
+    "7": [
+     [
+      "-96240"
+     ]
+    ],
+    "9": [
+     [
+      "-53640"
+     ]
+    ],
+    "11": [
+     [
+      "291064"
+     ]
+    ],
+    "13": [
+     [
+      "185740"
+     ]
+    ]
+   },
+   "hecke_stats": {
+    "3": {
+     "time": 3.1241989135742188,
+     "prec": 600
+    },
+    "5": {
+     "time": 5.131539344787598,
+     "prec": 600
+    },
+    "7": {
+     "time": 12.66023302078247,
+     "prec": 600
+    },
+    "9": {
+     "time": 4.418859004974365,
+     "prec": 600
+    },
+    "11": {
+     "time": 50.62066292762756,
+     "prec": 600
+    },
+    "13": {
+     "time": 82.6183660030365,
+     "prec": 600
+    }
+   },
+   "eigenforms": [
+    {
+     "field": [
+      280,
+      1
+     ],
+     "eigenvalues": {
+      "3": [
+       "-280"
+      ],
+      "5": [
+       "-2980"
+      ],
+      "7": [
+       "-96240"
+      ],
+      "9": [
+       "-53640"
+      ],
+      "11": [
+       "291064"
+      ],
+      "13": [
+       "185740"
+      ]
+     },
+     "multiplicity": 1
+    }
+   ]
+  },
+  "2,1,1,1,1": {
+   "m": 0,
+   "rank_M": 3,
+   "complete": true,
+   "dim_M_piece": 1,
+   "stats": {
+    "rank_M": 3,
+    "cusp": 1,
+    "tried": 68,
+    "rounds": 2,
+    "time": 3.090318202972412,
+    "monomials": 240,
+    "eisenstein_removed": 1
+   }
+  },
+  "1,1,1,1,1,1": {
+   "m": 0,
+   "rank_M": 0,
+   "complete": true,
+   "dim_M_piece": 0,
+   "stats": {
+    "rank_M": 0,
+    "cusp": 0,
+    "tried": 400,
+    "rounds": 1,
+    "time": 5.4158430099487305,
+    "monomials": 0
+   }
+  }
+ },
+ "rank_M_total": 64,
+ "time_total": 207.29226803779602
+}
