@@ -140,3 +140,69 @@
 (12,4) lam (6,) round 3 rank 6 cusp 1 target 0 tried 103
 (12,4) lam (5, 1) round 0 rank 15 cusp 1 target 0 tried 21
 (12,4) lam (5, 1) round 1 rank 19 cusp 1 target 0 tried 65
+(12,4) lam (5, 1) round 2 rank 19 cusp 1 target 0 tried 124
+(12,4) lam (5, 1) round 3 rank 19 cusp 1 target 0 tried 181
+(12,4) lam (4, 2) round 0 rank 20 cusp 0 target 1 tried 22
+(12,4) lam (4, 2) round 1 rank 44 cusp 4 target 1 tried 75
+(12,4) lam (4, 2) round 2 rank 45 cusp 4 target 1 tried 175
+(12,4) lam (4, 2) round 3 rank 45 cusp 4 target 1 tried 280
+(12,4) lam (4, 2) round 4 rank 45 cusp 4 target 1 tried 389
+(12,4) lam (4, 1, 1) round 0 rank 19 cusp 0 target 1 tried 23
+(12,4) lam (4, 1, 1) round 1 rank 38 cusp 1 target 1 tried 81
+(12,4) lam (4, 1, 1) round 2 rank 40 cusp 1 target 1 tried 180
+(12,4) lam (4, 1, 1) round 3 rank 41 cusp 1 target 1 tried 282
+(12,4) lam (4, 1, 1) round 4 rank 42 cusp 1 target 1 tried 383
+(12,4) lam (4, 1, 1) round 5 rank 42 cusp 1 target 1 tried 499
+(12,4) lam (4, 1, 1) round 6 rank 42 cusp 1 target 1 tried 608
+(12,4) lam (3, 3) round 0 rank 16 cusp 1 target 1 tried 23
+(12,4) lam (3, 3) round 1 rank 19 cusp 1 target 1 tried 72
+(12,4) lam (3, 3) round 2 rank 19 cusp 1 target 1 tried 124
+(12,4) lam (3, 3) round 3 rank 19 cusp 1 target 1 tried 176
+(12,4) lam (3, 2, 1) round 0 rank 19 cusp 0 target 3 tried 22
+(12,4) lam (3, 2, 1) round 1 rank 53 cusp 4 target 3 tried 70
+(12,4) lam (3, 2, 1) round 2 rank 75 cusp 5 target 3 tried 196
+(12,4) lam (3, 2, 1) round 3 rank 75 cusp 5 target 3 tried 372
+(12,4) lam (3, 2, 1) round 4 rank 75 cusp 5 target 3 tried 543
+(12,4) lam (3, 1, 1, 1) round 0 rank 18 cusp 0 target 3 tried 22
+(12,4) lam (3, 1, 1, 1) round 1 rank 44 cusp 3 target 3 tried 74
+(12,4) lam (3, 1, 1, 1) round 2 rank 51 cusp 4 target 3 tried 178
+(12,4) lam (3, 1, 1, 1) round 3 rank 51 cusp 4 target 3 tried 306
+(12,4) lam (3, 1, 1, 1) round 4 rank 51 cusp 4 target 3 tried 430
+(12,4) lam (2, 2, 2) round 0 rank 20 cusp 1 target 2 tried 23
+(12,4) lam (2, 2, 2) round 1 rank 30 cusp 4 target 2 tried 76
+(12,4) lam (2, 2, 2) round 2 rank 31 cusp 4 target 2 tried 156
+(12,4) lam (2, 2, 2) round 3 rank 31 cusp 4 target 2 tried 235
+(12,4) lam (2, 2, 2) round 4 rank 31 cusp 4 target 2 tried 317
+(12,4) lam (2, 2, 1, 1) round 0 rank 20 cusp 0 target 3 tried 27
+(12,4) lam (2, 2, 1, 1) round 1 rank 39 cusp 3 target 3 tried 84
+(12,4) lam (2, 2, 1, 1) round 2 rank 41 cusp 3 target 3 tried 187
+(12,4) lam (2, 2, 1, 1) round 3 rank 41 cusp 3 target 3 tried 303
+(12,4) lam (2, 2, 1, 1) round 4 rank 41 cusp 3 target 3 tried 409
+(12,4) lam (2, 1, 1, 1, 1) round 0 rank 14 cusp 0 target 3 tried 26
+(12,4) lam (2, 1, 1, 1, 1) round 1 rank 25 cusp 3 target 3 tried 73
+(12,4) lam (2, 1, 1, 1, 1) round 2 rank 26 cusp 4 target 3 tried 139
+(12,4) lam (2, 1, 1, 1, 1) round 3 rank 27 cusp 4 target 3 tried 212
+(12,4) lam (2, 1, 1, 1, 1) round 4 rank 27 cusp 4 target 3 tried 286
+(12,4) lam (2, 1, 1, 1, 1) round 5 rank 27 cusp 4 target 3 tried 363
+(12,4) lam (1, 1, 1, 1, 1, 1) round 0 rank 4 cusp 1 target 1 tried 25
+(12,4) lam (1, 1, 1, 1, 1, 1) round 1 rank 4 cusp 1 target 1 tried 56
+(12,4) lam (1, 1, 1, 1, 1, 1) round 2 rank 4 cusp 1 target 1 tried 81
+(12,4) monomials of weight (j, k + 10): rank of M = 245, Thm 12.1: 245
+(12,4) T(3) done in 33.7s, final precision 600
+(12,4) T(5) done in 132.9s, final precision 600
+(12,4) T(7) done in 324.8s, final precision 600
+(12,4) T(9) done in 68.2s, final precision 600
+(12,4) T(11) done in 805.9s, final precision 600
+(12,4) T(13) done in 1311.4s, final precision 600
+(12,4) lam (6,) removed 1 Eisenstein series
+(12,4) lam (5, 1) removed 1 Eisenstein series
+(12,4) lam (4, 2) removed 3 Eisenstein series
+(12,4) lam (4, 1, 1) removed 0 Eisenstein series
+(12,4) lam (3, 3) removed 0 Eisenstein series
+(12,4) lam (3, 2, 1) removed 2 Eisenstein series
+(12,4) lam (3, 1, 1, 1) removed 1 Eisenstein series
+(12,4) lam (2, 2, 2) removed 2 Eisenstein series
+(12,4) lam (2, 2, 1, 1) removed 0 Eisenstein series
+(12,4) lam (2, 1, 1, 1, 1) removed 1 Eisenstein series
+(12,4) lam (1, 1, 1, 1, 1, 1) removed 0 Eisenstein series
+(12,4) done in 3077s: m = {'6': 0, '5,1': 0, '4,2': 1, '4,1,1': 1, '3,3': 1, '3,2,1': 3, '3,1,1,1': 3, '2,2,2': 2, '2,2,1,1': 3, '2,1,1,1,1': 3, '1,1,1,1,1,1': 1}, rank of M = 245 (Thm 12.1: 245)
