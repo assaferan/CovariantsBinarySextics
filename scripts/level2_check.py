@@ -29,7 +29,10 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from Level2 import DATA, LamKey
+from Level2 import DATA, LamKey, IrrepDim
+
+def LamFromKey(s):
+    return tuple(int(x) for x in s.split(","))
 from level2_compositio import LoadReference, MotiveTrace
 from sage.all import QQ, Matrix, Partitions
 
@@ -102,6 +105,12 @@ def Check(j, k, refdir, outdir, verbose=True):
                      bool(good))
             else:
                 report["unchecked"].append("s[{}] q=9 Frobenius trace {}".format(key, t9))
+    precs = [v["prec"] for p in res["pieces"].values() for v in p.get("hecke_stats", {}).values()]
+    report["summary"] = "({},{}) dim S = {}, m = {}, route = {}, basis {:.0f}s, total {:.0f}s, max precision {}: {}".format(
+        j, k, sum(p["m"] * int(IrrepDim(LamFromKey(l))) for l, p in res["pieces"].items()),
+        {l: p["m"] for l, p in res["pieces"].items() if p["m"] > 0},
+        "P/chi5" if res.get("chi5_power") else "monomials", res["time_basis"], res["time_total"],
+        max(precs) if precs else None, "OK" if report["ok"] else "MISMATCH")
     if verbose:
         print("({},{}): {}".format(j, k, "OK" if report["ok"] else "MISMATCH"))
         for s in report["lines"]:
@@ -117,7 +126,13 @@ if __name__ == "__main__":
     ap.add_argument("spaces", nargs="+")
     a = ap.parse_args()
     allok = True
+    summary = []
     for s in a.spaces:
         j, k = [int(x) for x in s.split(",")]
-        allok = Check(j, k, a.ref, a.out)["ok"] and allok
+        rep = Check(j, k, a.ref, a.out)
+        allok = rep["ok"] and allok
+        summary.append(rep["summary"])
+    print()
+    for s in summary:
+        print(s)
     print("ALL OK" if allok else "SOME MISMATCHES")

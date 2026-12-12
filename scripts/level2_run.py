@@ -34,38 +34,43 @@ def RunSpace(j, k, qs, refdir, outdir, T, prec=600):
     t0 = time.time()
     ref = LoadReference(refdir, j, k) if refdir else None
     dims = CuspDims(ref) if ref is not None else None
-    # j >= 6: the monomials of weight (j, k) do not span M_{j,k}; use P / chi5
-    S = Level2Space(j, k, cusp_dims=dims, T=T, prec=prec, chi5_power=(1 if j >= 6 else 0))
     # all eleven pieces, also those without cusp forms, so that the total
     # rank of M_{j,k} can be compared with CvdGG Thm 12.1
     lams = [tuple(l) for l in Partitions(6)]
-    S.CuspBasis(lams)
+    # The monomials of weight (j, k) do not always span M_{j,k} (never for
+    # j >= 6 or j > 2k, and not for (4,5)); then use P / chi5 instead.
+    for r in ([0, 1] if j < 6 and 2 * k >= j else [1]):
+        S = Level2Space(j, k, cusp_dims=dims, T=T, prec=prec, chi5_power=r)
+        S.CuspBasis(lams)
+        key = "cusp" if S.r == 1 else "rank_M"
+        total = sum(int(IrrepDim(l)) * S.stats[l][key] for l in lams)
+        S.log("monomials of weight (j, k + {}): rank of M = {}, Thm 12.1: {}".format(
+            5 * r, total, DimM(j, k)))
+        if total == DimM(j, k):
+            break
     tb = time.time() - t0
     nonzero = [l for l in lams if len(S.cusp[l]) > 0]
     # a piece with fewer cusp forms than the reference is incomplete (the
     # monomials do not span it); its span need not be Hecke stable
     incomplete = [l for l in lams if dims is not None and len(S.cusp[l]) < dims.get(l, 0)]
-    # with the chi5 construction and k even, pieces without cusp forms only
-    # contain Eisenstein series: no Hecke matrices needed
-    if S.r == 1 and k % 2 == 0 and dims is not None:
-        nonzero = [l for l in nonzero if dims.get(l, 0) > 0]
     nonzero = [l for l in nonzero if l not in incomplete]
     if nonzero:
         S.HeckeMatrices(qs, nonzero)
     if S.r == 1 and k % 2 == 0:
-        # the forms P / chi5 include the Eisenstein series
+        # the forms P / chi5 include the Eisenstein series; T(3) and T(5)
+        # (computed above, also for the pieces without cusp forms) identify them
         for l in nonzero:
             S.RemoveEisenstein(l)
             S.log("lam", l, "removed", S.stats[l]["eisenstein_removed"], "Eisenstein series")
     res = {"j": j, "k": k, "dimM_formula": int(DimM(j, k)), "qs": qs, "time_basis": tb,
-           "pieces": {}}
+           "chi5_power": S.r, "pieces": {}}
     primes = [q for q in qs if q in (3, 5, 7, 11, 13, 17, 19, 23)]
     for l in lams:
         d = {"m": len(S.cusp[l]), "rank_M": S.stats[l]["rank_M"], "complete": l not in incomplete,
              "dim_M_piece": S.stats[l]["cusp"] if S.r == 1 else None,
              "stats": {
             kk: v for kk, v in S.stats[l].items() if kk != "hecke"}}
-        if l in S.hecke:
+        if l in S.hecke and len(S.cusp[l]) > 0:
             d["hecke"] = {str(q): [[str(x) for x in r] for r in S.hecke[l][q].rows()]
                           for q in S.hecke[l]}
             d["hecke_stats"] = {str(q): v for q, v in S.stats[l]["hecke"].items()}
