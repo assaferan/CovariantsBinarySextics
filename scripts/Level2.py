@@ -408,15 +408,117 @@ def RestrictDiagonal(e, j):
             res[(a,) + k1 + k2] = c1 * c2
     return res
 
-def DivideByChi5(f):
-    """f / chi5, chi5 = product of the ten even theta constants."""
+def DivideByChi5(f, power=1):
+    """f / chi5^power, chi5 = product of the ten even theta constants."""
     res = {}
     for m, c in f.items():
         m2 = list(m)
         for n in EVEN:
-            m2[n] -= 1
+            m2[n] -= power
         res[tuple(m2)] = c
     return res
+
+class DiagonalJet:
+    """Taylor expansion in t = tau12 at tau12 = 0, up to order t^(order-1),
+    of the theta gradient monomials (all coordinates of Sym^j).
+
+    By the heat equation d/dtau12 = (2 pi i)^(-1) d^2/dz1 dz2, and at
+    tau12 = 0 a genus 2 theta function with characteristic (a1 a2, b1 b2) is
+    theta_{a1b1}(tau1, z1) theta_{a2b2}(tau2, z2). So the coefficient of t^s
+    of a factor is (2 pi i)^(-s) / s! times a product of z-derivatives at 0
+    of genus 1 theta constants. These are, with D = (2 pi i)^(-1) d/dtau,
+      theta_c^(2r) = (-8 pi^2)^r D^r theta_c (c even),
+      theta_11^(2r+1) = (-8 pi^2)^r D^r theta_11', theta_11' = -pi theta00 theta01 theta10,
+    zero otherwise, and with a, b, c = theta00, theta01, theta10 and E2:
+      D a = a (E2 + c^4 - b^4)/24, D b = b (E2 - c^4 - a^4)/24,
+      D c = c (E2 + a^4 + b^4)/24, D E2 = (E2^2 - E4)/12, E4 = (a^8+b^8+c^8)/2
+    (all checked numerically). Polynomials in a, b, c, E2 modulo
+    a^4 = b^4 + c^4 are zero iff they reduce to zero, since E2 is
+    algebraically independent of the modular forms and the theta constants
+    satisfy no other relation. The coefficient of t^s of a monomial of
+    weight Sym^j carries the factor i^(-s) pi^(s+j), dropped here."""
+
+    def __init__(self, order):
+        self.order = order
+        self.R = PolynomialRing(QQ, "x,y,a1,b1,c1,e1,a2,b2,c2,e2", order="degrevlex")
+        x, y, a1, b1, c1, e1, a2, b2, c2, e2 = self.R.gens()
+        self.vars = [(a1, b1, c1, e1), (a2, b2, c2, e2)]
+        self.I = self.R.ideal([a1**4 - b1**4 - c1**4, a2**4 - b2**4 - c2**4])
+        self.S = PolynomialRing(self.R, "t")
+        self._th = {}
+        self._factor = {}
+        self._mono = {}
+
+    def D(self, p, i):
+        a, b, c, e = self.vars[i]
+        E4 = (a**8 + b**8 + c**8) / 2
+        img = {a: a * (e + c**4 - b**4) / 24, b: b * (e - c**4 - a**4) / 24,
+               c: c * (e + a**4 + b**4) / 24, e: (e**2 - E4) / 12}
+        return sum(p.derivative(v) * w for v, w in img.items())
+
+    def Theta(self, ch, N, i):
+        """N-th z-derivative at z = 0 of the genus 1 theta function with
+        characteristic ch = (a, b) in the variable tau_(i+1), without pi."""
+        key = (ch, N, i)
+        if key not in self._th:
+            a, b, c, e = self.vars[i]
+            if ch == (1, 1):
+                if N % 2 == 0:
+                    res = self.R(0)
+                elif N == 1:
+                    res = -a * b * c
+                else:
+                    res = -8 * self.D(self.Theta(ch, N - 2, i), i)
+            else:
+                if N % 2 == 1:
+                    res = self.R(0)
+                elif N == 0:
+                    res = {(0, 0): a, (0, 1): b, (1, 0): c}[ch]
+                else:
+                    res = -8 * self.D(self.Theta(ch, N - 2, i), i)
+            self._th[key] = res
+        return self._th[key]
+
+    def Factor(self, n):
+        """Series in t (truncated) of the factor for characteristic n: the
+        theta constant (n even) or x G_1 + y G_2 (n odd)."""
+        if n not in self._factor:
+            a1, a2, b1, b2 = CharVector(n)
+            c1, c2 = (a1, b1), (a2, b2)
+            x, y = self.R.gens()[:2]
+            coeffs = []
+            for s in range(self.order):
+                w = QQ(1) / (2**s * factorial(s))
+                if IsOdd(n):
+                    v = x * self.Theta(c1, s + 1, 0) * self.Theta(c2, s, 1) + \
+                        y * self.Theta(c1, s, 0) * self.Theta(c2, s + 1, 1)
+                else:
+                    v = self.Theta(c1, s, 0) * self.Theta(c2, s, 1)
+                coeffs.append(w * v)
+            self._factor[n] = self.S(coeffs)
+        return self._factor[n]
+
+    def Monomial(self, e):
+        """dict (s, exponent tuple in x, y, a1, ..., e2) -> coefficient, the
+        reduced coefficient of t^s, s < order."""
+        e = tuple(e)
+        if e not in self._mono:
+            p = self.S(1)
+            for n in range(16):
+                if e[n] == 0:
+                    continue
+                F = self.Factor(n)
+                for _ in range(e[n]):
+                    p = (p * F).truncate(self.order)
+            res = {}
+            for s, c in enumerate(p.list()):
+                if c == 0:
+                    continue
+                c = c.reduce(self.I)
+                for mon, v in c.dict().items():
+                    res[(s,) + tuple(mon)] = v
+            self._mono[e] = res
+        return self._mono[e]
 
 # ---------- Sampling Gamma[2]-invariant monomials ----------
 
@@ -610,11 +712,12 @@ class Level2Space:
         self.k = k
         # for j > 2k, f in M_{j,k} is found as P / chi5 with P in M_{j,k+5}
         # vanishing on the ten components of H1
-        self.r = (0 if 2 * k >= j else 1) if chi5_power is None else chi5_power
-        assert self.r in (0, 1)
+        # more generally f = P / chi5^r, P in M_{j,k+5r} vanishing to order r
+        self.r = (0 if 2 * k >= j else (j - 2 * k + 9) // 10) if chi5_power is None else chi5_power
         self.kP = k + 5 * self.r
         if 2 * self.kP < j:
-            raise NotImplementedError("j > 2k + 10 needs higher order vanishing")
+            raise ValueError("no monomials of weight (j, k + 5r) for r = {}".format(self.r))
+        self.jet = DiagonalJet(self.r) if self.r >= 2 else None
         self.T = T if T is not None else MultiplierTable()
         self.cusp_dims = cusp_dims
         self.seed = seed
@@ -669,12 +772,13 @@ class Level2Space:
 
     def _VanishMatrix(self, forms):
         """Matrix whose right kernel is the combinations of forms vanishing on
-        the ten components of H1."""
+        the ten components of H1 (to order r)."""
         rows = {}
+        restrict = (lambda m: RestrictDiagonal(m, self.j)) if self.jet is None else self.jet.Monomial
         for col, f in enumerate(forms):
             for ci, g in enumerate(self.T.humbert_reps):
                 for m, c in self.T.SlashForm(f, g).items():
-                    for key, b in RestrictDiagonal(m, self.j).items():
+                    for key, b in restrict(m).items():
                         r = (ci,) + key
                         rows.setdefault(r, {})
                         rows[r][col] = rows[r].get(col, 0) + c * b
@@ -690,7 +794,7 @@ class Level2Space:
         of the cusp forms (r = 0), or of the forms divisible by chi5 (r = 1;
         for k even these still contain Eisenstein series, removed later
         using their Hecke eigenvalues, see RemoveEisenstein)."""
-        if self.r == 1:
+        if self.r >= 1:
             return self._VanishMatrix(forms).right_kernel_matrix()
         Phi = self._PhiMatrix(forms)
         K = Phi.right_kernel_matrix()
@@ -701,7 +805,7 @@ class Level2Space:
         lam = tuple(lam)
         # chi5 spans the sign representation, so P = f chi5 lies in s[lam'] if
         # f lies in s[lam] (lam' the conjugate partition)
-        e = self.T.YoungSymmetrizer(ConjugatePartition(lam) if self.r == 1 else lam)
+        e = self.T.YoungSymmetrizer(ConjugatePartition(lam) if self.r % 2 == 1 else lam)
         sampler = InvariantSampler(self.T, self.j, self.kP, seed=hash((self.seed, lam)) % 2**32)
         target = None if self.cusp_dims is None else self.cusp_dims.get(lam, 0)
         basis = []
@@ -749,7 +853,10 @@ class Level2Space:
                 stale += 1
             self.log("lam", lam, "round", rnd, "rank", len(basis), "cusp", cusp_dim,
                      "target", target, "tried", nb_tried)
-            if target is not None and cusp_dim >= target and stale >= 1:
+            # for P / chi5^r and k even the forms found include Eisenstein
+            # series: be more patient
+            patience = 2 if (self.r >= 1 and self.k % 2 == 0) else 1
+            if target is not None and cusp_dim >= target and stale >= patience:
                 break
             if target is None and stale >= 2:
                 break
@@ -767,7 +874,7 @@ class Level2Space:
                 for m, a in f.items():
                     w[m] = w.get(m, 0) + ZZ(c) * a
             w = {m: c for m, c in w.items() if c != 0}
-            cusp.append(DivideByChi5(w) if self.r == 1 else w)
+            cusp.append(DivideByChi5(w, self.r) if self.r >= 1 else w)
         self.basis[lam] = basis
         self.cusp[lam] = cusp
         self.stats[lam] = {"rank_M": len(basis), "cusp": len(cusp), "tried": nb_tried,

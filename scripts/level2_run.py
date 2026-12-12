@@ -30,7 +30,7 @@ from Level2 import (Level2Space, MultiplierTable, DimM, IrrepDim, LamKey,
 from level2_compositio import LoadReference, CuspDims
 from sage.all import Partitions
 
-def RunSpace(j, k, qs, refdir, outdir, T, prec=600):
+def RunSpace(j, k, qs, refdir, outdir, T, prec=600, chi5_powers=None):
     t0 = time.time()
     ref = LoadReference(refdir, j, k) if refdir else None
     dims = CuspDims(ref) if ref is not None else None
@@ -39,10 +39,12 @@ def RunSpace(j, k, qs, refdir, outdir, T, prec=600):
     lams = [tuple(l) for l in Partitions(6)]
     # The monomials of weight (j, k) do not always span M_{j,k} (never for
     # j >= 6 or j > 2k, and not for (4,5)); then use P / chi5 instead.
-    for r in ([0, 1] if j < 6 and 2 * k >= j else [1]):
+    rmin = 0 if j < 6 and 2 * k >= j else max(1, (j - 2 * k + 9) // 10)
+    rs = list(range(rmin, rmin + 3)) if chi5_powers is None else chi5_powers
+    for r in rs:
         S = Level2Space(j, k, cusp_dims=dims, T=T, prec=prec, chi5_power=r)
         S.CuspBasis(lams)
-        key = "cusp" if S.r == 1 else "rank_M"
+        key = "cusp" if S.r >= 1 else "rank_M"
         total = sum(int(IrrepDim(l)) * S.stats[l][key] for l in lams)
         S.log("monomials of weight (j, k + {}): rank of M = {}, Thm 12.1: {}".format(
             5 * r, total, DimM(j, k)))
@@ -56,7 +58,7 @@ def RunSpace(j, k, qs, refdir, outdir, T, prec=600):
     nonzero = [l for l in nonzero if l not in incomplete]
     if nonzero:
         S.HeckeMatrices(qs, nonzero)
-    if S.r == 1 and k % 2 == 0:
+    if S.r >= 1 and k % 2 == 0:
         # the forms P / chi5 include the Eisenstein series; T(3) and T(5)
         # (computed above, also for the pieces without cusp forms) identify them
         for l in nonzero:
@@ -67,7 +69,7 @@ def RunSpace(j, k, qs, refdir, outdir, T, prec=600):
     primes = [q for q in qs if q in (3, 5, 7, 11, 13, 17, 19, 23)]
     for l in lams:
         d = {"m": len(S.cusp[l]), "rank_M": S.stats[l]["rank_M"], "complete": l not in incomplete,
-             "dim_M_piece": S.stats[l]["cusp"] if S.r == 1 else None,
+             "dim_M_piece": S.stats[l]["cusp"] if S.r >= 1 else None,
              "stats": {
             kk: v for kk, v in S.stats[l].items() if kk != "hecke"}}
         if l in S.hecke and len(S.cusp[l]) > 0:
@@ -80,7 +82,7 @@ def RunSpace(j, k, qs, refdir, outdir, T, prec=600):
                     f["eigenvalues"] = {str(q): v for q, v in f["eigenvalues"].items()}
         res["pieces"][LamKey(l)] = d
     # dimension of M_{j,k} found: for P / chi5, the forms P divisible by chi5
-    key = "cusp" if S.r == 1 else "rank_M"
+    key = "cusp" if S.r >= 1 else "rank_M"
     res["rank_M_total"] = sum(int(IrrepDim(l)) * S.stats[l][key] for l in lams)
     res["time_total"] = time.time() - t0
     os.makedirs(outdir, exist_ok=True)
@@ -99,6 +101,7 @@ if __name__ == "__main__":
     ap.add_argument("--qs", default="3,5,7,9,11,13")
     ap.add_argument("--out", default=os.path.join(DATA, "level2"))
     ap.add_argument("--prec", type=int, default=600)
+    ap.add_argument("--chi5", default=None, help="chi5 powers to try, e.g. 2,3")
     ap.add_argument("spaces", nargs="+")
     a = ap.parse_args()
     qs = [int(q) for q in a.qs.split(",")]
@@ -106,6 +109,7 @@ if __name__ == "__main__":
     for s in a.spaces:
         j, k = [int(x) for x in s.split(",")]
         try:
-            RunSpace(j, k, qs, a.ref, a.out, T, a.prec)
+            RunSpace(j, k, qs, a.ref, a.out, T, a.prec,
+                     None if a.chi5 is None else [int(x) for x in a.chi5.split(",")])
         except Exception as e:
             print("({},{}) FAILED: {}".format(j, k, e), flush=True)
