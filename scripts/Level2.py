@@ -921,48 +921,40 @@ class Level2Space:
         os.remove(fin)
         return self.hecke
 
-    def RemoveEisenstein(self, lam, p=3, q=5):
-        """For forms found as P / chi5 with k even, the space found for lam
+    def RemoveEisenstein(self, lam, p=3, q=5, c=7):
+        """For forms found as P / chi5^r with k even, the space found for lam
         is M_{j,k} e_lam, Eisenstein series included. Remove the Klingen
         Eisenstein series, identified by their eigenvalues a_p(g)(1 + p^(k-2))
         for g in S_{j+k}(Gamma(2)) = S_{j+k}(Gamma0(4)) (j > 0): the factors of
-        the characteristic polynomial of T(p) which divide the corresponding
-        polynomial are Eisenstein; T(q) is checked to agree on that subspace.
+        the characteristic polynomial of T(p) + c T(q) dividing that of
+        (1 + p^(k-2)) T_p + c (1 + q^(k-2)) T_q on S_{j+k}(Gamma0(4)) are
+        Eisenstein. (Using T(p) alone fails in weight (8,4), where a cusp form
+        shares its T(3) eigenvalue with a Klingen Eisenstein series.)
         Restricts self.cusp[lam] and self.hecke[lam] to the complement.
         Returns the number of Eisenstein series removed."""
         from sage.all import ModularSymbols
         assert self.j > 0 and self.k % 2 == 0
         mats = self.hecke[lam]
         R = PolynomialRing(QQ, "x")
-        x = R.gen()
-        def klingen(pp):
-            M = ModularSymbols(4, self.j + self.k, sign=1).cuspidal_subspace()
-            if M.dimension() == 0:
-                return R(1)
-            C = R(M.hecke_operator(pp).matrix().charpoly())
-            c = 1 + pp**(self.k - 2)
-            res = R(1)
-            for h, _ in C.factor():
-                res *= R(h(x / c) * c**h.degree())
-            return res
-        Kp = klingen(p)
-        Tp = mats[p]
+        M = ModularSymbols(4, self.j + self.k, sign=1).cuspidal_subspace()
+        if M.dimension() == 0:
+            K = R(1)
+        else:
+            K = R(((1 + p**(self.k - 2)) * M.hecke_matrix(p) +
+                   c * (1 + q**(self.k - 2)) * M.hecke_matrix(q)).charpoly())
+        Tc = mats[p] + c * mats[q]
         eis = R(1)
         cusp = R(1)
-        for h, mult in Tp.charpoly().factor():
-            if Kp % h == 0:
+        for h, mult in Tc.charpoly().factor():
+            if K % h == 0:
                 eis *= h**mult
             else:
                 cusp *= h**mult
-        d = Tp.nrows()
-        B = eis(Tp).row_space().basis_matrix() if eis.degree() < d else Matrix(QQ, 0, d)
-        E = cusp(Tp).row_space().basis_matrix() if cusp.degree() < d else Matrix(QQ, 0, d)
-        if E.nrows() > 0 and q in mats:
-            Kq = klingen(q)
-            TqE = E.solve_left(E * mats[q])
-            for h, _ in TqE.charpoly().factor():
-                if Kq % h != 0:
-                    raise ValueError("T({}) is not Klingen Eisenstein on the Eisenstein part".format(q))
+        d = Tc.nrows()
+        # cusp part: image of eis(Tc), i.e. the sum of the generalized
+        # eigenspaces of the cuspidal factors (rows: the action is on the left)
+        B = eis(Tc).row_space().basis_matrix() if eis.degree() < d else Matrix(QQ, 0, d)
+        E = cusp(Tc).row_space().basis_matrix() if cusp.degree() < d else Matrix(QQ, 0, d)
         # B: basis (rows, in terms of the forms) of the cusp part
         new = {}
         for qq, T in mats.items():

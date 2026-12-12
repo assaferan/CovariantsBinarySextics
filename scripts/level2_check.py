@@ -109,7 +109,7 @@ def Check(j, k, refdir, outdir, verbose=True):
     report["summary"] = "({},{}) dim S = {}, m = {}, route = {}, basis {:.0f}s, total {:.0f}s, max precision {}: {}".format(
         j, k, sum(p["m"] * int(IrrepDim(LamFromKey(l))) for l, p in res["pieces"].items()),
         {l: p["m"] for l, p in res["pieces"].items() if p["m"] > 0},
-        "P/chi5" if res.get("chi5_power") else "monomials", res["time_basis"], res["time_total"],
+        ("P/chi5^{}".format(res["chi5_power"]) if res.get("chi5_power") else "monomials"), res["time_basis"], res["time_total"],
         max(precs) if precs else None, "OK" if report["ok"] else "MISMATCH")
     if verbose:
         print("({},{}): {}".format(j, k, "OK" if report["ok"] else "MISMATCH"))
