@@ -958,14 +958,19 @@ class Level2Space:
         # eigenspaces of the cuspidal factors (rows: the action is on the left)
         B = eis(Tc).row_space().basis_matrix() if eis.degree() < d else Matrix(QQ, 0, d)
         E = cusp(Tc).row_space().basis_matrix() if cusp.degree() < d else Matrix(QQ, 0, d)
-        # B: basis (rows, in terms of the forms) of the cusp part
+        # B: basis (rows, in terms of the forms) of the cusp part, each row
+        # made a primitive integral vector: the forms below are these rows, so
+        # the Hecke matrices must be computed in this basis too
+        rows = []
+        for row in B.rows():
+            row = row * row.denominator()
+            rows.append(row / gcd(list(row)))
+        B = Matrix(QQ, rows) if rows else B
         new = {}
         for qq, T in mats.items():
             new[qq] = B.solve_left(B * T) if B.nrows() > 0 else Matrix(QQ, 0, 0)
         forms = []
         for row in B.rows():
-            row = row * row.denominator()
-            row = row / gcd(list(row))
             w = {}
             for c, f in zip(row, self.cusp[lam]):
                 if c == 0:
