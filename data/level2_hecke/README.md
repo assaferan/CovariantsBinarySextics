@@ -127,16 +127,21 @@ Sources of a value:
 
 ## Status
 
-For 24 of the 27 spaces every orbit (lifts included) has lambda_p for all odd
+Every orbit (lifts included) of the 27 spaces has lambda_p for all odd
 p < 200 and lambda_1(p^2), lambda(p^2) for p = 3, 5, 7, 11, 13, every
 Compositio trace for q < 200 is matched (up to the defects below), and
-|lambda_p| <= 0.77 * 4 p^(w/2) for every non-lift in all embeddings.
+|lambda_p| <= 0.77 * 4 p^(w/2) for every non-lift in all embeddings, with
+one exception:
 
-For (0,17), (6,6) and (8,5) the numerical values for 41 <= p < 200 were not
-computed (cost: about 9 CPU-days on top of the rest). In these three spaces
-the non-lift orbits have lambda_p for p <= 37 and T_1(p^2) only; the lifts
-have all p < 200. Their `verification` entries for p >= 41 report the
-eigenvalues as missing.
+* (0,17), s[2,2,1,1] (one orbit, Hecke field of degree 6): lambda_p is
+  given for p <= 83 only. At 256 bits the integral-basis coordinates of
+  lambda_p are not determined for p >= 89 (coordinate radius 1.7 at p = 89,
+  2e12 at p = 199); a rerun of this piece at 320 to 384 bits would settle
+  them. Its `verification` entries for p >= 89 report the eigenvalues as
+  missing.
+
+For (8,5), s[3,3] the value at p = 199 comes from a separate 256-bit run of
+that piece (the 128-bit ball was too wide).
 
 ## Method
 
@@ -166,8 +171,7 @@ eigenvalues give 60377314900, and the trace at q = 23 of (0,10), s[3,2,1] as
 `verification` entries with a note, and in the report of `level2_hecke.py`.
 When a value for p >= 41 is taken from a Compositio trace, it is checked
 against the 128-bit numerical value, and a truncated trace is completed by
-the only leading digit (or sign) that fits the numerical ball. Over the 24
-fully computed spaces and the three partial ones (q <= 37 there) there are
-64 such (piece, q) defects in the traces
+the only leading digit (or sign) that fits the numerical ball. Over the 27
+spaces there are 78 such (piece, q) defects in the traces
 (the minus sign or a leading digit lost) and 5 polynomials without their
 leading `x`; no other disagreement with Compositio was found.

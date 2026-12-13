@@ -85,57 +85,70 @@ def _ball(m, e, rm, re_):
 
 def LoadEvals(dirs, labels):
     """dict q -> {label: {"src": {(i, pt): CBF}, "img": {(i, pt): CBF}}} for the
-    q whose chunks cover all cosets; also the dict q -> info."""
+    q whose chunks cover all cosets; also the dict q -> info. Each directory
+    (one run, one set of pieces) must cover the cosets on its own; the pieces of
+    different runs are merged, a piece present in several runs being taken from
+    the first of them."""
     files = {}
     for d in dirs:
         for fn in glob.glob(os.path.join(d, "q*_*_*.txt")):
             m = re.fullmatch(r"q(\d+)_(\d+)_(\d+)\.txt", os.path.basename(fn))
             if m:
                 q, c0, c1 = int(m.group(1)), int(m.group(2)), int(m.group(3))
-                files.setdefault(q, []).append((c0, c1, fn))
+                files.setdefault(q, {}).setdefault(d, []).append((c0, c1, fn))
     res = {}
     info = {}
-    for q, lst in files.items():
-        lst.sort()
-        # choose a cover of [0, n) by chunks; chunks of different runs may overlap
+    for q, bydir in files.items():
         n = nb_cosets(q)
-        pos = 0
-        chosen = []
-        for c0, c1, fn in lst:
-            if c0 == pos and c1 > pos:
-                chosen.append(fn)
-                pos = c1
-        if pos != n:
-            info[q] = "incomplete ({} of {} cosets)".format(pos, n)
-            continue
         data = {}
-        precs = set()
-        for fn in chosen:
-            with open(fn) as f:
-                lines = f.read().split("\n")
-            if "END" not in lines:
-                raise ValueError("truncated file " + fn)
-            precs.add(int(lines[0].split()[4]))
-            for l in lines[1:]:
-                if l == "END" or l == "":
-                    continue
-                t = l.split()
-                lab, i, pt = t[0], int(t[1]), int(t[2])
-                if lab not in labels:
-                    continue
-                v = [int(x) for x in t[3:]]
-                s = CBF(_ball(*v[0:4]), _ball(*v[4:8]))
-                g = CBF(_ball(*v[8:12]), _ball(*v[12:16]))
-                D = data.setdefault(lab, {"src": {}, "img": {}})
-                if (i, pt) in D["src"]:
-                    if not D["src"][(i, pt)].overlaps(s):
-                        raise ValueError("inconsistent source values in " + fn)
-                    D["img"][(i, pt)] += g
-                else:
-                    D["src"][(i, pt)] = s
-                    D["img"][(i, pt)] = g
-        res[q] = data
-        info[q] = "complete, {} chunks, precision {}".format(len(chosen), sorted(precs))
+        used = []
+        for d in dirs:
+            if d not in bydir:
+                continue
+            lst = sorted(bydir[d])
+            # choose a cover of [0, n) by the chunks of this run
+            pos = 0
+            chosen = []
+            for c0, c1, fn in lst:
+                if c0 == pos and c1 > pos:
+                    chosen.append(fn)
+                    pos = c1
+            if pos != n:
+                used.append("{}: incomplete ({} of {} cosets)".format(os.path.basename(d.rstrip("/")), pos, n))
+                continue
+            new = {}
+            precs = set()
+            for fn in chosen:
+                with open(fn) as f:
+                    lines = f.read().split("\n")
+                if "END" not in lines:
+                    raise ValueError("truncated file " + fn)
+                precs.add(int(lines[0].split()[4]))
+                for l in lines[1:]:
+                    if l == "END" or l == "":
+                        continue
+                    t = l.split()
+                    lab, i, pt = t[0], int(t[1]), int(t[2])
+                    if lab not in labels or lab in data:
+                        continue
+                    v = [int(x) for x in t[3:]]
+                    s = CBF(_ball(*v[0:4]), _ball(*v[4:8]))
+                    g = CBF(_ball(*v[8:12]), _ball(*v[12:16]))
+                    D = new.setdefault(lab, {"src": {}, "img": {}})
+                    if (i, pt) in D["src"]:
+                        if not D["src"][(i, pt)].overlaps(s):
+                            raise ValueError("inconsistent source values in " + fn)
+                        D["img"][(i, pt)] += g
+                    else:
+                        D["src"][(i, pt)] = s
+                        D["img"][(i, pt)] = g
+            data.update(new)
+            used.append("{}: {} chunks, precision {}".format(os.path.basename(d.rstrip("/")), len(chosen), sorted(precs)))
+        if data:
+            res[q] = data
+            info[q] = "complete: " + "; ".join(used)
+        else:
+            info[q] = "; ".join(used)
     return res, info
 
 
