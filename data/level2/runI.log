@@ -32,3 +32,35 @@
 (18,3) lam (3, 1, 1, 1) round 1 rank 70 cusp 0 target 3 tried 73
 (18,3) lam (3, 1, 1, 1) round 2 rank 122 cusp 3 target 3 tried 230
 (18,3) lam (3, 1, 1, 1) round 3 rank 131 cusp 3 target 3 tried 498
+(18,3) lam (3, 1, 1, 1) round 4 rank 133 cusp 3 target 3 tried 789
+(18,3) lam (3, 1, 1, 1) round 5 rank 133 cusp 3 target 3 tried 1075
+(18,3) lam (2, 2, 2) round 0 rank 19 cusp 0 target 2 tried 20
+(18,3) lam (2, 2, 2) round 1 rank 50 cusp 1 target 2 tried 70
+(18,3) lam (2, 2, 2) round 2 rank 60 cusp 2 target 2 tried 185
+(18,3) lam (2, 2, 2) round 3 rank 61 cusp 2 target 2 tried 322
+(18,3) lam (2, 2, 2) round 4 rank 62 cusp 2 target 2 tried 460
+(18,3) lam (2, 2, 2) round 5 rank 62 cusp 2 target 2 tried 607
+(18,3) lam (2, 2, 1, 1) round 0 rank 20 cusp 0 target 4 tried 20
+(18,3) lam (2, 2, 1, 1) round 1 rank 70 cusp 0 target 4 tried 71
+(18,3) lam (2, 2, 1, 1) round 2 rank 116 cusp 3 target 4 tried 226
+(18,3) lam (2, 2, 1, 1) round 3 rank 121 cusp 3 target 4 tried 481
+(18,3) lam (2, 2, 1, 1) round 4 rank 128 cusp 4 target 4 tried 740
+(18,3) lam (2, 2, 1, 1) round 5 rank 129 cusp 4 target 4 tried 1014
+(18,3) lam (2, 2, 1, 1) round 6 rank 129 cusp 4 target 4 tried 1294
+(18,3) lam (2, 1, 1, 1, 1) round 0 rank 20 cusp 0 target 3 tried 25
+(18,3) lam (2, 1, 1, 1, 1) round 1 rank 49 cusp 1 target 3 tried 80
+(18,3) lam (2, 1, 1, 1, 1) round 2 rank 64 cusp 2 target 3 tried 195
+(18,3) lam (2, 1, 1, 1, 1) round 3 rank 66 cusp 3 target 3 tried 349
+(18,3) lam (2, 1, 1, 1, 1) round 4 rank 66 cusp 3 target 3 tried 502
+(18,3) lam (1, 1, 1, 1, 1, 1) round 0 rank 14 cusp 1 target 2 tried 24
+(18,3) lam (1, 1, 1, 1, 1, 1) round 1 rank 16 cusp 2 target 2 tried 67
+(18,3) lam (1, 1, 1, 1, 1, 1) round 2 rank 17 cusp 2 target 2 tried 125
+(18,3) lam (1, 1, 1, 1, 1, 1) round 3 rank 17 cusp 2 target 2 tried 174
+(18,3) monomials of weight (j, k + 15): rank of M = 140, Thm 12.1: 140
+(18,3) T(3) done in 51.9s, final precision 600
+(18,3) T(5) done in 194.8s, final precision 600
+(18,3) T(7) done in 495.4s, final precision 600
+(18,3) T(9) done in 150.4s, final precision 600
+(18,3) T(11) done in 1838.1s, final precision 600
+(18,3) T(13) done in 2984.9s, final precision 600
+(18,3) done in 11221s: m = {'6': 0, '5,1': 0, '4,2': 0, '4,1,1': 1, '3,3': 1, '3,2,1': 2, '3,1,1,1': 3, '2,2,2': 2, '2,2,1,1': 4, '2,1,1,1,1': 3, '1,1,1,1,1,1': 2}, rank of M = 140 (Thm 12.1: 140)
