@@ -127,7 +127,7 @@ Sources of a value:
 
 ## Status
 
-Every orbit (lifts included) of the 27 spaces has lambda_p for all odd
+Every orbit (lifts included) of the 27 spaces of milestone 1 has lambda_p for all odd
 p < 200 and lambda_1(p^2), lambda(p^2) for p = 3, 5, 7, 11, 13, every
 Compositio trace for q < 200 is matched (up to the defects below), and
 |lambda_p| <= 0.77 * 4 p^(w/2) for every non-lift in all embeddings.
@@ -138,6 +138,17 @@ the integral-basis coordinates were not determined; at 320 bits the largest
 coordinate radius is 1.1e-7, at p = 199).
 For (8,5), s[3,3] the value at p = 199 comes from a separate 256-bit run of
 that piece (the 128-bit ball was too wide).
+
+Further spaces, inside the completeness box (2k+j-3)(j+1) <= 67: (0,14),
+(2,10), (2,11). Same content and checks as above (Compositio: 367/371,
+416/424 and 472/477 checks agree, the others are defects of the Compositio
+data of the kind described below; non-lift Ramanujan ratios <= 0.75). Their
+milestone-1 data (bases and exact matrices for p <= 13) was computed with
+`level2_run.py` of the branch `level2`; (0,14) is reached as P / chi5 and
+needs the scalar-weight Eisenstein removal of `Level2.RemoveEisenstein`
+(Siegel Eisenstein series). Multiplicities: sum of m * dim s[lam] over the
+pieces here is 204, 204 and 216; with s[6] (m = 1 for (0,14), 0 otherwise)
+this is the dimension 205, 204, 216 of S_{j,k}(Gamma[2]).
 
 ## Method
 
