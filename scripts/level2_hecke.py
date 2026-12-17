@@ -623,12 +623,19 @@ def RunSpace(j, k, refdir, evals, outdir, report):
                         body = raw.lstrip("-")
                         strs = [sign + d + body for d in "123456789"] + ["-" + body] + \
                                [sign + d + "0" + body for d in "123456789"]
+                        loose = []
                         for c in strs:
                             y = QQ(int(c))
                             if interp == "all":
                                 y -= sum(l.tr(l.ev[q]) for l in lifts if q in l.ev)
-                            if BallCheck(o, y, o.balls[q])[0]:
+                            bc = BallCheck(o, y, o.balls[q])
+                            if bc[0]:
                                 cands.append((c, y))
+                            if bc[1] is not None:
+                                loose.append((c, y))
+                        # a wide ball still decides if exactly one completion lies in it
+                        if not cands and len(loose) == 1:
+                            cands = loose
                     if len(cands) == 1:
                         restored = cands[0]
                 if restored is not None:
