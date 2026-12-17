@@ -933,10 +933,12 @@ class Level2Space:
         (1 + p^(k-2)) T_p + c (1 + q^(k-2)) T_q on S_{j+k}(Gamma0(4)) are
         Eisenstein. (Using T(p) alone fails in weight (8,4), where a cusp form
         shares its T(3) eigenvalue with a Klingen Eisenstein series.)
+        For scalar weight (j = 0) the Siegel Eisenstein series, with eigenvalue
+        (1 + p^(k-1)) (1 + p^(k-2)) of T(p), are removed as well.
         Restricts self.cusp[lam] and self.hecke[lam] to the complement.
         Returns the number of Eisenstein series removed."""
         from sage.all import ModularSymbols
-        assert self.j > 0 and self.k % 2 == 0
+        assert self.k % 2 == 0
         mats = self.hecke[lam]
         R = PolynomialRing(QQ, "x")
         M = ModularSymbols(4, self.j + self.k, sign=1).cuspidal_subspace()
@@ -945,6 +947,10 @@ class Level2Space:
         else:
             K = R(((1 + p**(self.k - 2)) * M.hecke_matrix(p) +
                    c * (1 + q**(self.k - 2)) * M.hecke_matrix(q)).charpoly())
+        if self.j == 0:
+            k = self.k
+            K *= R.gen() - ((1 + p**(k - 1)) * (1 + p**(k - 2)) +
+                            c * (1 + q**(k - 1)) * (1 + q**(k - 2)))
         Tc = mats[p] + c * mats[q]
         eis = R(1)
         cusp = R(1)
