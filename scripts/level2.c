@@ -55,7 +55,18 @@ Usage:
     eigenform with rational coefficients; prints its eigenvalue only, using
     one base point.
 
-Format of filename_in for rank, hecke and eigen: a sequence of spaces, each of
+./level2.exe evals q c0 c1 filename_in filename_out slp [filename_in2 slp2]
+
+    For each form of each space, its values at one or two base points (env
+    NPTS) and the partial sums over the cosets c0 <= c < c1 of T(p) or
+    T_1(p^2) of its slash at these points, as exact balls; the sums over all
+    chunks give T f at the base points, from which level2_hecke.py gets the
+    Hecke eigenvalues of known eigenforms. slp is the straight-line program
+    written by level2_slp.py for filename_in; a second group of spaces
+    (filename_in2, slp2) may be evaluated at the precision PREC2, sharing the
+    theta constants. See level2_evals below.
+
+Format of filename_in for rank, hecke, eigen and evals: a sequence of spaces, each of
 which is
 
     SPACE label j k nmon nforms
@@ -70,6 +81,8 @@ The environment variable PREC gives the initial precision (default 300). */
 #include "fmpq_mat.h"
 #include "hecke.c"
 #include "rational.c"
+#include "gr.h"
+#include "nfloat.h"     /* FLINT >= 3.1, for mode evals */
 
 static const slong L2_ODD[6] = {5, 7, 10, 11, 13, 14};
 static const slong L2_EVEN[10] = {0, 1, 2, 3, 4, 6, 8, 9, 12, 15};
@@ -1276,6 +1289,755 @@ level2_eigen(slong qq, const char* filename_in, const char* filename_out, slong 
     return 1;
 }
 
+/* ---------- Mode evals ---------- */
+
+/* Powers of the 16 factors at a point, shared by all spaces: for each
+   characteristic c, pw[c][e - emin[c]] = fac[c]^e for emin[c] <= e <= emax[c]. */
+typedef struct
+{
+    slong emin[16], emax[16];
+    acb_ptr pw[16];
+}
+l2_powers_struct;
+
+static void
+l2_powers_init(l2_powers_struct* T, const l2_space_struct* spaces, slong nb)
+{
+    slong c, s, i, e;
+    for (c = 0; c < 16; c++)
+    {
+        T->emin[c] = 0;
+        T->emax[c] = 0;
+    }
+    for (s = 0; s < nb; s++)
+    {
+        for (i = 0; i < spaces[s].nmon; i++)
+        {
+            for (c = 0; c < 16; c++)
+            {
+                e = spaces[s].exps[16 * i + c];
+                T->emin[c] = FLINT_MIN(T->emin[c], e);
+                T->emax[c] = FLINT_MAX(T->emax[c], e);
+            }
+        }
+    }
+    for (c = 0; c < 16; c++)
+    {
+        T->pw[c] = _acb_vec_init(T->emax[c] - T->emin[c] + 1);
+    }
+}
+
+static void
+l2_powers_clear(l2_powers_struct* T)
+{
+    slong c;
+    for (c = 0; c < 16; c++)
+    {
+        _acb_vec_clear(T->pw[c], T->emax[c] - T->emin[c] + 1);
+    }
+}
+
+static void
+l2_powers_set(l2_powers_struct* T, const l2_point_struct* P, slong prec)
+{
+    slong c, e;
+    acb_t inv;
+    acb_init(inv);
+    for (c = 0; c < 16; c++)
+    {
+        acb_ptr z = T->pw[c] - T->emin[c];   /* z[e] = fac^e */
+        acb_one(z);
+        for (e = 1; e <= T->emax[c]; e++)
+        {
+            acb_mul(z + e, z + e - 1, P->fac + c, prec);
+        }
+        if (T->emin[c] < 0)
+        {
+            acb_inv(inv, P->fac + c, prec);
+            for (e = -1; e >= T->emin[c]; e--)
+            {
+                acb_mul(z + e, z + e + 1, inv, prec);
+            }
+        }
+    }
+    acb_clear(inv);
+}
+
+
+/* Straight-line program of level2_slp.py: all monomials of all spaces */
+typedef struct
+{
+    slong nleaves, nmul;
+    slong* leaf;      /* nleaves x 2: characteristic, exponent */
+    slong* mul;       /* nmul x 2 */
+    slong** monmap;   /* per space: node of each monomial */
+    acb_ptr node;     /* nleaves + nmul values (leaves are copies) */
+}
+l2_slp_struct;
+
+static void
+l2_slp_read(l2_slp_struct* L, const char* filename, const l2_space_struct* spaces, slong nb)
+{
+    FILE* f = fopen(filename, "r");
+    char label[512];
+    slong i, s, n;
+
+    if (f == NULL || fscanf(f, " SLP %ld %ld", &L->nleaves, &L->nmul) != 2)
+    {
+        flint_printf("Error: could not read the SLP file %s\n", filename);
+        flint_abort();
+    }
+    L->leaf = flint_malloc(FLINT_MAX(1, 2 * L->nleaves) * sizeof(slong));
+    L->mul = flint_malloc(FLINT_MAX(1, 2 * L->nmul) * sizeof(slong));
+    for (i = 0; i < 2 * L->nleaves; i++)
+    {
+        if (fscanf(f, " %ld", &L->leaf[i]) != 1)
+        {
+            flint_printf("Error: bad SLP leaves\n");
+            flint_abort();
+        }
+    }
+    for (i = 0; i < 2 * L->nmul; i++)
+    {
+        if (fscanf(f, " %ld", &L->mul[i]) != 1
+            || L->mul[i] < 0 || L->mul[i] >= L->nleaves + i / 2)
+        {
+            flint_printf("Error: bad SLP multiplications\n");
+            flint_abort();
+        }
+    }
+    L->monmap = flint_malloc(FLINT_MAX(1, nb) * sizeof(slong*));
+    for (s = 0; s < nb; s++)
+    {
+        if (fscanf(f, " MONMAP %511s %ld", label, &n) != 2
+            || strcmp(label, spaces[s].label) != 0 || n != spaces[s].nmon)
+        {
+            flint_printf("Error: SLP file does not match the space %s\n", spaces[s].label);
+            flint_abort();
+        }
+        L->monmap[s] = flint_malloc(FLINT_MAX(1, n) * sizeof(slong));
+        for (i = 0; i < n; i++)
+        {
+            if (fscanf(f, " %ld", &L->monmap[s][i]) != 1
+                || L->monmap[s][i] < 0 || L->monmap[s][i] >= L->nleaves + L->nmul)
+            {
+                flint_printf("Error: bad MONMAP line for %s\n", spaces[s].label);
+                flint_abort();
+            }
+        }
+    }
+    fclose(f);
+    L->node = _acb_vec_init(L->nleaves + L->nmul);
+}
+
+static void
+l2_slp_clear(l2_slp_struct* L, slong nb)
+{
+    slong s;
+    flint_free(L->leaf);
+    flint_free(L->mul);
+    for (s = 0; s < nb; s++)
+    {
+        flint_free(L->monmap[s]);
+    }
+    flint_free(L->monmap);
+    _acb_vec_clear(L->node, L->nleaves + L->nmul);
+}
+
+/* Checks that the SLP computes the monomials of the spaces: by recomputing
+   the exponent vector of every node. */
+static void
+l2_slp_check(const l2_slp_struct* L, const l2_space_struct* spaces, slong nb)
+{
+    slong n = L->nleaves + L->nmul, i, c, s;
+    slong* e = flint_calloc(16 * FLINT_MAX(1, n), sizeof(slong));
+    for (i = 0; i < L->nleaves; i++)
+    {
+        e[16 * i + L->leaf[2 * i]] = L->leaf[2 * i + 1];
+    }
+    for (i = 0; i < L->nmul; i++)
+    {
+        for (c = 0; c < 16; c++)
+        {
+            e[16 * (L->nleaves + i) + c] = e[16 * L->mul[2 * i] + c] + e[16 * L->mul[2 * i + 1] + c];
+        }
+    }
+    for (s = 0; s < nb; s++)
+    {
+        for (i = 0; i < spaces[s].nmon; i++)
+        {
+            if (memcmp(e + 16 * L->monmap[s][i], spaces[s].exps + 16 * i, 16 * sizeof(slong)) != 0)
+            {
+                flint_printf("Error: SLP gives a wrong monomial %wd of %s\n", i, spaces[s].label);
+                flint_abort();
+            }
+        }
+    }
+    flint_free(e);
+}
+
+static void
+l2_slp_eval(l2_slp_struct* L, const l2_powers_struct* T, slong prec)
+{
+    slong i, c, e;
+    for (i = 0; i < L->nleaves; i++)
+    {
+        c = L->leaf[2 * i];
+        e = L->leaf[2 * i + 1];
+        acb_set(L->node + i, T->pw[c] + (e - T->emin[c]));
+    }
+    for (i = 0; i < L->nmul; i++)
+    {
+        acb_mul(L->node + L->nleaves + i, L->node + L->mul[2 * i], L->node + L->mul[2 * i + 1], prec);
+    }
+}
+
+static void
+l2_space_eval_slp(acb_ptr vals, const l2_space_struct* S, const l2_slp_struct* L, slong s,
+    slong prec)
+{
+    slong i, l;
+    for (i = 0; i < S->nforms; i++)
+    {
+        acb_zero(vals + i);
+        for (l = 0; l < S->nterms[i]; l++)
+        {
+            acb_addmul_fmpz(vals + i, L->node + L->monmap[s][S->idx[i][l]], S->coef[i] + l, prec);
+        }
+    }
+}
+
+
+/* The same straight-line program in fixed-precision floating point
+   (nfloat_complex, FLINT >= 3.1), about three times faster than acb at 256
+   bits, with a rigorous error bound computed alongside in double precision,
+   under the assumption that each nfloat multiplication or addition has a
+   relative error at most 8u, u = 2^-prec (nfloat is documented to be
+   accurate to a few ulp).
+
+   For each node, lg is an upper bound for log2 |node| (from upper bounds
+   U = |mid| + rad of the leaves) and e a relative error bound with respect
+   to that magnitude: a leaf z of the table of powers (an acb ball) has
+   e = rad / U + 2u (at most 1 + 2u, also when the ball contains zero), and
+   a product has e = e_a + e_b + e_a e_b + 8u. A form sum_t c_t m_t,
+   evaluated by _nfloat_complex_vec_dot, gets the radius
+       n * max_t |c_t| 2^lg_t (e_t + (n + 4) 8u),     n = number of terms,
+   times 4 for the approximations of log2. */
+typedef struct
+{
+    gr_ctx_t ctx;
+    slong sz;
+    gr_ptr node;       /* nleaves + nmul nfloat_complex */
+    double* lg;        /* log2 of an upper bound for |node| */
+    double* e;         /* relative error bound w.r.t. 2^lg */
+    gr_ptr* coef;      /* per space: the coefficients of all its forms */
+    double** flgc;     /* per space: log2 |c| of all terms */
+    gr_ptr terms;      /* scratch: values of the terms of one form */
+    slong maxterms;
+}
+l2_nslp_struct;
+
+static void
+l2_nslp_init(l2_nslp_struct* N, const l2_slp_struct* L, const l2_space_struct* spaces,
+    slong nb, slong prec)
+{
+    slong n = L->nleaves + L->nmul, i, s, l, t;
+    nfloat_complex_ctx_init(N->ctx, prec, 0);
+    N->sz = N->ctx->sizeof_elem;
+    N->node = gr_heap_init_vec(n, N->ctx);
+    N->lg = flint_malloc(FLINT_MAX(1, n) * sizeof(double));
+    N->e = flint_malloc(FLINT_MAX(1, n) * sizeof(double));
+    N->coef = flint_malloc(FLINT_MAX(1, nb) * sizeof(gr_ptr));
+    N->flgc = flint_malloc(FLINT_MAX(1, nb) * sizeof(double*));
+    N->maxterms = 1;
+    for (s = 0; s < nb; s++)
+    {
+        const l2_space_struct* S = &spaces[s];
+        slong tot = 0;
+        for (i = 0; i < S->nforms; i++)
+        {
+            tot += S->nterms[i];
+            N->maxterms = FLINT_MAX(N->maxterms, S->nterms[i]);
+        }
+        N->coef[s] = gr_heap_init_vec(FLINT_MAX(1, tot), N->ctx);
+        N->flgc[s] = flint_malloc(FLINT_MAX(1, tot) * sizeof(double));
+        t = 0;
+        for (i = 0; i < S->nforms; i++)
+        {
+            for (l = 0; l < S->nterms[i]; l++, t++)
+            {
+                if (nfloat_complex_set_fmpz(GR_ENTRY(N->coef[s], t, N->sz), S->coef[i] + l, N->ctx)
+                    != GR_SUCCESS)
+                {
+                    flint_printf("Error: (nslp) coefficient\n");
+                    flint_abort();
+                }
+                N->flgc[s][t] = log2(fabs(fmpz_get_d(S->coef[i] + l))) + 1e-9;
+            }
+        }
+    }
+    N->terms = gr_heap_init_vec(N->maxterms, N->ctx);
+}
+
+static void
+l2_nslp_clear(l2_nslp_struct* N, const l2_slp_struct* L, const l2_space_struct* spaces, slong nb)
+{
+    slong s, i, tot;
+    gr_heap_clear_vec(N->node, L->nleaves + L->nmul, N->ctx);
+    gr_heap_clear_vec(N->terms, N->maxterms, N->ctx);
+    for (s = 0; s < nb; s++)
+    {
+        tot = 0;
+        for (i = 0; i < spaces[s].nforms; i++)
+        {
+            tot += spaces[s].nterms[i];
+        }
+        gr_heap_clear_vec(N->coef[s], FLINT_MAX(1, tot), N->ctx);
+        flint_free(N->flgc[s]);
+    }
+    flint_free(N->coef);
+    flint_free(N->flgc);
+    flint_free(N->lg);
+    flint_free(N->e);
+    gr_ctx_clear(N->ctx);
+}
+
+/* Evaluates the program at the point of the table T. Returns 0 if a leaf is
+   not finite or out of the range of nfloat (then use acb at a higher
+   precision), 1 otherwise. */
+static int
+l2_nslp_eval(l2_nslp_struct* N, const l2_slp_struct* L, const l2_powers_struct* T, slong prec)
+{
+    slong i, c, e;
+    double u = ldexp(1.0, -prec), lu, lr;
+    int ok = 1;
+    mag_t mm, rr;
+    mag_init(mm);
+    mag_init(rr);
+    for (i = 0; i < L->nleaves && ok; i++)
+    {
+        acb_srcptr z;
+        c = L->leaf[2 * i];
+        e = L->leaf[2 * i + 1];
+        z = T->pw[c] + (e - T->emin[c]);
+        if (!acb_is_finite(z)
+            || nfloat_complex_set_acb(GR_ENTRY(N->node, i, N->sz), z, N->ctx) != GR_SUCCESS)
+        {
+            ok = 0;
+            break;
+        }
+        acb_get_mag(mm, z);                    /* upper bound U for |z| */
+        mag_hypot(rr, arb_radref(acb_realref(z)), arb_radref(acb_imagref(z)));
+        if (mag_is_zero(mm))
+        {
+            /* z is exactly zero */
+            N->lg[i] = -1e300;
+            N->e[i] = 0;
+            continue;
+        }
+        lu = mag_get_d_log2_approx(mm);
+        N->lg[i] = lu + 1;
+        if (mag_is_zero(rr))
+        {
+            N->e[i] = 2 * u;
+        }
+        else
+        {
+            lr = mag_get_d_log2_approx(rr);
+            N->e[i] = FLINT_MIN(1.0, exp2(lr - lu + 1)) + 2 * u;
+        }
+    }
+    for (i = 0; i < L->nmul && ok; i++)
+    {
+        slong a = L->mul[2 * i], b = L->mul[2 * i + 1];
+        nfloat_complex_mul(GR_ENTRY(N->node, L->nleaves + i, N->sz),
+            GR_ENTRY(N->node, a, N->sz), GR_ENTRY(N->node, b, N->sz), N->ctx);
+        N->lg[L->nleaves + i] = N->lg[a] + N->lg[b] + 1e-9;
+        N->e[L->nleaves + i] = N->e[a] + N->e[b] + N->e[a] * N->e[b] + 8 * u;
+    }
+    mag_clear(mm);
+    mag_clear(rr);
+    return ok;
+}
+
+static void
+l2_space_eval_nslp(acb_ptr vals, const l2_space_struct* S, const l2_slp_struct* L,
+    l2_nslp_struct* N, slong s, slong prec)
+{
+    slong i, l, t = 0, nd, n;
+    double lmax, x, u = ldexp(1.0, -prec);
+    gr_ptr res = gr_heap_init(N->ctx);
+    mag_t rad;
+    mag_init(rad);
+    for (i = 0; i < S->nforms; i++)
+    {
+        n = S->nterms[i];
+        lmax = -1e300;
+        for (l = 0; l < n; l++)
+        {
+            nd = L->monmap[s][S->idx[i][l]];
+            nfloat_complex_set(GR_ENTRY(N->terms, l, N->sz), GR_ENTRY(N->node, nd, N->sz), N->ctx);
+            if (N->lg[nd] > -1e299)
+            {
+                x = N->lg[nd] + N->flgc[s][t + l] + log2(N->e[nd] + (n + 4) * 8 * u);
+                lmax = FLINT_MAX(lmax, x);
+            }
+        }
+        _nfloat_complex_vec_dot(res, NULL, 0, N->terms, GR_ENTRY(N->coef[s], t, N->sz), n, N->ctx);
+        t += n;
+        nfloat_complex_get_acb(vals + i, res, N->ctx);
+        if (lmax > -1e299)
+        {
+            mag_set_d(rad, exp2(lmax + log2((double) n) + 2));
+            acb_add_error_mag(vals + i, rad);
+        }
+    }
+    gr_heap_clear(res, N->ctx);
+    mag_clear(rad);
+}
+
+/* Prints the ball x exactly as four integers "m e rm re": the midpoint is
+   m * 2^e and the radius is at most rm * 2^re. */
+static void
+l2_fprint_arb(FILE* f, const arb_t x)
+{
+    fmpz_t m, e;
+    arf_t r;
+    fmpz_init(m);
+    fmpz_init(e);
+    arf_init(r);
+    arf_get_fmpz_2exp(m, e, arb_midref(x));
+    fmpz_fprint(f, m);
+    fprintf(f, " ");
+    fmpz_fprint(f, e);
+    fprintf(f, " ");
+    arf_set_mag(r, arb_radref(x));
+    arf_get_fmpz_2exp(m, e, r);
+    fmpz_fprint(f, m);
+    fprintf(f, " ");
+    fmpz_fprint(f, e);
+    fmpz_clear(m);
+    fmpz_clear(e);
+    arf_clear(r);
+}
+
+/* A group of spaces evaluated at a common working precision */
+typedef struct
+{
+    l2_space_struct* spaces;
+    slong nb, prec, maxd;
+    l2_slp_struct L;
+    l2_nslp_struct NS;
+    acb_ptr* src;
+    acb_ptr* img;
+    acb_ptr* con;
+    arf_struct* scale[2];
+}
+l2_group_struct;
+
+static void
+l2_group_init(l2_group_struct* G, const char* fin, const char* slp, slong prec, int use_nfloat)
+{
+    slong s;
+    G->nb = l2_read_spaces(&G->spaces, fin);
+    G->prec = prec;
+    G->maxd = 1;
+    l2_slp_read(&G->L, slp, G->spaces, G->nb);
+    l2_slp_check(&G->L, G->spaces, G->nb);
+    if (use_nfloat)
+    {
+        l2_nslp_init(&G->NS, &G->L, G->spaces, G->nb, prec);
+    }
+    G->src = flint_malloc(FLINT_MAX(1, G->nb) * sizeof(acb_ptr));
+    G->img = flint_malloc(FLINT_MAX(1, G->nb) * sizeof(acb_ptr));
+    G->con = flint_malloc(FLINT_MAX(1, G->nb) * sizeof(acb_ptr));
+    for (s = 0; s < G->nb; s++)
+    {
+        G->maxd = FLINT_MAX(G->maxd, G->spaces[s].nforms);
+        G->src[s] = _acb_vec_init(2 * FLINT_MAX(1, G->spaces[s].nforms));
+        G->img[s] = _acb_vec_init(2 * FLINT_MAX(1, G->spaces[s].nforms));
+        G->con[s] = _acb_vec_init(FLINT_MAX(1, G->spaces[s].nforms));
+    }
+    G->scale[0] = _arf_vec_init(FLINT_MAX(1, G->nb));
+    G->scale[1] = _arf_vec_init(FLINT_MAX(1, G->nb));
+}
+
+static void
+l2_group_clear(l2_group_struct* G, int use_nfloat)
+{
+    slong s;
+    if (use_nfloat)
+    {
+        l2_nslp_clear(&G->NS, &G->L, G->spaces, G->nb);
+    }
+    l2_slp_clear(&G->L, G->nb);
+    for (s = 0; s < G->nb; s++)
+    {
+        _acb_vec_clear(G->src[s], 2 * FLINT_MAX(1, G->spaces[s].nforms));
+        _acb_vec_clear(G->img[s], 2 * FLINT_MAX(1, G->spaces[s].nforms));
+        _acb_vec_clear(G->con[s], FLINT_MAX(1, G->spaces[s].nforms));
+        l2_space_clear(&G->spaces[s]);
+    }
+    _arf_vec_clear(G->scale[0], FLINT_MAX(1, G->nb));
+    _arf_vec_clear(G->scale[1], FLINT_MAX(1, G->nb));
+    flint_free(G->src);
+    flint_free(G->img);
+    flint_free(G->con);
+    flint_free(G->spaces);
+}
+
+/* For each space, each form f_i and each of the first npts (1 or 2, env
+   NPTS, default 2) base points tau of l2_base_point: f_i(tau) and the
+   partial sum over the cosets alpha of number c0 <= c < c1 of T(p) (q = p)
+   or T_1(p^2) (q = p^2) of det(C tau + D)^(-k) f_i(alpha tau) (first
+   coordinate of Sym^j), without the factor p^(2k+j-3) (resp. p^(4k+2j-6))
+   of hecke_rescale. The partial sums of all chunks of cosets add up to the
+   value of T f_i at tau, up to that factor.
+
+   The spaces come in one or two groups: (in, slp) at the precision PREC,
+   and optionally (in2, slp2) at the precision PREC2 (default PREC), which
+   share the theta constants (computed at the larger precision). The
+   monomials are evaluated with the straight-line programs of level2_slp.py,
+   in nfloat at the precision of the group when possible, otherwise in acb.
+   The contribution of a coset at a point is accepted if, for every space s
+   of a group of precision P, its radius is at most 2^(-(P - tol)) times the
+   largest |f_i(tau)| of s (tol: env L2_TOL, default 64); otherwise
+   (typically for cosets where alpha tau has a large imaginary part, so that
+   some theta constants are tiny and the forms P / chi5 are 0 / 0 at the
+   working precision) that coset is redone in acb at doubled precision, up
+   to 2^15 bits. The number of such cosets and the largest precision used
+   are printed.
+
+   Output: a header line "EVALS q c0 c1 prec npts [prec2]", then per form and
+   point a line "label i point re(f) im(f) re(Tf) im(Tf)", each part a ball
+   printed by l2_fprint_arb, then "END". The file is written under a
+   temporary name and renamed, so that an existing output file is
+   complete. */
+static int
+level2_evals(slong qq, slong c0, slong c1, const char* fin1, const char* slp1,
+    const char* fin2, const char* slp2, const char* filename_out, slong prec, slong prec2)
+{
+    l2_group_struct G[2];
+    slong ng = (fin2 != NULL ? 2 : 1), g;
+    slong p, s, i, l, q, nbcos, maxd = 1, npts = 2, tol = 64, cur, maxprec, base, nretry = 0;
+    int is_T1, ok;
+    acb_mat_t tau[2];
+    acb_ptr v;
+    l2_point_struct P;
+    fmpz_mat_t alpha;
+    acb_t detk;
+    mag_t m;
+    arf_t r;
+    FILE* fout;
+    char tmpname[4096];
+    l2_powers_struct T;
+    l2_space_struct* all;
+    int use_nfloat = (getenv("L2_ACB_SLP") == NULL);
+
+    if (getenv("NPTS") != NULL)
+    {
+        npts = FLINT_MIN(2, FLINT_MAX(1, strtol(getenv("NPTS"), NULL, 10)));
+    }
+    if (getenv("L2_TOL") != NULL)
+    {
+        tol = strtol(getenv("L2_TOL"), NULL, 10);
+    }
+    get_p_from_q(&p, &is_T1, qq);
+    if (p == 2)
+    {
+        flint_printf("Error: p must be odd\n");
+        flint_abort();
+    }
+    nbcos = (is_T1 ? hecke_nb_T1(p) : hecke_nb(p));
+    c1 = FLINT_MIN(c1, nbcos);
+    c0 = FLINT_MAX(c0, 0);
+    l2_group_init(&G[0], fin1, slp1, prec, use_nfloat);
+    if (ng == 2)
+    {
+        l2_group_init(&G[1], fin2, slp2, prec2, use_nfloat);
+    }
+    base = FLINT_MAX(prec, ng == 2 ? prec2 : 0);
+    maxprec = base;
+    /* table of powers for all spaces */
+    all = flint_malloc((G[0].nb + (ng == 2 ? G[1].nb : 0) + 1) * sizeof(l2_space_struct));
+    memcpy(all, G[0].spaces, G[0].nb * sizeof(l2_space_struct));
+    if (ng == 2)
+    {
+        memcpy(all + G[0].nb, G[1].spaces, G[1].nb * sizeof(l2_space_struct));
+    }
+    l2_powers_init(&T, all, G[0].nb + (ng == 2 ? G[1].nb : 0));
+    flint_free(all);
+    for (g = 0; g < ng; g++)
+    {
+        maxd = FLINT_MAX(maxd, G[g].maxd);
+    }
+    v = _acb_vec_init(maxd);
+    l2_point_init(&P);
+    fmpz_mat_init(alpha, 4, 4);
+    acb_init(detk);
+    mag_init(m);
+    arf_init(r);
+
+    /* values at the base points, in acb at the base precision;
+       scale[q][s] = 2^(-(prec_group - tol)) max_i |f_i(tau_q)| */
+    for (q = 0; q < 2; q++)
+    {
+        acb_mat_init(tau[q], 2, 2);
+        l2_base_point(tau[q], q);
+    }
+    for (q = 0; q < npts; q++)
+    {
+        l2_point_set(&P, NULL, tau[q], base);
+        l2_powers_set(&T, &P, base);
+        for (g = 0; g < ng; g++)
+        {
+            l2_slp_eval(&G[g].L, &T, base);
+            for (s = 0; s < G[g].nb; s++)
+            {
+                l2_space_eval_slp(v, &G[g].spaces[s], &G[g].L, s, base);
+                arf_zero(G[g].scale[q] + s);
+                for (l = 0; l < G[g].spaces[s].nforms; l++)
+                {
+                    acb_set(G[g].src[s] + 2 * l + q, v + l);
+                    acb_get_mag_lower(m, v + l);
+                    arf_set_mag(r, m);
+                    arf_max(G[g].scale[q] + s, G[g].scale[q] + s, r);
+                }
+                arf_mul_2exp_si(G[g].scale[q] + s, G[g].scale[q] + s, -(G[g].prec - tol));
+            }
+        }
+    }
+
+    for (i = c0; i < c1; i++)
+    {
+        level2_hecke_coset(alpha, i, p, is_T1);
+        for (q = 0; q < npts; q++)
+        {
+            for (cur = base; ; cur *= 2)
+            {
+                if (cur > 32768)
+                {
+                    flint_printf("Error: (evals) coset %wd at point %wd needs more than %wd bits\n",
+                        i, q, cur / 2);
+                    flint_abort();
+                }
+                l2_point_set(&P, alpha, tau[q], cur);
+                l2_powers_set(&T, &P, cur);
+                ok = 1;
+                for (g = 0; g < ng && ok; g++)
+                {
+                    int nf = (cur == base && use_nfloat ? l2_nslp_eval(&G[g].NS, &G[g].L, &T, G[g].prec) : 0);
+                    slong wp = (nf ? G[g].prec : cur);
+                    if (!nf)
+                    {
+                        l2_slp_eval(&G[g].L, &T, cur);
+                    }
+                    for (s = 0; s < G[g].nb; s++)
+                    {
+                        if (nf)
+                            l2_space_eval_nslp(v, &G[g].spaces[s], &G[g].L, &G[g].NS, s, G[g].prec);
+                        else
+                            l2_space_eval_slp(v, &G[g].spaces[s], &G[g].L, s, cur);
+                        acb_pow_si(detk, P.detinv, G[g].spaces[s].k, cur);
+                        for (l = 0; l < G[g].spaces[s].nforms; l++)
+                        {
+                            acb_mul(G[g].con[s] + l, v + l, detk, wp);
+                            if (!acb_is_finite(G[g].con[s] + l))
+                            {
+                                ok = 0;
+                                continue;
+                            }
+                            mag_hypot(m, arb_radref(acb_realref(G[g].con[s] + l)),
+                                arb_radref(acb_imagref(G[g].con[s] + l)));
+                            arf_set_mag(r, m);
+                            if (arf_cmp(r, G[g].scale[q] + s) > 0)
+                            {
+                                ok = 0;
+                            }
+                        }
+                    }
+                }
+                if (ok)
+                {
+                    break;
+                }
+                if (cur == base)
+                {
+                    nretry++;
+                }
+            }
+            maxprec = FLINT_MAX(maxprec, cur);
+            for (g = 0; g < ng; g++)
+            {
+                for (s = 0; s < G[g].nb; s++)
+                {
+                    for (l = 0; l < G[g].spaces[s].nforms; l++)
+                    {
+                        acb_add(G[g].img[s] + 2 * l + q, G[g].img[s] + 2 * l + q, G[g].con[s] + l, base);
+                    }
+                }
+            }
+        }
+    }
+    flint_printf("(evals) q = %wd, cosets %wd to %wd: %wd evaluations redone at higher precision, up to %wd bits\n",
+        qq, c0, c1, nretry, maxprec);
+
+    flint_sprintf(tmpname, "%s.tmp", filename_out);
+    fout = fopen(tmpname, "w");
+    if (fout == NULL)
+    {
+        flint_printf("Error: could not write %s\n", tmpname);
+        flint_abort();
+    }
+    if (ng == 2)
+        fprintf(fout, "EVALS %ld %ld %ld %ld %ld %ld\n", qq, c0, c1, prec, npts, prec2);
+    else
+        fprintf(fout, "EVALS %ld %ld %ld %ld %ld\n", qq, c0, c1, prec, npts);
+    for (g = 0; g < ng; g++)
+    {
+        for (s = 0; s < G[g].nb; s++)
+        {
+            for (l = 0; l < G[g].spaces[s].nforms; l++)
+            {
+                for (q = 0; q < npts; q++)
+                {
+                    fprintf(fout, "%s %ld %ld ", G[g].spaces[s].label, l, q);
+                    l2_fprint_arb(fout, acb_realref(G[g].src[s] + 2 * l + q));
+                    fprintf(fout, " ");
+                    l2_fprint_arb(fout, acb_imagref(G[g].src[s] + 2 * l + q));
+                    fprintf(fout, " ");
+                    l2_fprint_arb(fout, acb_realref(G[g].img[s] + 2 * l + q));
+                    fprintf(fout, " ");
+                    l2_fprint_arb(fout, acb_imagref(G[g].img[s] + 2 * l + q));
+                    fprintf(fout, "\n");
+                }
+            }
+        }
+    }
+    fprintf(fout, "END\n");
+    fclose(fout);
+    if (rename(tmpname, filename_out) != 0)
+    {
+        flint_printf("Error: could not rename %s\n", tmpname);
+        flint_abort();
+    }
+
+    for (g = 0; g < ng; g++)
+    {
+        l2_group_clear(&G[g], use_nfloat);
+    }
+    l2_powers_clear(&T);
+    _acb_vec_clear(v, maxd);
+    l2_point_clear(&P);
+    fmpz_mat_clear(alpha);
+    acb_clear(detk);
+    mag_clear(m);
+    arf_clear(r);
+    acb_mat_clear(tau[0]);
+    acb_mat_clear(tau[1]);
+    return 1;
+}
+
 /* ---------- Main ---------- */
 
 int main(int argc, const char* argv[])
@@ -1303,9 +2065,17 @@ int main(int argc, const char* argv[])
     {
         ok = level2_eigen(strtol(argv[2], NULL, 10), argv[3], argv[4], prec);
     }
+    else if ((argc == 8 || argc == 10) && strcmp(argv[1], "evals") == 0)
+    {
+        slong prec2 = (getenv("PREC2") != NULL ? strtol(getenv("PREC2"), NULL, 10) : prec);
+        ok = level2_evals(strtol(argv[2], NULL, 10), strtol(argv[3], NULL, 10),
+            strtol(argv[4], NULL, 10), argv[5], argv[7], (argc == 10 ? argv[8] : NULL),
+            (argc == 10 ? argv[9] : NULL), argv[6], prec, prec2);
+    }
     else
     {
-        flint_printf("Usage: level2.exe mult in out | rank N in out | hecke q in out | eigen q in out\n");
+        flint_printf("Usage: level2.exe mult in out | rank N in out | hecke q in out | eigen q in out"
+            " | evals q c0 c1 in out slp [in2 slp2]\n");
         return 1;
     }
     flint_cleanup();

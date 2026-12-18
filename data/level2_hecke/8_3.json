@@ -1,0 +1,566 @@
+{
+ "j": 8,
+ "k": 3,
+ "w": 11,
+ "pieces": {
+  "2,1,1,1,1": {
+   "lambda": "2,1,1,1,1",
+   "irrep_dim": 5,
+   "m": 1,
+   "compositio_traces_count": "all",
+   "m_lift_compositio": 1,
+   "m_nonlift_compositio": 0,
+   "lift_motive_compositio": "C[4,12]+L C[4,10]",
+   "orbits": [
+    {
+     "index": 0,
+     "degree": 1,
+     "field": [
+      "-168",
+      "1"
+     ],
+     "field_reduction": "rational",
+     "is_lift": true,
+     "lift": "Yoshida-type: newforms of level 4 weight 12 and level 4 weight 10 (times L^1)",
+     "lmfdb_multiplicity": 5,
+     "eigenvalues": {
+      "3": [
+       "168"
+      ],
+      "5": [
+       "-13860"
+      ],
+      "7": [
+       "5008"
+      ],
+      "11": [
+       "-644040"
+      ],
+      "13": [
+       "-2143988"
+      ],
+      "17": [
+       "7767396"
+      ],
+      "19": [
+       "5209288"
+      ],
+      "23": [
+       "16833456"
+      ],
+      "29": [
+       "58832748"
+      ],
+      "31": [
+       "-371177408"
+      ],
+      "37": [
+       "1090043548"
+      ],
+      "41": [
+       "-472799628"
+      ],
+      "43": [
+       "-44456840"
+      ],
+      "47": [
+       "-2204090784"
+      ],
+      "53": [
+       "-2412914436"
+      ],
+      "59": [
+       "-12692681064"
+      ],
+      "61": [
+       "-1680194516"
+      ],
+      "67": [
+       "-3137025752"
+      ],
+      "71": [
+       "27073879056"
+      ],
+      "73": [
+       "-21261162188"
+      ],
+      "79": [
+       "4486147744"
+      ],
+      "83": [
+       "64776639816"
+      ],
+      "89": [
+       "24737068692"
+      ],
+      "97": [
+       "-48592967612"
+      ],
+      "101": [
+       "6100527132"
+      ],
+      "103": [
+       "208698558544"
+      ],
+      "107": [
+       "-266950556424"
+      ],
+      "109": [
+       "284400725836"
+      ],
+      "113": [
+       "-176011846236"
+      ],
+      "127": [
+       "234004857088"
+      ],
+      "131": [
+       "572445495720"
+      ],
+      "137": [
+       "-556312969548"
+      ],
+      "139": [
+       "-274223289032"
+      ],
+      "149": [
+       "2342971414332"
+      ],
+      "151": [
+       "-1972934603600"
+      ],
+      "157": [
+       "-75377685908"
+      ],
+      "163": [
+       "-1602135159320"
+      ],
+      "167": [
+       "314324578512"
+      ],
+      "173": [
+       "-1969106933556"
+      ],
+      "179": [
+       "1940230590984"
+      ],
+      "181": [
+       "2767364148220"
+      ],
+      "191": [
+       "1568810238336"
+      ],
+      "193": [
+       "-3892220174204"
+      ],
+      "197": [
+       "-2817428257188"
+      ],
+      "199": [
+       "5769332944144"
+      ]
+     },
+     "eigenvalues_T1": {
+      "9": [
+       "-65160"
+      ],
+      "25": [
+       "16387980"
+      ],
+      "49": [
+       "-35285264"
+      ],
+      "121": [
+       "35135622120"
+      ],
+      "169": [
+       "192780343900"
+      ]
+     },
+     "eigenvalues_Tp2": {
+      "9": [
+       "-32175"
+      ],
+      "25": [
+       "49612825"
+      ],
+      "49": [
+       "-2028078687"
+      ],
+      "121": [
+       "-285311364623"
+      ],
+      "169": [
+       "149916688185"
+      ]
+     },
+     "sources": {
+      "3": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "5": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "7": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "9": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "11": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "13": [
+       "milestone-1 exact matrix",
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "17": [
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "19": [
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "23": [
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "25": [
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "29": [
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "31": [
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "37": [
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "41": [
+       "numerical (1 point)",
+       "lift motive"
+      ],
+      "43": [
+       "numerical (1 point)",
+       "lift motive"
+      ],
+      "47": [
+       "lift motive",
+       "checked numerically (low precision, relative radius 2.0e-10)"
+      ],
+      "49": [
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "53": [
+       "lift motive",
+       "checked numerically (low precision, relative radius 4.6e-10)"
+      ],
+      "59": [
+       "lift motive",
+       "checked numerically (low precision, relative radius 3.2e-10)"
+      ],
+      "61": [
+       "lift motive",
+       "checked numerically (low precision, relative radius 1.8e-09)"
+      ],
+      "67": [
+       "lift motive",
+       "checked numerically (low precision, relative radius 3.6e-09)"
+      ],
+      "71": [
+       "lift motive",
+       "checked numerically (low precision, relative radius 5.2e-10)"
+      ],
+      "73": [
+       "lift motive",
+       "checked numerically (low precision, relative radius 1.7e-09)"
+      ],
+      "79": [
+       "lift motive",
+       "checked numerically (low precision, relative radius 7.6e-08)"
+      ],
+      "83": [
+       "lift motive",
+       "checked numerically (low precision, relative radius 5.5e-09)"
+      ],
+      "89": [
+       "lift motive",
+       "checked numerically (low precision, relative radius 2.0e-08)"
+      ],
+      "97": [
+       "lift motive",
+       "checked numerically (low precision, relative radius 4.8e-08)"
+      ],
+      "101": [
+       "lift motive",
+       "checked numerically (low precision, relative radius 8.2e-07)"
+      ],
+      "103": [
+       "lift motive",
+       "checked numerically (low precision, relative radius 3.5e-08)"
+      ],
+      "107": [
+       "lift motive",
+       "checked numerically (low precision, relative radius 4.4e-08)"
+      ],
+      "109": [
+       "lift motive",
+       "checked numerically (low precision, relative radius 4.6e-08)"
+      ],
+      "113": [
+       "lift motive",
+       "checked numerically (low precision, relative radius 1.4e-07)"
+      ],
+      "121": [
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "127": [
+       "lift motive",
+       "checked numerically (low precision, relative radius 3.5e-07)"
+      ],
+      "131": [
+       "lift motive",
+       "checked numerically (low precision, relative radius 2.7e-07)"
+      ],
+      "137": [
+       "lift motive",
+       "checked numerically (low precision, relative radius 5.2e-07)"
+      ],
+      "139": [
+       "lift motive",
+       "checked numerically (low precision, relative radius 1.0e-06)"
+      ],
+      "149": [
+       "lift motive",
+       "checked numerically (low precision, relative radius 3.9e-07)"
+      ],
+      "151": [
+       "lift motive",
+       "checked numerically (low precision, relative radius 5.6e-07)"
+      ],
+      "157": [
+       "lift motive",
+       "checked numerically (low precision, relative radius 2.4e-05)"
+      ],
+      "163": [
+       "lift motive",
+       "checked numerically (low precision, relative radius 1.9e-06)"
+      ],
+      "167": [
+       "lift motive",
+       "checked numerically (low precision, relative radius 1.5e-05)"
+      ],
+      "169": [
+       "numerical (2 points)",
+       "lift motive"
+      ],
+      "173": [
+       "lift motive",
+       "checked numerically (low precision, relative radius 3.1e-06)"
+      ],
+      "179": [
+       "lift motive",
+       "checked numerically (low precision, relative radius 5.2e-06)"
+      ],
+      "181": [
+       "lift motive",
+       "checked numerically (low precision, relative radius 3.9e-06)"
+      ],
+      "191": [
+       "lift motive",
+       "checked numerically (low precision, relative radius 1.6e-05)"
+      ],
+      "193": [
+       "lift motive",
+       "checked numerically (low precision, relative radius 7.2e-06)"
+      ],
+      "197": [
+       "lift motive",
+       "checked numerically (low precision, relative radius 1.5e-05)"
+      ],
+      "199": [
+       "lift motive",
+       "checked numerically (low precision, relative radius 9.2e-06)"
+      ]
+     },
+     "ramanujan_max_ratio": 0.6534051036745414,
+     "notes": []
+    }
+   ],
+   "verification": [],
+   "compositio_polynomials": [],
+   "numerical_recognition": {
+    "3": [
+     "ok (largest coordinate radius 3.8e-59)"
+    ],
+    "5": [
+     "ok (largest coordinate radius 1.8e-54)"
+    ],
+    "7": [
+     "ok (largest coordinate radius 5.4e-53)"
+    ],
+    "9": [
+     "ok (largest coordinate radius 1.8e-53)"
+    ],
+    "11": [
+     "ok (largest coordinate radius 2.2e-47)"
+    ],
+    "13": [
+     "ok (largest coordinate radius 3.2e-47)"
+    ],
+    "17": [
+     "ok (largest coordinate radius 3.1e-45)"
+    ],
+    "19": [
+     "ok (largest coordinate radius 9.5e-45)"
+    ],
+    "23": [
+     "ok (largest coordinate radius 6.3e-44)"
+    ],
+    "25": [
+     "ok (largest coordinate radius 7.6e-45)"
+    ],
+    "29": [
+     "ok (largest coordinate radius 7.3e-43)"
+    ],
+    "31": [
+     "ok (largest coordinate radius 5.3e-42)"
+    ],
+    "37": [
+     "ok (largest coordinate radius 2.6e-41)"
+    ],
+    "41": [
+     "ok (largest coordinate radius 0.019)"
+    ],
+    "43": [
+     "ok (largest coordinate radius 0.041)"
+    ],
+    "47": [
+     "insufficient precision (coordinate radius 0.447)"
+    ],
+    "49": [
+     "ok (largest coordinate radius 1.3e-41)"
+    ],
+    "53": [
+     "insufficient precision (coordinate radius 1.1)"
+    ],
+    "59": [
+     "insufficient precision (coordinate radius 4.12)"
+    ],
+    "61": [
+     "insufficient precision (coordinate radius 3.05)"
+    ],
+    "67": [
+     "insufficient precision (coordinate radius 11.4)"
+    ],
+    "71": [
+     "insufficient precision (coordinate radius 14.2)"
+    ],
+    "73": [
+     "insufficient precision (coordinate radius 35.2)"
+    ],
+    "79": [
+     "insufficient precision (coordinate radius 341)"
+    ],
+    "83": [
+     "insufficient precision (coordinate radius 354)"
+    ],
+    "89": [
+     "insufficient precision (coordinate radius 483)"
+    ],
+    "97": [
+     "insufficient precision (coordinate radius 2.34e+03)"
+    ],
+    "101": [
+     "insufficient precision (coordinate radius 5e+03)"
+    ],
+    "103": [
+     "insufficient precision (coordinate radius 7.31e+03)"
+    ],
+    "107": [
+     "insufficient precision (coordinate radius 1.18e+04)"
+    ],
+    "109": [
+     "insufficient precision (coordinate radius 1.3e+04)"
+    ],
+    "113": [
+     "insufficient precision (coordinate radius 2.55e+04)"
+    ],
+    "121": [
+     "ok (largest coordinate radius 6.7e-36)"
+    ],
+    "127": [
+     "insufficient precision (coordinate radius 8.26e+04)"
+    ],
+    "131": [
+     "insufficient precision (coordinate radius 1.52e+05)"
+    ],
+    "137": [
+     "insufficient precision (coordinate radius 2.91e+05)"
+    ],
+    "139": [
+     "insufficient precision (coordinate radius 2.77e+05)"
+    ],
+    "149": [
+     "insufficient precision (coordinate radius 9.12e+05)"
+    ],
+    "151": [
+     "insufficient precision (coordinate radius 1.11e+06)"
+    ],
+    "157": [
+     "insufficient precision (coordinate radius 1.84e+06)"
+    ],
+    "163": [
+     "insufficient precision (coordinate radius 2.99e+06)"
+    ],
+    "167": [
+     "insufficient precision (coordinate radius 4.86e+06)"
+    ],
+    "169": [
+     "ok (largest coordinate radius 2.3e-34)"
+    ],
+    "173": [
+     "insufficient precision (coordinate radius 6.1e+06)"
+    ],
+    "179": [
+     "insufficient precision (coordinate radius 1e+07)"
+    ],
+    "181": [
+     "insufficient precision (coordinate radius 1.08e+07)"
+    ],
+    "191": [
+     "insufficient precision (coordinate radius 2.45e+07)"
+    ],
+    "193": [
+     "insufficient precision (coordinate radius 2.79e+07)"
+    ],
+    "197": [
+     "insufficient precision (coordinate radius 4.32e+07)"
+    ],
+    "199": [
+     "insufficient precision (coordinate radius 5.31e+07)"
+    ]
+   }
+  }
+ },
+ "time": 0.014450311660766602
+}
