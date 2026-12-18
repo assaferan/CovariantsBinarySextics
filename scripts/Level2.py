@@ -678,6 +678,11 @@ def ReadMatrices(filename):
             continue
         label = lines[i]
         i += 1
+        if lines[i] == "[]":
+            # a space without forms (e.g. a piece emptied by RemoveEisenstein)
+            res[label] = Matrix(QQ, 0, 0)
+            i += 1
+            continue
         rows = []
         while lines[i] != "]":
             t = lines[i].replace("[", " ").replace("]", " ").split()
@@ -1020,18 +1025,27 @@ class Level2Space:
                 root = pol.change_ring(F).roots()[0][0]
             N = M.change_ring(F)
             V = (N - root).left_kernel().basis()
-            if len(V) != 1:
-                res.append({"field": [int(c) for c in newpol.list()], "multiplicity": len(V),
-                            "error": "eigenspace of dimension {}".format(len(V))})
-                continue
+            # if the eigenspace of M has dimension > 1, it is still one Hecke
+            # eigensystem (occurring len(V) times) when every stored operator
+            # acts on it as a scalar; otherwise M did not separate the eigenforms
             v = V[0]
             ev = {}
+            scalar = True
             for q, T in mats.items():
-                w = v * T.change_ring(F)
+                TF = T.change_ring(F)
+                w = v * TF
                 i = [i for i in range(d) if v[i] != 0][0]
                 lam_q = w[i] / v[i]
-                assert w == lam_q * v, "not an eigenvector of T({})".format(q)
+                if any(u * TF != lam_q * u for u in V):
+                    scalar = False
+                    break
                 ev[q] = [str(c) for c in (lam_q.list() if F is not QQ else [lam_q])]
+            if not scalar:
+                assert len(V) > 1, "not an eigenvector"
+                res.append({"field": [int(c) for c in newpol.list()], "multiplicity": len(V),
+                            "error": "eigenspace of dimension {} on which the Hecke operators "
+                                     "do not all act as scalars".format(len(V))})
+                continue
             res.append({"field": [int(c) for c in newpol.list()], "eigenvalues": ev,
-                        "multiplicity": int(mult)})
+                        "multiplicity": len(V)})
         return res
