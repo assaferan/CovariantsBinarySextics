@@ -3,3 +3,5 @@
 *~
 *.pyc
 data/log
+scripts/*.exe
+data/temp_*

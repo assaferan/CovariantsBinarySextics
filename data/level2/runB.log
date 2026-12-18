@@ -1,0 +1,83 @@
+(0,17) lam (6,) round 0 rank 0 cusp 0 target 0 tried 400
+(0,17) lam (5, 1) round 0 rank 2 cusp 2 target 2 tried 26
+(0,17) lam (5, 1) round 1 rank 2 cusp 2 target 2 tried 54
+(0,17) lam (4, 2) round 0 rank 0 cusp 0 target 0 tried 24
+(0,17) lam (4, 1, 1) round 0 rank 4 cusp 4 target 4 tried 28
+(0,17) lam (4, 1, 1) round 1 rank 4 cusp 4 target 4 tried 51
+(0,17) lam (3, 3) round 0 rank 5 cusp 5 target 5 tried 20
+(0,17) lam (3, 3) round 1 rank 5 cusp 5 target 5 tried 44
+(0,17) lam (3, 2, 1) round 0 rank 3 cusp 3 target 3 tried 21
+(0,17) lam (3, 2, 1) round 1 rank 3 cusp 3 target 3 tried 43
+(0,17) lam (3, 1, 1, 1) round 0 rank 1 cusp 1 target 1 tried 24
+(0,17) lam (3, 1, 1, 1) round 1 rank 1 cusp 1 target 1 tried 50
+(0,17) lam (2, 2, 2) round 0 rank 0 cusp 0 target 0 tried 30
+(0,17) lam (2, 2, 1, 1) round 0 rank 5 cusp 5 target 6 tried 22
+(0,17) lam (2, 2, 1, 1) round 1 rank 6 cusp 6 target 6 tried 45
+(0,17) lam (2, 2, 1, 1) round 2 rank 6 cusp 6 target 6 tried 75
+(0,17) lam (2, 1, 1, 1, 1) round 0 rank 1 cusp 1 target 1 tried 22
+(0,17) lam (2, 1, 1, 1, 1) round 1 rank 1 cusp 1 target 1 tried 49
+(0,17) lam (1, 1, 1, 1, 1, 1) round 0 rank 3 cusp 3 target 3 tried 27
+(0,17) lam (1, 1, 1, 1, 1, 1) round 1 rank 3 cusp 3 target 3 tried 81
+(0,17) T(3) done in 5.9s, final precision 600
+(0,17) T(5) done in 21.8s, final precision 600
+(0,17) T(7) done in 56.4s, final precision 600
+(0,17) T(9) done in 17.4s, final precision 600
+(0,17) T(11) done in 206.7s, final precision 600
+(0,17) T(13) done in 344.8s, final precision 600
+(0,17) done in 688s: m = {'6': 0, '5,1': 2, '4,2': 0, '4,1,1': 4, '3,3': 5, '3,2,1': 3, '3,1,1,1': 1, '2,2,2': 0, '2,2,1,1': 6, '2,1,1,1,1': 1, '1,1,1,1,1,1': 3}, rank of M = 195 (Thm 12.1: 195)
+(6,6) lam (6,) round 0 rank 1 cusp 0 target 0 tried 400
+(6,6) lam (5, 1) round 0 rank 1 cusp 0 target 0 tried 400
+(6,6) lam (5, 1) round 1 rank 1 cusp 0 target 0 tried 800
+(6,6) lam (4, 2) round 0 rank 2 cusp 1 target 1 tried 400
+(6,6) lam (4, 1, 1) round 0 rank 2 cusp 2 target 2 tried 105
+(6,6) lam (4, 1, 1) round 1 rank 2 cusp 2 target 2 tried 505
+(6,6) lam (3, 3) round 0 rank 0 cusp 0 target 1 tried 400
+(6,6) lam (3, 2, 1) round 0 rank 1 cusp 1 target 3 tried 88
+(6,6) lam (3, 2, 1) round 1 rank 1 cusp 1 target 3 tried 488
+(6,6) lam (3, 2, 1) round 2 rank 1 cusp 1 target 3 tried 888
+(6,6) lam (3, 2, 1) round 3 rank 1 cusp 1 target 3 tried 1288
+(6,6) lam (3, 1, 1, 1) round 0 rank 2 cusp 2 target 3 tried 400
+(6,6) lam (2, 2, 2) round 0 rank 1 cusp 1 target 2 tried 400
+(6,6) lam (2, 2, 1, 1) round 0 rank 0 cusp 0 target 2 tried 400
+(6,6) lam (2, 1, 1, 1, 1) round 0 rank 0 cusp 0 target 1 tried 400
+Traceback (most recent call last):
+  File "/Users/assaferan/Documents/GitHub/CovariantsBinarySextics-level2/scripts/level2_run.py", line 85, in <module>
+    a = ap.parse_args()
+  File "/Users/assaferan/Documents/GitHub/CovariantsBinarySextics-level2/scripts/level2_run.py", line 45, in RunSpace
+    # monomials do not span it); its span need not be Hecke stable
+  File "/Users/assaferan/Documents/GitHub/CovariantsBinarySextics-level2/scripts/Level2.py", line 679, in HeckeMatrices
+    V = Matrix(QQ, len(keys), len(forms), sparse=True)
+            ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: hecke failed for q = 3:
+(hecke) attempt at precision 600, 4 points, 40 cosets
+(hecke) coset 0/40
+(hecke) 6_6_4,2: relative error at the extra points 8.5673e-175
+(hecke) 6_6_4,1,1: relative error at the extra points 1.1371e-174
+(hecke) could not recognise the matrix of 6_6_3,2,1 at precision 600
+(hecke) attempt at precision 1200, 4 points, 40 cosets
+(hecke) coset 0/40
+(hecke) 6_6_4,2: relative error at the extra points 1.1751e-355
+(hecke) 6_6_4,1,1: relative error at the extra points 5.3918e-355
+(hecke) could not recognise the matrix of 6_6_3,2,1 at precision 1200
+(hecke) attempt at precision 2400, 4 points, 40 cosets
+(hecke) coset 0/40
+(hecke) 6_6_4,2: relative error at the extra points 1.3176e-716
+(hecke) 6_6_4,1,1: relative error at the extra points 2.2348e-716
+(hecke) could not recognise the matrix of 6_6_3,2,1 at precision 2400
+(hecke) attempt at precision 4800, 4 points, 40 cosets
+(hecke) coset 0/40
+(hecke) 6_6_4,2: relative error at the extra points 2.4951e-1439
+(hecke) 6_6_4,1,1: relative error at the extra points 1.1849e-1438
+(hecke) could not recognise the matrix of 6_6_3,2,1 at precision 4800
+(hecke) attempt at precision 9600, 4 points, 40 cosets
+(hecke) coset 0/40
+(hecke) 6_6_4,2: relative error at the extra points 7.8939e-2884
+(hecke) 6_6_4,1,1: relative error at the extra points 4.0952e-2883
+(hecke) could not recognise the matrix of 6_6_3,2,1 at precision 9600
+(hecke) attempt at precision 19200, 4 points, 40 cosets
+(hecke) coset 0/40
+(hecke) 6_6_4,2: relative error at the extra points 1.2023e-5773
+(hecke) 6_6_4,1,1: relative error at the extra points 4.6611e-5773
+(hecke) could not recognise the matrix of 6_6_3,2,1 at precision 19200
+Error: (hecke) giving up at precision 38400
+

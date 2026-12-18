@@ -1,0 +1,232 @@
+(6,4) lam (6,) round 0 rank 1 cusp 0 target 0 tried 56
+(6,4) lam (6,) round 1 rank 1 cusp 0 target 0 tried 456
+(6,4) lam (5, 1) round 0 rank 1 cusp 0 target 0 tried 59
+(6,4) lam (5, 1) round 1 rank 1 cusp 0 target 0 tried 120
+(6,4) lam (4, 2) round 0 rank 5 cusp 1 target 0 tried 36
+(6,4) lam (4, 2) round 1 rank 5 cusp 1 target 0 tried 69
+(6,4) lam (4, 1, 1) round 0 rank 4 cusp 0 target 0 tried 43
+(6,4) lam (4, 1, 1) round 1 rank 4 cusp 0 target 0 tried 87
+(6,4) lam (3, 3) round 0 rank 1 cusp 0 target 0 tried 47
+(6,4) lam (3, 3) round 1 rank 1 cusp 0 target 0 tried 91
+(6,4) lam (3, 2, 1) round 0 rank 6 cusp 1 target 0 tried 35
+(6,4) lam (3, 2, 1) round 1 rank 6 cusp 1 target 0 tried 67
+(6,4) lam (3, 1, 1, 1) round 0 rank 6 cusp 2 target 1 tried 30
+(6,4) lam (3, 1, 1, 1) round 1 rank 6 cusp 2 target 1 tried 67
+(6,4) lam (2, 2, 2) round 0 rank 4 cusp 1 target 0 tried 26
+(6,4) lam (2, 2, 2) round 1 rank 4 cusp 1 target 0 tried 56
+(6,4) lam (2, 2, 1, 1) round 0 rank 3 cusp 1 target 1 tried 34
+(6,4) lam (2, 2, 1, 1) round 1 rank 3 cusp 1 target 1 tried 72
+(6,4) lam (2, 1, 1, 1, 1) round 0 rank 3 cusp 1 target 0 tried 31
+(6,4) lam (2, 1, 1, 1, 1) round 1 rank 3 cusp 1 target 0 tried 68
+(6,4) lam (1, 1, 1, 1, 1, 1) round 0 rank 0 cusp 0 target 0 tried 400
+(6,4) monomials of weight (j, k + 5): rank of M = 64, Thm 12.1: 64
+(6,4) T(3) done in 3.1s, final precision 600
+(6,4) T(5) done in 5.1s, final precision 600
+(6,4) T(7) done in 12.7s, final precision 600
+(6,4) T(9) done in 4.4s, final precision 600
+(6,4) T(11) done in 50.6s, final precision 600
+(6,4) T(13) done in 82.6s, final precision 600
+(6,4) lam (4, 2) removed 1 Eisenstein series
+(6,4) lam (3, 2, 1) removed 1 Eisenstein series
+(6,4) lam (3, 1, 1, 1) removed 1 Eisenstein series
+(6,4) lam (2, 2, 2) removed 1 Eisenstein series
+(6,4) lam (2, 2, 1, 1) removed 0 Eisenstein series
+(6,4) lam (2, 1, 1, 1, 1) removed 1 Eisenstein series
+(6,4) done in 207s: m = {'6': 0, '5,1': 0, '4,2': 0, '4,1,1': 0, '3,3': 0, '3,2,1': 0, '3,1,1,1': 1, '2,2,2': 0, '2,2,1,1': 1, '2,1,1,1,1': 0, '1,1,1,1,1,1': 0}, rank of M = 64 (Thm 12.1: 64)
+(8,4) lam (6,) round 0 rank 1 cusp 1 target 0 tried 189
+(8,4) lam (6,) round 1 rank 1 cusp 1 target 0 tried 589
+(8,4) lam (5, 1) round 0 rank 3 cusp 1 target 0 tried 32
+(8,4) lam (5, 1) round 1 rank 3 cusp 1 target 0 tried 88
+(8,4) lam (4, 2) round 0 rank 5 cusp 1 target 0 tried 25
+(8,4) lam (4, 2) round 1 rank 6 cusp 2 target 0 tried 55
+(8,4) lam (4, 2) round 2 rank 6 cusp 2 target 0 tried 99
+(8,4) lam (4, 1, 1) round 0 rank 4 cusp 0 target 0 tried 36
+(8,4) lam (4, 1, 1) round 1 rank 4 cusp 0 target 0 tried 74
+(8,4) lam (3, 3) round 0 rank 2 cusp 0 target 0 tried 37
+(8,4) lam (3, 3) round 1 rank 2 cusp 0 target 0 tried 91
+(8,4) lam (3, 2, 1) round 0 rank 9 cusp 1 target 1 tried 23
+(8,4) lam (3, 2, 1) round 1 rank 9 cusp 1 target 1 tried 63
+(8,4) lam (3, 1, 1, 1) round 0 rank 6 cusp 2 target 1 tried 28
+(8,4) lam (3, 1, 1, 1) round 1 rank 6 cusp 2 target 1 tried 61
+(8,4) lam (2, 2, 2) round 0 rank 4 cusp 2 target 1 tried 26
+(8,4) lam (2, 2, 2) round 1 rank 4 cusp 2 target 1 tried 58
+(8,4) lam (2, 2, 1, 1) round 0 rank 4 cusp 1 target 1 tried 24
+(8,4) lam (2, 2, 1, 1) round 1 rank 4 cusp 1 target 1 tried 56
+(8,4) lam (2, 1, 1, 1, 1) round 0 rank 4 cusp 2 target 1 tried 41
+(8,4) lam (2, 1, 1, 1, 1) round 1 rank 4 cusp 2 target 1 tried 85
+(8,4) lam (1, 1, 1, 1, 1, 1) round 0 rank 1 cusp 1 target 1 tried 96
+(8,4) lam (1, 1, 1, 1, 1, 1) round 1 rank 1 cusp 1 target 1 tried 496
+(8,4) monomials of weight (j, k + 5): rank of M = 90, Thm 12.1: 106
+(8,4) T(3) done in 3.4s, final precision 600
+(8,4) T(5) done in 10.7s, final precision 600
+(8,4) T(7) done in 27.5s, final precision 600
+(8,4) T(9) done in 8.5s, final precision 600
+(8,4) T(11) done in 100.1s, final precision 600
+(8,4) T(13) done in 155.9s, final precision 600
+(8,4) lam (6,) removed 1 Eisenstein series
+(8,4) lam (5, 1) removed 1 Eisenstein series
+(8,4) lam (4, 2) removed 2 Eisenstein series
+(8,4) lam (3, 2, 1) removed 0 Eisenstein series
+(8,4) lam (3, 1, 1, 1) removed 1 Eisenstein series
+(8,4) lam (2, 2, 2) removed 1 Eisenstein series
+(8,4) lam (2, 2, 1, 1) removed 0 Eisenstein series
+(8,4) FAILED: T(5) is not Klingen Eisenstein on the Eisenstein part
+(6,6) lam (6,) round 0 rank 2 cusp 1 target 0 tried 25
+(6,6) lam (6,) round 1 rank 2 cusp 1 target 0 tried 58
+(6,6) lam (5, 1) round 0 rank 3 cusp 1 target 0 tried 26
+(6,6) lam (5, 1) round 1 rank 3 cusp 1 target 0 tried 52
+(6,6) lam (4, 2) round 0 rank 10 cusp 3 target 1 tried 21
+(6,6) lam (4, 2) round 1 rank 10 cusp 3 target 1 tried 54
+(6,6) lam (4, 1, 1) round 0 rank 7 cusp 2 target 2 tried 28
+(6,6) lam (4, 1, 1) round 1 rank 8 cusp 2 target 2 tried 64
+(6,6) lam (4, 1, 1) round 2 rank 8 cusp 2 target 2 tried 103
+(6,6) lam (3, 3) round 0 rank 3 cusp 1 target 1 tried 30
+(6,6) lam (3, 3) round 1 rank 3 cusp 1 target 1 tried 58
+(6,6) lam (3, 2, 1) round 0 rank 13 cusp 4 target 3 tried 22
+(6,6) lam (3, 2, 1) round 1 rank 14 cusp 4 target 3 tried 66
+(6,6) lam (3, 2, 1) round 2 rank 14 cusp 4 target 3 tried 112
+(6,6) lam (3, 1, 1, 1) round 0 rank 9 cusp 3 target 3 tried 24
+(6,6) lam (3, 1, 1, 1) round 1 rank 11 cusp 4 target 3 tried 63
+(6,6) lam (3, 1, 1, 1) round 2 rank 11 cusp 4 target 3 tried 108
+(6,6) lam (2, 2, 2) round 0 rank 8 cusp 3 target 2 tried 21
+(6,6) lam (2, 2, 2) round 1 rank 8 cusp 3 target 2 tried 53
+(6,6) lam (2, 2, 1, 1) round 0 rank 7 cusp 2 target 2 tried 27
+(6,6) lam (2, 2, 1, 1) round 1 rank 7 cusp 2 target 2 tried 63
+(6,6) lam (2, 1, 1, 1, 1) round 0 rank 5 cusp 2 target 1 tried 26
+(6,6) lam (2, 1, 1, 1, 1) round 1 rank 5 cusp 2 target 1 tried 49
+(6,6) lam (1, 1, 1, 1, 1, 1) round 0 rank 1 cusp 0 target 0 tried 57
+(6,6) lam (1, 1, 1, 1, 1, 1) round 1 rank 1 cusp 0 target 0 tried 123
+(6,6) monomials of weight (j, k + 5): rank of M = 205, Thm 12.1: 205
+(6,6) T(3) done in 7.1s, final precision 600
+(6,6) T(5) done in 24.3s, final precision 600
+(6,6) T(7) done in 63.0s, final precision 600
+(6,6) T(9) done in 18.7s, final precision 600
+(6,6) T(11) done in 225.4s, final precision 600
+(6,6) T(13) done in 356.3s, final precision 600
+(6,6) lam (6,) removed 1 Eisenstein series
+(6,6) lam (5, 1) removed 1 Eisenstein series
+(6,6) lam (4, 2) removed 2 Eisenstein series
+(6,6) lam (4, 1, 1) removed 0 Eisenstein series
+(6,6) lam (3, 3) removed 0 Eisenstein series
+(6,6) lam (3, 2, 1) removed 1 Eisenstein series
+(6,6) lam (3, 1, 1, 1) removed 1 Eisenstein series
+(6,6) lam (2, 2, 2) removed 1 Eisenstein series
+(6,6) lam (2, 2, 1, 1) removed 0 Eisenstein series
+(6,6) lam (2, 1, 1, 1, 1) removed 1 Eisenstein series
+(6,6) done in 756s: m = {'6': 0, '5,1': 0, '4,2': 1, '4,1,1': 2, '3,3': 1, '3,2,1': 3, '3,1,1,1': 3, '2,2,2': 2, '2,2,1,1': 2, '2,1,1,1,1': 1, '1,1,1,1,1,1': 0}, rank of M = 205 (Thm 12.1: 205)
+(10,4) lam (6,) round 0 rank 1 cusp 0 target 0 tried 400
+(10,4) lam (5, 1) round 0 rank 3 cusp 0 target 0 tried 39
+(10,4) lam (5, 1) round 1 rank 3 cusp 0 target 0 tried 118
+(10,4) lam (4, 2) round 0 rank 6 cusp 1 target 0 tried 30
+(10,4) lam (4, 2) round 1 rank 6 cusp 1 target 0 tried 73
+(10,4) lam (4, 1, 1) round 0 rank 4 cusp 1 target 1 tried 41
+(10,4) lam (4, 1, 1) round 1 rank 4 cusp 1 target 1 tried 84
+(10,4) lam (3, 3) round 0 rank 2 cusp 0 target 0 tried 37
+(10,4) lam (3, 3) round 1 rank 2 cusp 0 target 0 tried 85
+(10,4) lam (3, 2, 1) round 0 rank 9 cusp 3 target 2 tried 25
+(10,4) lam (3, 2, 1) round 1 rank 9 cusp 3 target 2 tried 66
+(10,4) lam (3, 1, 1, 1) round 0 rank 5 cusp 2 target 2 tried 39
+(10,4) lam (3, 1, 1, 1) round 1 rank 5 cusp 2 target 2 tried 77
+(10,4) lam (2, 2, 2) round 0 rank 4 cusp 1 target 0 tried 31
+(10,4) lam (2, 2, 2) round 1 rank 4 cusp 1 target 0 tried 91
+(10,4) lam (2, 2, 1, 1) round 0 rank 4 cusp 1 target 2 tried 37
+(10,4) lam (2, 2, 1, 1) round 1 rank 4 cusp 1 target 2 tried 75
+(10,4) lam (2, 2, 1, 1) round 2 rank 4 cusp 1 target 2 tried 112
+(10,4) lam (2, 2, 1, 1) round 3 rank 4 cusp 1 target 2 tried 164
+(10,4) lam (2, 2, 1, 1) round 4 rank 4 cusp 1 target 2 tried 234
+(10,4) lam (2, 2, 1, 1) round 5 rank 4 cusp 1 target 2 tried 302
+(10,4) lam (2, 2, 1, 1) round 6 rank 4 cusp 1 target 2 tried 370
+(10,4) lam (2, 2, 1, 1) round 7 rank 4 cusp 1 target 2 tried 440
+(10,4) lam (2, 2, 1, 1) round 8 rank 4 cusp 1 target 2 tried 561
+(10,4) lam (2, 2, 1, 1) round 9 rank 4 cusp 1 target 2 tried 716
+(10,4) lam (2, 2, 1, 1) round 10 rank 4 cusp 1 target 2 tried 1015
+(10,4) lam (2, 2, 1, 1) round 11 rank 4 cusp 1 target 2 tried 1367
+(10,4) lam (2, 2, 1, 1) round 12 rank 4 cusp 1 target 2 tried 1767
+(10,4) lam (2, 2, 1, 1) round 13 rank 4 cusp 1 target 2 tried 2167
+(10,4) lam (2, 2, 1, 1) round 14 rank 4 cusp 1 target 2 tried 2567
+(10,4) lam (2, 2, 1, 1) round 15 rank 4 cusp 1 target 2 tried 2967
+(10,4) lam (2, 2, 1, 1) round 16 rank 4 cusp 1 target 2 tried 3367
+(10,4) lam (2, 2, 1, 1) round 17 rank 4 cusp 1 target 2 tried 3767
+(10,4) lam (2, 2, 1, 1) round 18 rank 4 cusp 1 target 2 tried 4167
+(10,4) lam (2, 1, 1, 1, 1) round 0 rank 3 cusp 1 target 2 tried 45
+(10,4) lam (2, 1, 1, 1, 1) round 1 rank 4 cusp 1 target 2 tried 89
+(10,4) lam (2, 1, 1, 1, 1) round 2 rank 4 cusp 1 target 2 tried 150
+(10,4) lam (2, 1, 1, 1, 1) round 3 rank 4 cusp 1 target 2 tried 226
+(10,4) lam (2, 1, 1, 1, 1) round 4 rank 4 cusp 1 target 2 tried 331
+(10,4) lam (2, 1, 1, 1, 1) round 5 rank 4 cusp 1 target 2 tried 583
+(10,4) lam (2, 1, 1, 1, 1) round 6 rank 4 cusp 1 target 2 tried 983
+(10,4) lam (2, 1, 1, 1, 1) round 7 rank 4 cusp 1 target 2 tried 1383
+(10,4) lam (2, 1, 1, 1, 1) round 8 rank 4 cusp 1 target 2 tried 1783
+(10,4) lam (1, 1, 1, 1, 1, 1) round 0 rank 0 cusp 0 target 0 tried 400
+(10,4) monomials of weight (j, k + 5): rank of M = 106, Thm 12.1: 165
+(10,4) FAILED: hecke failed for q = 3:
+(hecke) attempt at precision 600, 5 points, 40 cosets
+(hecke) coset 0/40
+(hecke) could not recognise the matrix of 10_4_4,2 at precision 600
+(hecke) attempt at precision 1200, 5 points, 40 cosets
+(hecke) coset 0/40
+(hecke) could not recognise the matrix of 10_4_4,2 at precision 1200
+(hecke) attempt at precision 2400, 5 points, 40 cosets
+(hecke) coset 0/40
+(hecke) could not recognise the matrix of 10_4_4,2 at precision 2400
+(hecke) attempt at precision 4800, 5 points, 40 cosets
+(hecke) coset 0/40
+(hecke) could not recognise the matrix of 10_4_4,2 at precision 4800
+(hecke) attempt at precision 9600, 5 points, 40 cosets
+(hecke) coset 0/40
+(hecke) could not recognise the matrix of 10_4_4,2 at precision 9600
+(hecke) attempt at precision 19200, 5 points, 40 cosets
+(hecke) coset 0/40
+(hecke) could not recognise the matrix of 10_4_4,2 at precision 19200
+Error: (hecke) giving up at precision 38400
+
+(12,4) lam (6,) round 0 rank 1 cusp 0 target 0 tried 400
+(12,4) lam (5, 1) round 0 rank 2 cusp 0 target 0 tried 97
+(12,4) lam (5, 1) round 1 rank 2 cusp 0 target 0 tried 497
+(12,4) lam (4, 2) round 0 rank 5 cusp 1 target 1 tried 46
+(12,4) lam (4, 2) round 1 rank 5 cusp 1 target 1 tried 187
+(12,4) lam (4, 1, 1) round 0 rank 5 cusp 1 target 1 tried 39
+(12,4) lam (4, 1, 1) round 1 rank 5 cusp 1 target 1 tried 141
+(12,4) lam (3, 3) round 0 rank 2 cusp 0 target 1 tried 90
+(12,4) lam (3, 3) round 1 rank 2 cusp 0 target 1 tried 490
+(12,4) lam (3, 3) round 2 rank 2 cusp 0 target 1 tried 890
+(12,4) lam (3, 2, 1) round 0 rank 7 cusp 1 target 3 tried 39
+(12,4) lam (3, 2, 1) round 1 rank 7 cusp 1 target 3 tried 85
+(12,4) lam (3, 2, 1) round 2 rank 7 cusp 1 target 3 tried 183
+(12,4) lam (3, 2, 1) round 3 rank 7 cusp 1 target 3 tried 281
+(12,4) lam (3, 2, 1) round 4 rank 7 cusp 1 target 3 tried 485
+(12,4) lam (3, 2, 1) round 5 rank 7 cusp 1 target 3 tried 782
+(12,4) lam (3, 2, 1) round 6 rank 7 cusp 1 target 3 tried 1262
+(12,4) lam (3, 2, 1) round 7 rank 7 cusp 1 target 3 tried 1742
+(12,4) lam (3, 2, 1) round 8 rank 7 cusp 1 target 3 tried 2222
+(12,4) lam (3, 1, 1, 1) round 0 rank 5 cusp 1 target 3 tried 36
+(12,4) lam (3, 1, 1, 1) round 1 rank 5 cusp 1 target 3 tried 105
+(12,4) lam (3, 1, 1, 1) round 2 rank 6 cusp 2 target 3 tried 185
+(12,4) lam (3, 1, 1, 1) round 3 rank 6 cusp 2 target 3 tried 625
+(12,4) lam (3, 1, 1, 1) round 4 rank 6 cusp 2 target 3 tried 1065
+(12,4) lam (3, 1, 1, 1) round 5 rank 6 cusp 2 target 3 tried 1505
+(12,4) lam (2, 2, 2) round 0 rank 3 cusp 1 target 2 tried 92
+(12,4) lam (2, 2, 2) round 1 rank 3 cusp 1 target 2 tried 492
+(12,4) lam (2, 2, 1, 1) round 0 rank 3 cusp 0 target 3 tried 59
+(12,4) lam (2, 2, 1, 1) round 1 rank 3 cusp 0 target 3 tried 124
+(12,4) lam (2, 2, 1, 1) round 2 rank 3 cusp 0 target 3 tried 192
+(12,4) lam (2, 2, 1, 1) round 3 rank 3 cusp 0 target 3 tried 457
+(12,4) lam (2, 2, 1, 1) round 4 rank 3 cusp 0 target 3 tried 799
+(12,4) lam (2, 2, 1, 1) round 5 rank 3 cusp 0 target 3 tried 1199
+(12,4) lam (2, 2, 1, 1) round 6 rank 3 cusp 0 target 3 tried 1599
+(12,4) lam (2, 1, 1, 1, 1) round 0 rank 2 cusp 1 target 3 tried 54
+(12,4) lam (2, 1, 1, 1, 1) round 1 rank 2 cusp 1 target 3 tried 254
+(12,4) lam (2, 1, 1, 1, 1) round 2 rank 2 cusp 1 target 3 tried 654
+(12,4) lam (2, 1, 1, 1, 1) round 3 rank 2 cusp 1 target 3 tried 1054
+(12,4) lam (2, 1, 1, 1, 1) round 4 rank 2 cusp 1 target 3 tried 1454
+(12,4) lam (1, 1, 1, 1, 1, 1) round 0 rank 0 cusp 0 target 1 tried 400
+(12,4) monomials of weight (j, k + 5): rank of M = 65, Thm 12.1: 245
+(12,4) T(3) done in 0.6s, final precision 600
+(12,4) T(5) done in 2.5s, final precision 600
+(12,4) T(7) done in 6.4s, final precision 600
+(12,4) T(9) done in 2.1s, final precision 600
+(12,4) T(11) done in 23.0s, final precision 600
+(12,4) T(13) done in 38.1s, final precision 600
+(12,4) lam (4, 2) removed 0 Eisenstein series
+(12,4) lam (4, 1, 1) removed 0 Eisenstein series
+(12,4) done in 112s: m = {'6': 0, '5,1': 0, '4,2': 1, '4,1,1': 1, '3,3': 0, '3,2,1': 1, '3,1,1,1': 2, '2,2,2': 1, '2,2,1,1': 0, '2,1,1,1,1': 1, '1,1,1,1,1,1': 0}, rank of M = 65 (Thm 12.1: 245)

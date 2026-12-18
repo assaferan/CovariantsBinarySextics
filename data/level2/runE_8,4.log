@@ -1,0 +1,67 @@
+(8,4) lam (6,) round 0 rank 6 cusp 1 target 0 tried 24
+(8,4) lam (6,) round 1 rank 6 cusp 1 target 0 tried 49
+(8,4) lam (6,) round 2 rank 6 cusp 1 target 0 tried 78
+(8,4) lam (5, 1) round 0 rank 13 cusp 1 target 0 tried 24
+(8,4) lam (5, 1) round 1 rank 16 cusp 1 target 0 tried 65
+(8,4) lam (5, 1) round 2 rank 17 cusp 1 target 0 tried 116
+(8,4) lam (5, 1) round 3 rank 17 cusp 1 target 0 tried 165
+(8,4) lam (5, 1) round 4 rank 17 cusp 1 target 0 tried 212
+(8,4) lam (4, 2) round 0 rank 20 cusp 1 target 0 tried 21
+(8,4) lam (4, 2) round 1 rank 35 cusp 2 target 0 tried 71
+(8,4) lam (4, 2) round 2 rank 35 cusp 2 target 0 tried 160
+(8,4) lam (4, 2) round 3 rank 36 cusp 2 target 0 tried 246
+(8,4) lam (4, 2) round 4 rank 37 cusp 2 target 0 tried 332
+(8,4) lam (4, 2) round 5 rank 37 cusp 2 target 0 tried 422
+(8,4) lam (4, 2) round 6 rank 37 cusp 2 target 0 tried 513
+(8,4) lam (4, 1, 1) round 0 rank 19 cusp 0 target 0 tried 21
+(8,4) lam (4, 1, 1) round 1 rank 27 cusp 0 target 0 tried 74
+(8,4) lam (4, 1, 1) round 2 rank 31 cusp 0 target 0 tried 150
+(8,4) lam (4, 1, 1) round 3 rank 31 cusp 0 target 0 tried 235
+(8,4) lam (4, 1, 1) round 4 rank 31 cusp 0 target 0 tried 314
+(8,4) lam (3, 3) round 0 rank 11 cusp 0 target 0 tried 20
+(8,4) lam (3, 3) round 1 rank 13 cusp 0 target 0 tried 54
+(8,4) lam (3, 3) round 2 rank 14 cusp 0 target 0 tried 95
+(8,4) lam (3, 3) round 3 rank 14 cusp 0 target 0 tried 134
+(8,4) lam (3, 3) round 4 rank 14 cusp 0 target 0 tried 177
+(8,4) lam (3, 2, 1) round 0 rank 20 cusp 0 target 1 tried 22
+(8,4) lam (3, 2, 1) round 1 rank 50 cusp 2 target 1 tried 76
+(8,4) lam (3, 2, 1) round 2 rank 56 cusp 2 target 1 tried 189
+(8,4) lam (3, 2, 1) round 3 rank 56 cusp 2 target 1 tried 313
+(8,4) lam (3, 2, 1) round 4 rank 56 cusp 2 target 1 tried 443
+(8,4) lam (3, 1, 1, 1) round 0 rank 20 cusp 0 target 1 tried 20
+(8,4) lam (3, 1, 1, 1) round 1 rank 34 cusp 2 target 1 tried 73
+(8,4) lam (3, 1, 1, 1) round 2 rank 35 cusp 2 target 1 tried 157
+(8,4) lam (3, 1, 1, 1) round 3 rank 35 cusp 2 target 1 tried 245
+(8,4) lam (3, 1, 1, 1) round 4 rank 35 cusp 2 target 1 tried 335
+(8,4) lam (2, 2, 2) round 0 rank 14 cusp 2 target 1 tried 22
+(8,4) lam (2, 2, 2) round 1 rank 22 cusp 2 target 1 tried 63
+(8,4) lam (2, 2, 2) round 2 rank 22 cusp 2 target 1 tried 119
+(8,4) lam (2, 2, 2) round 3 rank 22 cusp 2 target 1 tried 176
+(8,4) lam (2, 2, 1, 1) round 0 rank 18 cusp 1 target 1 tried 23
+(8,4) lam (2, 2, 1, 1) round 1 rank 24 cusp 1 target 1 tried 69
+(8,4) lam (2, 2, 1, 1) round 2 rank 24 cusp 1 target 1 tried 131
+(8,4) lam (2, 2, 1, 1) round 3 rank 26 cusp 1 target 1 tried 195
+(8,4) lam (2, 2, 1, 1) round 4 rank 26 cusp 1 target 1 tried 265
+(8,4) lam (2, 2, 1, 1) round 5 rank 26 cusp 1 target 1 tried 338
+(8,4) lam (2, 1, 1, 1, 1) round 0 rank 13 cusp 2 target 1 tried 23
+(8,4) lam (2, 1, 1, 1, 1) round 1 rank 16 cusp 2 target 1 tried 65
+(8,4) lam (2, 1, 1, 1, 1) round 2 rank 16 cusp 2 target 1 tried 114
+(8,4) lam (2, 1, 1, 1, 1) round 3 rank 16 cusp 2 target 1 tried 159
+(8,4) lam (1, 1, 1, 1, 1, 1) round 0 rank 2 cusp 1 target 1 tried 27
+(8,4) lam (1, 1, 1, 1, 1, 1) round 1 rank 2 cusp 1 target 1 tried 54
+(8,4) lam (1, 1, 1, 1, 1, 1) round 2 rank 2 cusp 1 target 1 tried 83
+(8,4) monomials of weight (j, k + 10): rank of M = 106, Thm 12.1: 106
+(8,4) T(3) done in 13.4s, final precision 600
+(8,4) T(5) done in 51.2s, final precision 600
+(8,4) T(7) done in 126.6s, final precision 600
+(8,4) T(9) done in 39.1s, final precision 600
+(8,4) T(11) done in 462.1s, final precision 600
+(8,4) T(13) done in 754.2s, final precision 600
+(8,4) lam (6,) removed 1 Eisenstein series
+(8,4) lam (5, 1) removed 1 Eisenstein series
+(8,4) lam (4, 2) removed 2 Eisenstein series
+(8,4) lam (3, 2, 1) removed 1 Eisenstein series
+(8,4) lam (3, 1, 1, 1) removed 1 Eisenstein series
+(8,4) lam (2, 2, 2) removed 1 Eisenstein series
+(8,4) lam (2, 2, 1, 1) removed 0 Eisenstein series
+(8,4) FAILED: T(5) is not Klingen Eisenstein on the Eisenstein part

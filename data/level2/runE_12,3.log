@@ -1,0 +1,55 @@
+(12,3) lam (6,) round 0 rank 1 cusp 0 target 0 tried 35
+(12,3) lam (6,) round 1 rank 2 cusp 0 target 0 tried 66
+(12,3) lam (6,) round 2 rank 2 cusp 0 target 0 tried 98
+(12,3) lam (5, 1) round 0 rank 11 cusp 0 target 0 tried 22
+(12,3) lam (5, 1) round 1 rank 12 cusp 0 target 0 tried 57
+(12,3) lam (5, 1) round 2 rank 13 cusp 0 target 0 tried 101
+(12,3) lam (5, 1) round 3 rank 13 cusp 0 target 0 tried 148
+(12,3) lam (4, 2) round 0 rank 17 cusp 0 target 0 tried 22
+(12,3) lam (4, 2) round 1 rank 21 cusp 0 target 0 tried 69
+(12,3) lam (4, 2) round 2 rank 23 cusp 0 target 0 tried 133
+(12,3) lam (4, 2) round 3 rank 23 cusp 0 target 0 tried 201
+(12,3) lam (4, 1, 1) round 0 rank 19 cusp 0 target 0 tried 28
+(12,3) lam (4, 1, 1) round 1 rank 28 cusp 0 target 0 tried 84
+(12,3) lam (4, 1, 1) round 2 rank 32 cusp 0 target 0 tried 164
+(12,3) lam (4, 1, 1) round 3 rank 32 cusp 0 target 0 tried 255
+(12,3) lam (3, 3) round 0 rank 14 cusp 0 target 0 tried 22
+(12,3) lam (3, 3) round 1 rank 17 cusp 0 target 0 tried 64
+(12,3) lam (3, 3) round 2 rank 18 cusp 0 target 0 tried 122
+(12,3) lam (3, 3) round 3 rank 19 cusp 0 target 0 tried 179
+(12,3) lam (3, 3) round 4 rank 19 cusp 0 target 0 tried 235
+(12,3) lam (3, 2, 1) round 0 rank 18 cusp 0 target 0 tried 22
+(12,3) lam (3, 2, 1) round 1 rank 40 cusp 0 target 0 tried 74
+(12,3) lam (3, 2, 1) round 2 rank 45 cusp 0 target 0 tried 173
+(12,3) lam (3, 2, 1) round 3 rank 47 cusp 0 target 0 tried 289
+(12,3) lam (3, 2, 1) round 4 rank 51 cusp 0 target 0 tried 408
+(12,3) lam (3, 2, 1) round 5 rank 51 cusp 0 target 0 tried 537
+(12,3) lam (3, 1, 1, 1) round 0 rank 16 cusp 1 target 1 tried 25
+(12,3) lam (3, 1, 1, 1) round 1 rank 28 cusp 1 target 1 tried 77
+(12,3) lam (3, 1, 1, 1) round 2 rank 29 cusp 1 target 1 tried 159
+(12,3) lam (3, 1, 1, 1) round 3 rank 29 cusp 1 target 1 tried 242
+(12,3) lam (2, 2, 2) round 0 rank 11 cusp 1 target 1 tried 23
+(12,3) lam (2, 2, 2) round 1 rank 13 cusp 1 target 1 tried 70
+(12,3) lam (2, 2, 2) round 2 rank 14 cusp 1 target 1 tried 115
+(12,3) lam (2, 2, 2) round 3 rank 15 cusp 1 target 1 tried 160
+(12,3) lam (2, 2, 2) round 4 rank 15 cusp 1 target 1 tried 210
+(12,3) lam (2, 2, 1, 1) round 0 rank 18 cusp 1 target 1 tried 22
+(12,3) lam (2, 2, 1, 1) round 1 rank 26 cusp 1 target 1 tried 86
+(12,3) lam (2, 2, 1, 1) round 2 rank 29 cusp 1 target 1 tried 157
+(12,3) lam (2, 2, 1, 1) round 3 rank 31 cusp 1 target 1 tried 243
+(12,3) lam (2, 2, 1, 1) round 4 rank 31 cusp 1 target 1 tried 343
+(12,3) lam (2, 1, 1, 1, 1) round 0 rank 12 cusp 1 target 1 tried 27
+(12,3) lam (2, 1, 1, 1, 1) round 1 rank 14 cusp 1 target 1 tried 66
+(12,3) lam (2, 1, 1, 1, 1) round 2 rank 15 cusp 1 target 1 tried 118
+(12,3) lam (2, 1, 1, 1, 1) round 3 rank 15 cusp 1 target 1 tried 171
+(12,3) lam (1, 1, 1, 1, 1, 1) round 0 rank 3 cusp 1 target 1 tried 29
+(12,3) lam (1, 1, 1, 1, 1, 1) round 1 rank 4 cusp 1 target 1 tried 56
+(12,3) lam (1, 1, 1, 1, 1, 1) round 2 rank 4 cusp 1 target 1 tried 98
+(12,3) monomials of weight (j, k + 10): rank of M = 30, Thm 12.1: 30
+(12,3) T(3) done in 5.1s, final precision 600
+(12,3) T(5) done in 17.8s, final precision 600
+(12,3) T(7) done in 47.1s, final precision 600
+(12,3) T(9) done in 15.2s, final precision 600
+(12,3) T(11) done in 172.8s, final precision 600
+(12,3) T(13) done in 279.4s, final precision 600
+(12,3) done in 799s: m = {'6': 0, '5,1': 0, '4,2': 0, '4,1,1': 0, '3,3': 0, '3,2,1': 0, '3,1,1,1': 1, '2,2,2': 1, '2,2,1,1': 1, '2,1,1,1,1': 1, '1,1,1,1,1,1': 1}, rank of M = 30 (Thm 12.1: 30)
