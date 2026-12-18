@@ -150,6 +150,16 @@ needs the scalar-weight Eisenstein removal of `Level2.RemoveEisenstein`
 pieces here is 204, 204 and 216; with s[6] (m = 1 for (0,14), 0 otherwise)
 this is the dimension 205, 204, 216 of S_{j,k}(Gamma[2]).
 
+Likewise (0,16), (0,18), (0,19), (0,20), the remaining scalar weights of the
+box (Compositio: 420/424, 416/424, 417/424 and 470/477 checks agree, the
+others are values that lost their first character; non-lift Ramanujan
+ratios <= 0.83). Sum of m * dim s[lam] over the pieces here: 318, 467, 295,
+653; with s[6] (m = 2, 2, 0, 3) the dimensions 320, 469, 295, 656. The
+pieces needing recognition were computed at 448 bits (Hecke fields up to
+degree 8). In (0,20), s[4,2] two non-lift eigenforms share all eigenvalues
+(a rational eigensystem of multiplicity 2): they are two orbits, one per
+basis vector of the eigenspace, with equal eigenvalues at every p < 200.
+
 ## Method
 
 For each eigenform orbit, the eigenvector v over K comes from the exact
