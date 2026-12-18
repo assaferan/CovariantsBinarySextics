@@ -7,7 +7,7 @@
    "lambda": "1,1,1,1,1,1",
    "irrep_dim": 1,
    "m": 1,
-   "compositio_traces_count": null,
+   "compositio_traces_count": "all",
    "m_lift_compositio": 1,
    "m_nonlift_compositio": 0,
    "lift_motive_compositio": "\\begin{array}{l}C^{+}[2,8]\\\\+L^{4}+L^{3}\\end{array}",

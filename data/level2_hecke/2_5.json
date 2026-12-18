@@ -7,7 +7,7 @@
    "lambda": "2,2,1,1",
    "irrep_dim": 9,
    "m": 1,
-   "compositio_traces_count": null,
+   "compositio_traces_count": "all",
    "m_lift_compositio": 0,
    "m_nonlift_compositio": 1,
    "lift_motive_compositio": null,

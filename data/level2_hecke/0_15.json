@@ -7,7 +7,7 @@
    "lambda": "5,1",
    "irrep_dim": 5,
    "m": 2,
-   "compositio_traces_count": null,
+   "compositio_traces_count": "non-lifts",
    "m_lift_compositio": 1,
    "m_nonlift_compositio": 1,
    "lift_motive_compositio": "\\begin{array}{l}C^{-}[2,28]+L^{14}\\\\+L^{13}\\end{array}",
@@ -912,7 +912,7 @@
      "compositio": "33171380754486178200",
      "ok": false,
      "sum_over": "neither",
-     "note": "Compositio value 033171380754486178200 looks truncated (leading digits lost; ours 89553908348514050429744): defect of the Compositio data"
+     "note": "Compositio value 033171380754486178200 looks truncated (leading digits lost; ours 7033171380754486178200): defect of the Compositio data"
     },
     {
      "q": 47,
@@ -1408,7 +1408,7 @@
    "lambda": "4,1,1",
    "irrep_dim": 10,
    "m": 3,
-   "compositio_traces_count": null,
+   "compositio_traces_count": "all",
    "m_lift_compositio": 0,
    "m_nonlift_compositio": 3,
    "lift_motive_compositio": null,
@@ -2738,7 +2738,7 @@
    "lambda": "3,3",
    "irrep_dim": 5,
    "m": 4,
-   "compositio_traces_count": null,
+   "compositio_traces_count": "non-lifts",
    "m_lift_compositio": 2,
    "m_nonlift_compositio": 2,
    "lift_motive_compositio": "\\begin{array}{l}C[4,28]+2 L^{14}\\\\+2 L^{13}\\end{array}",
@@ -3703,7 +3703,8 @@
      "ours": "-1998218949055782951376",
      "compositio": "1998218949055782951376",
      "ok": false,
-     "sum_over": "neither"
+     "sum_over": "neither",
+     "note": "Compositio value 1998218949055782951376 looks truncated (leading digits lost; ours -1998218949055782951376): defect of the Compositio data"
     },
     {
      "q": 47,
@@ -3787,7 +3788,8 @@
      "ours": "-473104188729832300635327192",
      "compositio": "473104188729832300635327192",
      "ok": false,
-     "sum_over": "neither"
+     "sum_over": "neither",
+     "note": "Compositio value 473104188729832300635327192 looks truncated (leading digits lost; ours -473104188729832300635327192): defect of the Compositio data"
     },
     {
      "q": 97,
@@ -4179,7 +4181,7 @@
    "lambda": "3,2,1",
    "irrep_dim": 16,
    "m": 2,
-   "compositio_traces_count": null,
+   "compositio_traces_count": "all",
    "m_lift_compositio": 0,
    "m_nonlift_compositio": 2,
    "lift_motive_compositio": null,
@@ -5459,7 +5461,7 @@
    "lambda": "2,2,1,1",
    "irrep_dim": 9,
    "m": 3,
-   "compositio_traces_count": null,
+   "compositio_traces_count": "all",
    "m_lift_compositio": 0,
    "m_nonlift_compositio": 3,
    "lift_motive_compositio": null,
@@ -6790,7 +6792,7 @@
    "lambda": "1,1,1,1,1,1",
    "irrep_dim": 1,
    "m": 2,
-   "compositio_traces_count": null,
+   "compositio_traces_count": "non-lifts",
    "m_lift_compositio": 1,
    "m_nonlift_compositio": 1,
    "lift_motive_compositio": "\\begin{array}{l}C^{+}[2,28]\\\\+L^{14}+L^{13}\\end{array}",
@@ -7695,7 +7697,7 @@
      "compositio": "33171380754486178200",
      "ok": false,
      "sum_over": "neither",
-     "note": "Compositio value 033171380754486178200 looks truncated (leading digits lost; ours 82799051247726524678960): defect of the Compositio data"
+     "note": "Compositio value 033171380754486178200 looks truncated (leading digits lost; ours 7033171380754486178200): defect of the Compositio data"
     },
     {
      "q": 47,

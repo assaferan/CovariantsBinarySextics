@@ -7,7 +7,7 @@
    "lambda": "4,2",
    "irrep_dim": 9,
    "m": 3,
-   "compositio_traces_count": null,
+   "compositio_traces_count": "non-lifts",
    "m_lift_compositio": 2,
    "m_nonlift_compositio": 1,
    "lift_motive_compositio": "\\begin{array}{l}C^{+}[2,22]\\\\+2 L^{11}+2 L^{10}\\\\+C[1,22]\\end{array}",
@@ -1423,7 +1423,8 @@
      "ours": "-1741833968718805545380",
      "compositio": "1741833968718805545380",
      "ok": false,
-     "sum_over": "neither"
+     "sum_over": "neither",
+     "note": "Compositio value 1741833968718805545380 looks truncated (leading digits lost; ours -1741833968718805545380): defect of the Compositio data"
     },
     {
      "q": 113,
@@ -1850,7 +1851,7 @@
    "lambda": "4,1,1",
    "irrep_dim": 10,
    "m": 1,
-   "compositio_traces_count": null,
+   "compositio_traces_count": "all",
    "m_lift_compositio": 0,
    "m_nonlift_compositio": 1,
    "lift_motive_compositio": null,
@@ -2809,7 +2810,7 @@
    "lambda": "3,2,1",
    "irrep_dim": 16,
    "m": 2,
-   "compositio_traces_count": null,
+   "compositio_traces_count": "all",
    "m_lift_compositio": 0,
    "m_nonlift_compositio": 2,
    "lift_motive_compositio": null,
@@ -4089,7 +4090,7 @@
    "lambda": "3,1,1,1",
    "irrep_dim": 10,
    "m": 3,
-   "compositio_traces_count": null,
+   "compositio_traces_count": "all",
    "m_lift_compositio": 0,
    "m_nonlift_compositio": 3,
    "lift_motive_compositio": null,
@@ -5418,7 +5419,7 @@
    "lambda": "2,2,2",
    "irrep_dim": 5,
    "m": 3,
-   "compositio_traces_count": null,
+   "compositio_traces_count": "non-lifts",
    "m_lift_compositio": 2,
    "m_nonlift_compositio": 1,
    "lift_motive_compositio": "\\begin{array}{l}C^{-}[2,22]+2 L^{11}\\\\+2 L^{10}+C[1,22]\\end{array}",
@@ -6834,7 +6835,8 @@
      "ours": "-1741833968718805545380",
      "compositio": "1741833968718805545380",
      "ok": false,
-     "sum_over": "neither"
+     "sum_over": "neither",
+     "note": "Compositio value 1741833968718805545380 looks truncated (leading digits lost; ours -1741833968718805545380): defect of the Compositio data"
     },
     {
      "q": 113,
@@ -7261,7 +7263,7 @@
    "lambda": "2,1,1,1,1",
    "irrep_dim": 5,
    "m": 1,
-   "compositio_traces_count": null,
+   "compositio_traces_count": "all",
    "m_lift_compositio": 0,
    "m_nonlift_compositio": 1,
    "lift_motive_compositio": null,
