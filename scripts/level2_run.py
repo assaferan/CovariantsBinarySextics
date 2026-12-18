@@ -89,7 +89,8 @@ def RunSpace(j, k, qs, refdir, outdir, T, prec=600, chi5_powers=None):
     with open(os.path.join(outdir, "{}_{}.json".format(j, k)), "w") as f:
         json.dump(res, f, indent=1)
     WriteSpaces(os.path.join(outdir, "basis_{}_{}.in".format(j, k)),
-                [("{}_{}_{}".format(j, k, LamKey(l)), j, k, S.cusp[l]) for l in nonzero])
+                [("{}_{}_{}".format(j, k, LamKey(l)), j, k, S.cusp[l]) for l in nonzero
+                 if len(S.cusp[l]) > 0])
     print("({},{}) done in {:.0f}s: m = {}, rank of M = {} (Thm 12.1: {})".format(
         j, k, res["time_total"], {LamKey(l): len(S.cusp[l]) for l in lams},
         res["rank_M_total"], res["dimM_formula"]), flush=True)
