@@ -230,16 +230,38 @@ def Decompose(H):
         if M.charpoly().is_squarefree():
             break
     if not M.charpoly().is_squarefree():
-        raise ValueError("no combination of T(p) with squarefree characteristic polynomial")
+        # allowed: a rational eigensystem of multiplicity m whose eigenspace has
+        # dimension m (m independent eigenforms with the same eigenvalues for
+        # p <= 13, e.g. a lift occurring twice); each basis vector of the
+        # eigenspace becomes an orbit and is checked numerically on its own
+        for pol, mult in M.charpoly().factor():
+            if mult > 1 and not (pol.degree() == 1 and
+                                 (M - (-pol[0] / pol[1])).left_kernel().dimension() == mult):
+                raise ValueError("no combination of T(p) with squarefree characteristic polynomial")
     orbits = []
     for pol, mult in M.charpoly().factor():
-        assert mult == 1
         if pol.degree() == 1:
             root = -pol[0] / pol[1]
             K = QQ
             g = Rx.gen() - root
-            v = (M - root).left_kernel().basis()
+            vs = (M - root).left_kernel().basis()
             red = "rational"
+            if mult > 1:
+                for vi in vs:
+                    o = Orbit(g, K, root, vi)
+                    o.reduction = red
+                    o.notes.append("eigensystem of multiplicity {} for p <= 13 (eigenspace of dimension {}); "
+                                   "this orbit is one basis vector of the eigenspace".format(mult, len(vs)))
+                    for q, T in H.items():
+                        w_ = vi * T
+                        i = [i for i in range(len(w_)) if vi[i] != 0][0]
+                        lq = w_[i] / vi[i]
+                        assert w_ == lq * vi, "not an eigenvector of T({})".format(q)
+                        o.ev[q] = lq
+                        o.src[q] = ["milestone-1 exact matrix"]
+                    orbits.append(o)
+                continue
+            v = vs
         else:
             try:
                 g = Rx(pari.polredabs(pol))
@@ -537,9 +559,13 @@ def RunSpace(j, k, refdir, evals, outdir, report):
         interp = "all"
         if nlift > 0 and r["traces"]:
             small = [p for p in (3, 5, 7, 11, 13) if p in r["traces"]]
-            if small and all(sum(o.tr(o.ev[p]) for o in nonlifts) == r["traces"][p] for p in small):
+            # allow one entry of the Compositio data with a lost first character
+            n_nl = sum(sum(o.tr(o.ev[p]) for o in nonlifts) == r["traces"][p] for p in small)
+            n_all = sum(sum(o.tr(o.ev[p]) for o in orbits) == r["traces"][p] for p in small)
+            need = len(small) if len(small) < 4 else len(small) - 1
+            if small and n_nl >= need and n_nl > n_all:
                 interp = "non-lifts"
-            elif small and all(sum(o.tr(o.ev[p]) for o in orbits) == r["traces"][p] for p in small):
+            elif small and n_all >= need and n_all > n_nl:
                 interp = "all"
             else:
                 interp = None
@@ -653,7 +679,6 @@ def RunSpace(j, k, refdir, evals, outdir, report):
                     del o.src[q]
         # ---- verification against Compositio ----
         ver = []
-        interp = None
         for q in sorted(r["traces"]):
             qq = ZZ(q)
             p, e = (qq, 1) if qq.is_prime() else qq.perfect_power()
