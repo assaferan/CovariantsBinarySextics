@@ -106,7 +106,8 @@ Sources of a value:
   must lie in all balls;
 * `Compositio trace`: for a rational non-lift eigenform alone among the
   non-lifts of its piece, lambda_p is the Compositio trace (minus the lifts
-  where the traces count them);
+  where the traces count them); the comparison with that same trace in
+  `verification` is then marked `taken_from_compositio` and is no check;
 * `lift motive`: lambda_p = a_p(g) + p^a + p^(a-1) (Saito-Kurokawa type) or
   a_p(g1) + p^b a_p(g2) (Yoshida type) from Sage's newforms g, g1, g2, matched
   to the eigenform by its exact eigenvalues at p <= 13;
@@ -128,9 +129,16 @@ Sources of a value:
 ## Status
 
 Every orbit (lifts included) of the 27 spaces of milestone 1 has lambda_p for all odd
-p < 200 and lambda_1(p^2), lambda(p^2) for p = 3, 5, 7, 11, 13, every
-Compositio trace for q < 200 is matched (up to the defects below), and
+p < 200 and lambda_1(p^2), lambda(p^2) for p = 3, 5, 7, 11, 13, and
 |lambda_p| <= 0.77 * 4 p^(w/2) for every non-lift in all embeddings.
+Of the 4929 Compositio traces for q < 200, 4852 agree with ours and the other
+77 are defects of the Compositio data (see below). Not all 4852 agreements are
+independent checks: for 294 of them, in (0,13), (0,15), (0,17), (4,5), (6,5)
+and (8,5), our trace is (partly) built from a value read off that same
+Compositio trace (source `Compositio trace`, see above), so it agrees by
+construction. Such entries of `verification` carry `"taken_from_compositio":
+true`. The values behind them are checked only against the 128-bit numerical
+balls, as described under their sources.
 
 For (0,17), s[2,2,1,1] (Hecke field of degree 6) the values for
 89 <= p < 200 come from a separate 320-bit run of that piece (at 256 bits
@@ -141,7 +149,8 @@ that piece (the 128-bit ball was too wide).
 
 Further spaces, inside the completeness box (2k+j-3)(j+1) <= 67: (0,14),
 (2,10), (2,11). Same content and checks as above (Compositio: 367/371,
-416/424 and 472/477 checks agree, the others are defects of the Compositio
+416/424 and 472/477 checks agree, of which 28, 15 and 0 are taken from the
+site and not independently checked; the others are defects of the Compositio
 data of the kind described below; non-lift Ramanujan ratios <= 0.75). Their
 milestone-1 data (bases and exact matrices for p <= 13) was computed with
 `level2_run.py` of the branch `level2`; (0,14) is reached as P / chi5 and
@@ -151,8 +160,9 @@ pieces here is 204, 204 and 216; with s[6] (m = 1 for (0,14), 0 otherwise)
 this is the dimension 205, 204, 216 of S_{j,k}(Gamma[2]).
 
 Likewise (0,16), (0,18), (0,19), (0,20), the remaining scalar weights of the
-box (Compositio: 420/424, 416/424, 417/424 and 470/477 checks agree, the
-others are values that lost their first character; non-lift Ramanujan
+box (Compositio: 420/424, 416/424, 417/424 and 470/477 checks agree, of
+which 60, 33, 99 and 34 are taken from the site and not independently
+checked; the others are values that lost their first character; non-lift Ramanujan
 ratios <= 0.83). Sum of m * dim s[lam] over the pieces here: 318, 467, 295,
 653; with s[6] (m = 2, 2, 0, 3) the dimensions 320, 469, 295, 656. The
 pieces needing recognition were computed at 448 bits (Hecke fields up to
@@ -187,8 +197,12 @@ eigenvalues give 60377314900, and the trace at q = 23 of (0,10), s[3,2,1] as
 91255528880 for 491255528880. All such mismatches are listed in the
 `verification` entries with a note, and in the report of `level2_hecke.py`.
 When a value for p >= 41 is taken from a Compositio trace, it is checked
-against the 128-bit numerical value, and a truncated trace is completed by
-the only leading digit (or sign) that fits the numerical ball. Over the 27
-spaces there are 79 such (piece, q) defects in the traces
+against the 128-bit numerical value, and a truncated trace (at a prime q
+only) is completed by the only leading digit (or sign) that fits the
+numerical ball. If the ball is wider than 1e-3 relative, the completion is
+made only when the Compositio value itself lies outside the ball and exactly
+one completion lies in it; if the Compositio value lies in such a wide ball
+the value is undetermined and not used (this does not occur in the 34
+spaces). Over the 27 spaces there are 77 such (piece, q) defects in the traces
 (the minus sign or a leading digit lost) and 5 polynomials without their
 leading `x`; no other disagreement with Compositio was found.

@@ -755,28 +755,32 @@
      "ours": "-51937378956787980165724032",
      "compositio": "-51937378956787980165724032",
      "ok": true,
-     "sum_over": "all orbits"
+     "sum_over": "all orbits",
+     "taken_from_compositio": true
     },
     {
      "q": 193,
      "ours": "-369893390602655563080204668",
      "compositio": "-369893390602655563080204668",
      "ok": true,
-     "sum_over": "all orbits"
+     "sum_over": "all orbits",
+     "taken_from_compositio": true
     },
     {
      "q": 197,
      "ours": "399924251861198534457481116",
      "compositio": "399924251861198534457481116",
      "ok": true,
-     "sum_over": "all orbits"
+     "sum_over": "all orbits",
+     "taken_from_compositio": true
     },
     {
      "q": 199,
      "ours": "-64170458074031765380075088",
      "compositio": "-64170458074031765380075088",
      "ok": true,
-     "sum_over": "all orbits"
+     "sum_over": "all orbits",
+     "taken_from_compositio": true
     }
    ],
    "compositio_polynomials": [
@@ -2097,35 +2101,40 @@
      "ours": "-517482889007557404944388",
      "compositio": "-517482889007557404944388",
      "ok": true,
-     "sum_over": "non-lift orbits"
+     "sum_over": "non-lift orbits",
+     "taken_from_compositio": true
     },
     {
      "q": 151,
      "ours": "-11859052424486717673475184",
      "compositio": "-11859052424486717673475184",
      "ok": true,
-     "sum_over": "non-lift orbits"
+     "sum_over": "non-lift orbits",
+     "taken_from_compositio": true
     },
     {
      "q": 157,
      "ours": "-18572710900717893754670996",
      "compositio": "-18572710900717893754670996",
      "ok": true,
-     "sum_over": "non-lift orbits"
+     "sum_over": "non-lift orbits",
+     "taken_from_compositio": true
     },
     {
      "q": 163,
      "ours": "-14597940000081064663921544",
      "compositio": "-14597940000081064663921544",
      "ok": true,
-     "sum_over": "non-lift orbits"
+     "sum_over": "non-lift orbits",
+     "taken_from_compositio": true
     },
     {
      "q": 167,
      "ours": "22464249636671579913869040",
      "compositio": "22464249636671579913869040",
      "ok": true,
-     "sum_over": "non-lift orbits"
+     "sum_over": "non-lift orbits",
+     "taken_from_compositio": true
     },
     {
      "q": 169,
@@ -2139,49 +2148,56 @@
      "ours": "45081853527566644342291020",
      "compositio": "45081853527566644342291020",
      "ok": true,
-     "sum_over": "non-lift orbits"
+     "sum_over": "non-lift orbits",
+     "taken_from_compositio": true
     },
     {
      "q": 179,
      "ours": "49746270679014727566913752",
      "compositio": "49746270679014727566913752",
      "ok": true,
-     "sum_over": "non-lift orbits"
+     "sum_over": "non-lift orbits",
+     "taken_from_compositio": true
     },
     {
      "q": 181,
      "ours": "258996786567597611264449468",
      "compositio": "258996786567597611264449468",
      "ok": true,
-     "sum_over": "non-lift orbits"
+     "sum_over": "non-lift orbits",
+     "taken_from_compositio": true
     },
     {
      "q": 191,
      "ours": "-51937378956787980165724032",
      "compositio": "-51937378956787980165724032",
      "ok": true,
-     "sum_over": "non-lift orbits"
+     "sum_over": "non-lift orbits",
+     "taken_from_compositio": true
     },
     {
      "q": 193,
      "ours": "-369893390602655563080204668",
      "compositio": "-369893390602655563080204668",
      "ok": true,
-     "sum_over": "non-lift orbits"
+     "sum_over": "non-lift orbits",
+     "taken_from_compositio": true
     },
     {
      "q": 197,
      "ours": "399924251861198534457481116",
      "compositio": "399924251861198534457481116",
      "ok": true,
-     "sum_over": "non-lift orbits"
+     "sum_over": "non-lift orbits",
+     "taken_from_compositio": true
     },
     {
      "q": 199,
      "ours": "-64170458074031765380075088",
      "compositio": "-64170458074031765380075088",
      "ok": true,
-     "sum_over": "non-lift orbits"
+     "sum_over": "non-lift orbits",
+     "taken_from_compositio": true
     }
    ],
    "compositio_polynomials": [
@@ -3145,49 +3161,56 @@
      "ours": "-20805273643374620538970548",
      "compositio": "-20805273643374620538970548",
      "ok": true,
-     "sum_over": "all orbits"
+     "sum_over": "all orbits",
+     "taken_from_compositio": true
     },
     {
      "q": 179,
      "ours": "99913837654627251325841880",
      "compositio": "99913837654627251325841880",
      "ok": true,
-     "sum_over": "all orbits"
+     "sum_over": "all orbits",
+     "taken_from_compositio": true
     },
     {
      "q": 181,
      "ours": "-99883047785431531346067524",
      "compositio": "-99883047785431531346067524",
      "ok": true,
-     "sum_over": "all orbits"
+     "sum_over": "all orbits",
+     "taken_from_compositio": true
     },
     {
      "q": 191,
      "ours": "319425671140461988716329088",
      "compositio": "319425671140461988716329088",
      "ok": true,
-     "sum_over": "all orbits"
+     "sum_over": "all orbits",
+     "taken_from_compositio": true
     },
     {
      "q": 193,
      "ours": "250579192138816774476625540",
      "compositio": "250579192138816774476625540",
      "ok": true,
-     "sum_over": "all orbits"
+     "sum_over": "all orbits",
+     "taken_from_compositio": true
     },
     {
      "q": 197,
      "ours": "292063056594584102010698652",
      "compositio": "292063056594584102010698652",
      "ok": true,
-     "sum_over": "all orbits"
+     "sum_over": "all orbits",
+     "taken_from_compositio": true
     },
     {
      "q": 199,
      "ours": "-324361969291256149247474768",
      "compositio": "-324361969291256149247474768",
      "ok": true,
-     "sum_over": "all orbits"
+     "sum_over": "all orbits",
+     "taken_from_compositio": true
     }
    ],
    "compositio_polynomials": [
