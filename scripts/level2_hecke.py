@@ -460,6 +460,7 @@ def EulerData(lp, l1, p, w):
 
 def RunSpace(j, k, refdir, evals, outdir, report):
     t0 = time.time()
+    counts = {}  # Compositio checks of this space, merged into COUNTS at the end
     w = 2 * k + j - 3
     with open(os.path.join(DATA, "level2", "{}_{}.json".format(j, k))) as f:
         m1 = json.load(f)
@@ -834,7 +835,7 @@ def RunSpace(j, k, refdir, evals, outdir, report):
         nver = sum(1 for v in ver if v.get("ok"))
         nsite = sum(1 for v in ver if v.get("ok") and v.get("taken_from_compositio"))
         for key_, n_ in (("ok", nver), ("checks", len(ver)), ("site", nsite)):
-            COUNTS[key_] = COUNTS.get(key_, 0) + n_
+            counts[key_] = counts.get(key_, 0) + n_
         lines.append("{}: m={} orbits {} (lifts {}), Compositio checks {}/{} ok, of which {} taken from the site "
                      "and not independently checked, Ramanujan max ratio (non-lifts) {:.3f}".format(
             label, piece["m"], [o.degree() for o in orbits], [o.degree() for o in orbits if o.is_lift],
@@ -843,6 +844,9 @@ def RunSpace(j, k, refdir, evals, outdir, report):
     os.makedirs(outdir, exist_ok=True)
     with open(os.path.join(outdir, "{}_{}.json".format(j, k)), "w") as f:
         json.dump(out, f, indent=1, default=lambda x: int(x) if x in ZZ else str(x))
+    # into the run totals only once the space is written
+    for key_, n_ in counts.items():
+        COUNTS[key_] = COUNTS.get(key_, 0) + n_
     report.append(("({},{})".format(j, k), allok, lines))
     return allok
 
