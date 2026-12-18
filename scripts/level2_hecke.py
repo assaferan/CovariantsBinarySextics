@@ -339,6 +339,10 @@ def NumericEigen(o, D, q, w):
     return x, msg, len(pts)
 
 
+# totals over all pieces of the run: Compositio checks, ok, ok but circular
+COUNTS = {}
+
+
 def BallCheck(o, x, vals_by_pt):
     """(True, relative radius) if x lies in all balls and they are narrow
     (relative radius < 1e-3), else (False, relative radius)."""
@@ -641,7 +645,10 @@ def RunSpace(j, k, refdir, evals, outdir, report):
                                             "or sign alternative (relative radius {:.1e})".format(st[1]))
                             continue
                 restored = None
-                if "Compositio trace" in o.src[q][0] and o.K is QQ:
+                undetermined = False
+                # only a trace at a prime q is a value of lambda_q; at q = p^2 the
+                # Compositio trace was converted to lambda_1(p^2) and is not repaired
+                if "Compositio trace" in o.src[q][0] and o.K is QQ and ZZ(q).is_prime():
                     raw = r.get("raw_traces", {}).get(q)
                     cands = []
                     if raw is not None:
@@ -659,12 +666,24 @@ def RunSpace(j, k, refdir, evals, outdir, report):
                                 cands.append((c, y))
                             if bc[1] is not None:
                                 loose.append((c, y))
-                        # a wide ball still decides if exactly one completion lies in it
-                        if not cands and len(loose) == 1:
+                        # a wide ball still decides if the Compositio value lies outside
+                        # it and exactly one completion lies in it; if the Compositio
+                        # value itself lies in the ball, the ball cannot decide
+                        if not cands and st[1] is None and len(loose) == 1:
                             cands = loose
+                        if not cands and st[1] is not None:
+                            undetermined = True
                     if len(cands) == 1:
                         restored = cands[0]
-                if restored is not None:
+                if undetermined:
+                    o.notes.append("q={}: Compositio trace {} lies in a numerical ball too wide to tell it from a "
+                                   "truncation or sign alternative (relative radius {:.1e}); value undetermined, "
+                                   "not used".format(q, raw, st[1]))
+                    bad("{} q={}: Compositio value {} undetermined (numerical ball too wide, relative radius {:.1e})".format(
+                        label, q, raw, st[1]))
+                    del o.ev[q]
+                    del o.src[q]
+                elif restored is not None:
                     o.notes.append("p={}: Compositio trace {} is truncated; {} restored (the only completion in the numerical ball)".format(
                         q, raw, restored[0]))
                     bad("{} q={}: Compositio trace {} is truncated (leading characters lost), numerics give {}".format(
@@ -678,6 +697,9 @@ def RunSpace(j, k, refdir, evals, outdir, report):
                     del o.ev[q]
                     del o.src[q]
         # ---- verification against Compositio ----
+        def from_site(o, q):
+            # a value read off a Compositio trace (not one restored by the numerics)
+            return q in o.src and o.src[q][0].startswith("Compositio trace") and "restored" not in o.src[q][0]
         ver = []
         for q in sorted(r["traces"]):
             qq = ZZ(q)
@@ -711,6 +733,10 @@ def RunSpace(j, k, refdir, evals, outdir, report):
                     ok, how = False, "neither"
             vr = {"q": q, "ours": str(tot_nl if nlift else tot), "compositio": str(refv),
                   "ok": ok, "sum_over": how}
+            if any(from_site(o, p) or (e == 2 and from_site(o, p * p)) for o in orbits):
+                # the trace is (partly) built from this very Compositio value:
+                # agreement is not an independent check
+                vr["taken_from_compositio"] = True
             if not ok:
                 raw = r.get("raw_traces", {}).get(q, str(refv))
                 ours = str(tot_nl if (nlift and interp == "non-lifts") else tot)
@@ -806,9 +832,13 @@ def RunSpace(j, k, refdir, evals, outdir, report):
             pj["orbits"].append(od)
         out["pieces"][key] = pj
         nver = sum(1 for v in ver if v.get("ok"))
-        lines.append("{}: m={} orbits {} (lifts {}), Compositio checks {}/{} ok, Ramanujan max ratio (non-lifts) {:.3f}".format(
+        nsite = sum(1 for v in ver if v.get("ok") and v.get("taken_from_compositio"))
+        for key_, n_ in (("ok", nver), ("checks", len(ver)), ("site", nsite)):
+            COUNTS[key_] = COUNTS.get(key_, 0) + n_
+        lines.append("{}: m={} orbits {} (lifts {}), Compositio checks {}/{} ok, of which {} taken from the site "
+                     "and not independently checked, Ramanujan max ratio (non-lifts) {:.3f}".format(
             label, piece["m"], [o.degree() for o in orbits], [o.degree() for o in orbits if o.is_lift],
-            nver, len(ver), max([rr for o, rr in zip(orbits, ram) if not o.is_lift] or [0])))
+            nver, len(ver), nsite, max([rr for o, rr in zip(orbits, ram) if not o.is_lift] or [0])))
     out["time"] = time.time() - t0
     os.makedirs(outdir, exist_ok=True)
     with open(os.path.join(outdir, "{}_{}.json".format(j, k)), "w") as f:
@@ -849,4 +879,6 @@ if __name__ == "__main__":
         print(sp, "OK" if ok else "MISMATCH")
         for l in lines:
             print("   ", l)
+    print("Compositio checks: {}/{} ok, of which {} taken from the site and not independently checked".format(
+        COUNTS.get("ok", 0), COUNTS.get("checks", 0), COUNTS.get("site", 0)))
     print("ALL OK" if allok else "SOME MISMATCHES")
